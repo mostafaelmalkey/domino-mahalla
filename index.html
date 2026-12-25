@@ -146,6 +146,15 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;width:7px;height:7px;border-radius:2px;animation:fall 1.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(420deg);opacity:.1}}
+
+/* ---------- reference table extras ---------- */
+.stockbadge{position:absolute;top:8px;left:8px;z-index:5;font-size:10.5px;font-weight:800;color:#cfe6dc;
+  background:rgba(4,16,14,.62);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 9px}
+.stakechip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;font-size:10.5px;font-weight:900;
+  color:#3a2606;background:linear-gradient(180deg,#ffd479,#e8a520);border-radius:999px;padding:3px 11px;
+  box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.handcell{display:flex;flex-direction:column;align-items:center;gap:5px}
+.handcell .sum{font-size:11px;font-weight:900;color:#ffd479;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -223,6 +232,8 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
     <div class="seats" id="seats"></div>
 
     <div class="felt" id="felt">
+      <div class="stockbadge" id="stockBadge">الستوك · 14</div>
+      <div class="stakechip" id="stakeChip">دخول 100 🪙</div>
       <div class="chain" id="chain"></div>
       <div class="emptyhint" id="emptyHint">العب أول حجر</div>
       <div class="endbadge left" id="endL" hidden></div>
@@ -321,7 +332,7 @@ function buildPlayers(){
 function newMatch(){
   G.format=settings.format; G.mode=settings.mode; G.target=settings.target; G.diff=settings.diff;
   G.scores=[0,0]; G.round=1; G.matchWinner=null; G.roundInfo=null; G.running=true; G.guard=0; G.trace=[];
-  G.bestOf=(G.format==='league')?3:1; G.roundWins=[0,0];
+  G.opener=null; G.openingTile=null; G.lastSeat=null;
   buildPlayers();
   startRound();
 }
@@ -335,14 +346,23 @@ function startRound(){
   G.chain=[]; G.openL=null; G.openR=null; G.passes=0; G.boardPts=[0,0]; G.originIdx=0;
   G.sel=null; G.note=''; G.firstMove=true; G.scrollTo=null; G.reveal=null; G.guard=0;
   G.players.forEach(p=>sortHand(p));
-  let starter=0,best=-1;
-  G.players.forEach((p,i)=>p.hand.forEach(id=>{
-    const t=T[id];
-    const key=isDouble(t)?100+t.a:t.p;
-    if(key>best){best=key;starter=i;}
-  }));
+  G.openingTile=null;
+  let starter=0;
+  if(!G.opener&&G.opener!==0){
+    // first round: highest double opens and must play it, else the highest tile
+    let bd=-1,bdSeat=-1,bdId=null,bp=-1,bpSeat=-1,bpId=null;
+    G.players.forEach((p,i)=>p.hand.forEach(id=>{
+      const t=T[id];
+      if(isDouble(t)&&t.a>bd){bd=t.a;bdSeat=i;bdId=id;}
+      if(t.p>bp){bp=t.p;bpSeat=i;bpId=id;}
+    }));
+    if(bdSeat>=0){ starter=bdSeat; G.openingTile=bdId; G.note='أعلى دبل '+bd+'-'+bd+' · لازم تبدأ بيه'; }
+    else { starter=bpSeat; G.openingTile=bpId; G.note='أعلى حجر '+T[bpId].a+'-'+T[bpId].b+' · لازم تبدأ بيه'; }
+  } else {
+    starter=G.opener;
+    G.note='البداية مع '+G.players[starter].name;
+  }
   G.turn=starter; G.phase='play';
-  G.note=(best>=100&&best>=106)?'معاك ٦-٦ · ابدأ':'أعلى حجر بيبدأ';
   save();
   beginTurn();
 }
@@ -362,7 +382,10 @@ function teamOf(seat){return G.players[seat].team;}
 function legalMoves(p){
   const out=[];
   if(!p) return out;
-  if(G.chain.length===0){p.hand.forEach(id=>out.push({id,side:'B'}));return out;}
+  if(G.chain.length===0){
+    if(G.openingTile!=null){ p.hand.forEach(id=>{ if(id===G.openingTile) out.push({id,side:'B'}); }); return out; }
+    p.hand.forEach(id=>out.push({id,side:'B'})); return out;
+  }
   p.hand.forEach(id=>{
     const t=T[id];
     const l=(t.a===G.openL||t.b===G.openL);
@@ -408,10 +431,18 @@ function applyPlay(seat,mv){
   }
   G.scrollTo=side==='L'?'L':'R';
   G.lastSide=side==='L'?'L':'R';
+  G.lastSeat=seat;
   G.passes=0;
   G.note='';
   if(G.mode==='fives'){
-    const sum=G.chain.length===1?G.openL*2:G.openL+G.openR;
+    let sum;
+    if(G.chain.length===1){ sum=G.chain[0].l+G.chain[0].r; }
+    else {
+      const lt=G.chain[0], rt=G.chain[G.chain.length-1];
+      const lv=(lt.l===lt.r)?lt.l*2:lt.l;
+      const rv=(rt.l===rt.r)?rt.r*2:rt.r;
+      sum=lv+rv;
+    }
     if(sum>0&&sum%5===0){G.boardPts[p.team]+=sum;G.note=`+${sum} على الخمسات`;}
     else G.note='';
   }
@@ -456,39 +487,36 @@ function pips(p){return p.hand.reduce((s,id)=>s+T[id].p,0);}
 
 function endRound(winnerSeat,how){
   G.phase='over';
-  const teams=[0,1];
   const totals=[0,0];
   G.players.forEach(p=>{totals[p.team]+=pips(p);});
   let winTeam=null;
   if(winnerSeat!=null) winTeam=teamOf(winnerSeat);
-  else {
-    if(totals[0]<totals[1]) winTeam=0;
-    else if(totals[1]<totals[0]) winTeam=1;
-    else winTeam=null;
-  }
+  else if(totals[0]<totals[1]) winTeam=0;
+  else if(totals[1]<totals[0]) winTeam=1;
   let gain=0;
+  G.scores[0]+=G.boardPts[0]; G.scores[1]+=G.boardPts[1];
+  if(winTeam!=null){ gain=totals[1-winTeam]; G.scores[winTeam]+=gain; }
+  // who opens the next round
   if(winTeam!=null){
-    gain=totals[1-winTeam];
-    G.scores[winTeam]+=G.boardPts[winTeam];
-    G.scores[1-winTeam]+=G.boardPts[1-winTeam];
-    G.scores[winTeam]+=gain;
+    G.opener=(winnerSeat!=null)?winnerSeat:G.players.findIndex(p=>p.team===winTeam);
+    if(G.opener<0) G.opener=0;
   } else {
-    G.scores[0]+=G.boardPts[0]; G.scores[1]+=G.boardPts[1];
+    G.opener=(G.lastSeat!=null)?G.lastSeat:0;   // tied blocked round: last to play opens
   }
-  if(winTeam!=null) G.roundWins[winTeam]=(G.roundWins[winTeam]||0)+1;
   G.roundInfo={winnerSeat,winTeam,how,gain,totals,board:[G.boardPts[0],G.boardPts[1]],round:G.round,
-    roundWins:G.roundWins.slice(),scores:G.scores.slice()};
+    scores:G.scores.slice(),tie:winTeam==null,target:G.target};
   if(G.headless){ (G.trace=G.trace||[]).push({r:G.round,w:winTeam,how,gain,board:G.boardPts.slice(),scores:G.scores.slice(),left:G.players.map(p=>p.hand.length)}); }
   profile.rounds++;
   if(winTeam===0){profile.best=Math.max(profile.best,gain+G.boardPts[0]);}
-  saveProfile();
-  // match over?
-  const need=Math.ceil(G.bestOf/2);
-  const over=(G.roundWins[0]>=need)||(G.roundWins[1]>=need)||(G.round>=G.bestOf);
+  const over=G.scores[0]>=G.target||G.scores[1]>=G.target;
   if(over){
-    G.matchWinner=G.roundWins[0]>G.roundWins[1]?0:(G.roundWins[1]>G.roundWins[0]?1:(G.scores[0]>=G.scores[1]?0:1));
+    G.matchWinner=G.scores[0]>=G.scores[1]?0:1;
+    profile.matches++;
+    if(G.matchWinner===0){profile.wins++;profile.coins+=60;profile.lp+=18;}
+    else {profile.coins+=10;profile.lp=Math.max(0,profile.lp-12);}
     clearSave();
   } else { save(); }
+  saveProfile();
   if(!G.headless){ if(over) showMatchSheet(); else showRoundSheet(); }
 }
 
@@ -681,11 +709,12 @@ function note(msg){G.note=msg;renderStatus();}
 
 function render(){
   if(G.headless) return;
-  $('scoreUs').textContent=ar(G.scores[0]);
-  $('scoreThem').textContent=ar(G.scores[1]);
+  $('scoreUs').textContent=ar(G.scores[0]+(G.boardPts?G.boardPts[0]:0));
+  $('scoreThem').textContent=ar(G.scores[1]+(G.boardPts?G.boardPts[1]:0));
   $('chipMode').textContent=G.mode==='fives'?'خمسات':'بلوك';
   $('chipTarget').textContent='لـ '+ar(G.target);
   $('btnSound').textContent=S.sound?'🔊':'🔇';
+  const sb=$('stockBadge'); if(sb) sb.textContent='الستوك · '+(G.stock?G.stock.length:0);
   renderSeats(); renderChain(); renderHand(); renderStatus();
 }
 
@@ -820,7 +849,14 @@ function renderHand(){
     d.innerHTML=halfHTML(T[id].a)+halfHTML(T[id].b);
     d.dataset.id=id;
     d.addEventListener('click',()=>onTile(id));
-    box.appendChild(d);
+    const cell=document.createElement('div');
+    cell.className='handcell';
+    cell.appendChild(d);
+    const sum=document.createElement('span');
+    sum.className='sum';
+    sum.textContent=(T[id].a+T[id].b);
+    cell.appendChild(sum);
+    box.appendChild(cell);
   });
 }
 function legalMovesFor(p){return D.legalMoves(p);}
@@ -931,6 +967,7 @@ function showRoundSheet(){
   body+='<div class="row"><span>أحجارك</span><b>'+ar(r.totals[0])+'</b></div>';
   if(G.mode==='fives') body+='<div class="row"><span>نقاط الخمسات</span><b>'+ar(r.board[0])+' / '+ar(r.board[1])+'</b></div>';
   body+='<div class="row"><span>الهدف</span><b>'+ar(G.target)+'</b></div>';
+  if(tie) body+='<div class="row"><span>التعادل</span><b>مفيش نقاط · بنكمل</b></div>';
   body+='<div class="hands">'+hands+'</div>';
   body+='<button class="btn" onclick="DOMINO_UI.nextRound()">الجولة الجاية</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.share()">شارك النتيجة</button>';
@@ -955,15 +992,16 @@ function showMatchSheet(){
 
 function showRules(){
   const b='<h2>القواعد</h2><div class="sub">دومينو مصري · ٢٨ حجر من ٠ لـ ٦</div><ul>'+
-  '<li>كل واحد بياخد <span class="k">٧ أحجار</span>. في الفردي فاضل <span class="k">١٤ حجر</span> في الستوك.</li>'+
-  '<li>اللي معاه <span class="k">٦-٦</span> بيبدأ. مفيش؟ أعلى دبل، وبعدها أعلى حجر.</li>'+
+  '<li>كل واحد بياخد <span class="k">٧ أحجار</span>. في الفردي فاضل <span class="k">١٤ حجر</span> في الستوك. في <span class="k">٢ ضد ٢</span> الـ٢٨ حجر بيتوزعوا كلهم ومفيش ستوك.</li>'+
+  '<li><span class="k">الجولة الأولى</span>: اللي معاه أعلى دبل بيبدأ ولازم يلعبه (٦-٦ لو موجودة، وإلا أعلى دبل، وإلا أعلى حجر).</li>'+
+  '<li><span class="k">من الجولة التانية</span>: اللي كسب الجولة اللي فاتت يبدأ بأي حجر. لو اللي فاتت قفلت، اللي نقاطه أقل يبدأ. لو تعادل، آخر واحد لعب يبدأ.</li>'+
   '<li>بتلعب حجر طرفه من نفس رقم طرف الطاولة، شمال أو يمين.</li>'+
   '<li>مفيش حجر ينفع؟ <span class="k">بتسحب من الستوك</span> لحد ما يركب. الستوك خلص؟ <span class="k">باص</span>.</li>'+
-  '<li>خلصت أحجارك؟ <span class="k">دومينو</span> — وتاخد مجموع اللي في إيد الخصم.</li>'+
-  '<li>الطاولة قفلت والكل باص؟ اللي نقاطه <span class="k">أقل</span> ياخد مجموع نقاط الخصم.</li>'+
-  '<li>في <span class="k">الخمسات</span>: كل مرة الطرفين مجموعهم يقبل القسمة على ٥، بتاخد قدهم نقاط على طول.</li>'+
-  '<li>أول واحد يوصل هدف الماتش (٣٠ / ١٠٠ / ٢٠٠) يكسب.</li>'+
-  '<li>في ٢ ضد ٢: إنت وشريكك فريق، والخصمين فريق تاني.</li></ul>'+
+  '<li>خلصت أحجارك؟ <span class="k">دومينو</span> — وتاخد مجموع نقاط اللي في إيد الخصم.</li>'+
+  '<li>الطاولة قفلت والكل باص؟ اللي نقاطه <span class="k">أقل</span> ياخد مجموع نقاط الخصم. لو النقاط متساوية، <span class="k">مفيش نقاط</span> لحد والجولة اللي بعدها بتتلعب عادي.</li>'+
+  '<li>في <span class="k">الخمسات</span>: كل مرة مجموع الطرفين يقبل القسمة على ٥، بتاخد قدهم نقاط على طول والنقاط بتظهر في النتيجة فوراً. الدبل على الطرف بيتحسب <span class="k">مرتين</span> (٦-٦ = ١٢، ٥-٥ = ١٠).</li>'+
+  '<li>في ٢ ضد ٢: إنت وشريكك فريق، والخصمين فريق تاني، والنقاط بتتجمع للفريق كله.</li>'+
+  '<li>الماتش جولات ورا بعض. نقاط كل جولة بتتجمع، وأول فريق يوصل <span class="k">الهدف</span> (٣٠ / ١٠٠ / ٢٠٠) يكسب الماتش — مش اللي كسب آخر جولة.</li></ul>'+
   '<div class="note">اللعبة كلها على الموبايل. مفيش سيرفر ومفيش نت — الأرقام والفلوس والرتب محفوظة عندك بس.</div>'+
   '<button class="btn" onclick="DOMINO_UI.close()">تمام</button>';
   openSheet(b);
