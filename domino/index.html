@@ -472,18 +472,19 @@ body{
   .side{display:flex;order:2;flex:1 1 0;min-width:0;flex-direction:column;
     justify-content:flex-start;gap:0;height:calc(100dvh - 84px);overflow:hidden}
   .oppnote{padding:0 6px;margin:0}
-  .last{margin:0}
-  .status{margin:1px 0;width:100%;align-self:stretch;min-height:0;padding:2px 6px}
+  .last{margin:0;padding:2px 6px 0;min-height:12px;max-height:18px;font-size:10px;line-height:16px}
+  .status{margin:1px 0;width:100%;align-self:stretch;min-height:0;max-height:20px;
+    padding:1px 6px !important;font-size:12.5px !important;line-height:1.3}
   .mebar{justify-content:flex-start;padding:0}
   .handwrap{width:auto;margin:1px 0 0;padding:5px 4px 3px;border-radius:12px;overflow:hidden}
   .undobar{width:auto;margin:0;padding:6px 0 0}
-  .undobar button{height:32px;font-size:13px;border-radius:10px;min-height:0;padding:0 8px}
+  .undobar button{height:44px;min-height:44px;font-size:13px;border-radius:10px;padding:0 8px}
   .hand .tile.sel{transform:none}
   /* landscape: no room above the board, so the opponent plate sits INSIDE the
      felt's top padding as a centred pill - fully clear of the rail, never over it
      (it used to start 3.3px below the rail's top edge at 55% opacity, which reads
      as a plate half buried in the gold frame). */
-  .s-top{top:calc(4.99cqw);left:0;width:100%;height:auto}
+  .s-top{top:calc(4.99cqw);left:calc(4.05cqw);width:calc(100% - 8.1cqw);height:auto}
   .s-top .plate{height:28px;width:max-content;max-width:88cqw;margin:0 auto;border-radius:10px;gap:5px;padding:0 9px;
     opacity:.9}
   .s-top .plate.turn{opacity:1}
@@ -1203,10 +1204,14 @@ function render(){
   const sb=$('stockBadge');
   if(sb){ const n=G.stock?G.stock.length:0; sb.textContent=n?('الستوك · '+ar(n)):'الستوك فاضي'; }
   renderSeats(); renderHand(); renderChain(); renderStatus();
-  // if the stack still runs past the viewport, shrink the hand until it fits
+  // if the stack still runs past the screen (or past the side column in landscape,
+  // which clips), shrink the hand until it fits
   const ub=document.querySelector('.undobar');
+  const tbl=$('table');
+  const tcs=tbl?getComputedStyle(tbl):null;
+  const limit=((tbl?tbl.getBoundingClientRect().bottom:(window.innerHeight||800))-(tcs?parseFloat(tcs.paddingBottom)||0:0));
   for(let i=0;i<6&&ub;i++){
-    const over=Math.round(ub.getBoundingClientRect().bottom-(window.innerHeight||800));
+    const over=Math.round(ub.getBoundingClientRect().bottom-limit);
     if(over<=1||__handShrink>80) break;
     __handShrink+=over+1; renderHand();
   }
@@ -1239,44 +1244,55 @@ function seatElFor(i){
   if(i===0) return $('seatMe');
   return __seatEls[i]||null;
 }
+/* the avatar glyph: a generated seat name (لاعب ١, لاعب ٢ ...) is not a person, so
+   its initial is meaningless - use the seat number. Real names keep their letter. */
+function initialFor(p,pi){
+  const nm=((p&&p.name)||'').trim();
+  return /^لاعب/.test(nm)?ar(pi+1):(nm.charAt(0)||'?');
+}
 function plateHTML(p,pi,turn,compact){
   const fan=Array.from({length:Math.min(p.hand.length,8)},()=>'<i></i>').join('');
   const cls=(compact?'chip2':'plate')+(turn?' turn':'');
   if(compact){
     return '<div class="'+cls+'" data-seat="'+pi+'">'+
-      '<div class="pav">'+avatarSVG((p.name||'?').trim().charAt(0),pi)+'<span class="ring"></span></div>'+
+      '<div class="pav">'+avatarSVG(initialFor(p,pi),pi)+'<span class="ring"></span></div>'+
       '<b class="nm">'+p.name+'</b><span class="ct">'+ar(p.hand.length)+' حجر</span></div>';
   }
   return '<div class="'+cls+'" data-seat="'+pi+'">'+
-    '<div class="pav">'+avatarSVG((p.name||'?').trim().charAt(0),pi)+'<span class="ring"></span></div>'+
+    '<div class="pav">'+avatarSVG(initialFor(p,pi),pi)+'<span class="ring"></span></div>'+
     '<div class="col"><b class="nm">'+p.name+'</b><span class="ct">'+ar(p.hand.length)+' حجر</span></div>'+
     '<div class="fan">'+fan+'</div></div>';
 }
 function renderSeats(){
   const legacy=$('seats'); if(legacy) legacy.style.display='none';
   ['seatLeft','seatTop','seatRight'].forEach(id=>{const el=$(id); if(el) el.innerHTML='';});
-  const opp=G.players.map((p,i)=>i).filter(i=>i!==0);
+  // the seat under the table is the one playing right now (pass-and-play follows
+  // the active player, the hand bar already does), and the seats around the table
+  // are the OTHERS, rotated from that seat - so nobody is shown twice and every
+  // count on screen belongs to a hand that exists.
+  const meSeat=(activeHuman()!=null)?activeHuman():humanSeat();
+  const n=G.players.length;
+  const opp=[]; for(let k=1;k<n;k++) opp.push((meSeat+k)%n);
   __seatEls={};
   const turnOf=i=>G.turn===i&&G.phase!=='over';
   if(opp.length>=3){
-    // top plate = the second opponent, left/right chips = first and third
+    // top plate = the player straight across, left/right chips = the two beside
     const [a,b,c]=opp;
     const top=$('seatTop'); if(top){ top.innerHTML=plateHTML(G.players[b],b,turnOf(b),false); __seatEls[b]=top; }
     const l=$('seatLeft'); if(l){ l.innerHTML=plateHTML(G.players[a],a,turnOf(a),true); __seatEls[a]=l; }
     const r=$('seatRight'); if(r){ r.innerHTML=plateHTML(G.players[c],c,turnOf(c),true); __seatEls[c]=r; }
   } else {
     const a=opp[0];
-    const top=$('seatTop'); if(top){ top.innerHTML=plateHTML(G.players[a],a,turnOf(a),false); __seatEls[a]=top; }
+    const top=$('seatTop'); if(top&&G.players[a]){ top.innerHTML=plateHTML(G.players[a],a,turnOf(a),false); __seatEls[a]=top; }
   }
   const me=$('seatMe');
   // the plate under the table is the player who is playing RIGHT NOW: in local
   // pass-and-play the hand bar already follows activeHuman(), so the plate and its
   // count have to follow the same seat in the same tick, or the count lies.
-  const meSeat=(activeHuman()!=null)?activeHuman():humanSeat();
   if(me&&G.players[meSeat]){
     const p=G.players[meSeat], turn=turnOf(meSeat);
     const local=G.players.filter(q=>q.human).length>1;
-    const initial=local?(p.name||'?').trim().charAt(0):'إ';
+    const initial=local?initialFor(p,meSeat):'إ';
     me.innerHTML='<div class="plate'+(turn?' turn':'')+'" data-seat="'+meSeat+'">'+
       '<div class="pav">'+avatarSVG(initial,meSeat)+'<span class="ring"></span></div>'+
       '<div class="col"><b class="nm">'+(local?p.name:'إنت')+'</b>'+
