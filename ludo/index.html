@@ -954,7 +954,7 @@ function stopClock() { clearTimeout(view.timer); view.timer = null; }
 function startGame(level) {
   stopClock();
   view.level = level || view.level;
-  view.over = false; view.choosing = false; view.busy = false;
+  view.over = false; view.choosing = false; view.busy = false; view.blocked = false;
   S = E.newGame({ levels: [view.level, view.level, view.level, view.level], first: 0 });
   S.seats[0].level = "human";
   $("g-sub").textContent = "ضد 3 كمبيوتر · " + (LEVELS.filter(function (l) { return l.id === view.level; })[0] || LEVELS[1]).name;
@@ -965,7 +965,7 @@ function startGame(level) {
 }
 
 function doRoll() {
-  if (!S || S.phase !== "roll" || view.over || view.busy) return;
+  if (!S || S.phase !== "roll" || view.over || view.busy || view.blocked) return;
   view.busy = true;
   DICE.classList.add("is-rolling");
   var who = S.turn;
@@ -978,6 +978,7 @@ function doRoll() {
     var moves = r.moves || [];
     if (!moves.length) {
       $("status").innerHTML = (who === 0 ? "مفيش حركة للزهر" : NAMES[who] + " ملقاش حركة") + " — الدور اللي بعده";
+      view.blocked = true;
       after(820, advance); return;
     }
     if (S.turn === 0) { view.choosing = true; render(); }
@@ -999,7 +1000,7 @@ function applyMove(m) {
   if (S.phase === "over") { after(340, showResult); return; }
   step();
 }
-function advance() { E.next(S); view.choosing = false; render(); step(); }
+function advance() { view.blocked = false; E.next(S); view.choosing = false; render(); step(); }
 function step() {
   if (!S || view.over) return;
   if (S.phase === "over") { after(300, showResult); return; }
