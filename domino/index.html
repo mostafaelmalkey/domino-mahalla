@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="68cd1a4e">
+<html lang="ar" dir="rtl" data-build="31b30d85">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -629,7 +629,7 @@ body{
       <button id="btnStats">إحصائياتي</button>
       <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">68cd1a4e</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">31b30d85</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -976,11 +976,24 @@ function beginTurn(){
   }
   // cannot play
   if(G.stock.length){   // any format draws from the stock, not just 1v1
-    const n=drawTo(p);
-    G.note='';
-    if(!p.human) noteFor(n?(p.name+' سحب '+arN(n)+' من الستوك'):'',G.turn);
-    if(legalMoves(p).length){ G.phase='play'; G.sel=null; render(); if(!p.human) queueAI(); return; }
-    return doPass();
+    // one tile per beat, said out loud for both sides. drawTo() used to take the
+    // whole stock in a single call, which reads as the opponent helping itself
+    // (and as the game freezing, for the human).
+    if(G.drawing) return;                       // a beat is already scheduled
+    const took=G.stock.pop();
+    p.hand.push(took); sortHand(p); save(); tileAudit('draw');
+    if(p.human) G.note='سحبت '+arN(1)+' من الستوك';
+    else noteFor(p.name+' سحب '+arN(1)+' من الستوك',G.turn);
+    render();
+    if(legalMoves(p).length){
+      G.phase='play'; G.sel=null; render();
+      if(!p.human) queueAI();
+      else if(G.queuedTile!=null){ const q=G.queuedTile; G.queuedTile=null; try{ if(window.__tile) window.__tile(q); }catch(e){} }
+      return;
+    }
+    G.drawing=true;
+    setTimeout(()=>{ G.drawing=false; if(G.phase==='play'||G.phase==='draw') beginTurn(); },320);
+    return;
   }
   G.note='';
   if(!p.human) noteFor(p.name+' عدّى',G.turn);
@@ -998,6 +1011,7 @@ function pips(p){return p.hand.reduce((s,id)=>s+T[id].p,0);}
 
 function endRound(winnerSeat,how){
   G.phase='over';
+  G.drawing=false;
   G.hist=[];      // AE: nothing before the round boundary may be undone
   G.sel=null; G.queuedTile=null;
   const totals=[0,0];
@@ -1164,7 +1178,7 @@ function chooseMove(seat){
     return best;
   }
   const level=diff==='hard'?2:0;
-  if(diff==='normal'&&Math.random()<0.18) return moves[Math.floor(Math.random()*moves.length)];
+  if(diff==='normal'&&Math.random()<0.34) return moves[Math.floor(Math.random()*moves.length)];
   // every both-ends tile is tried on both sides
   const cands=[];
   for(const m of moves){
@@ -1215,7 +1229,13 @@ function chooseMove(seat){
 function queueAI(){
   if(G.headless) return;
   const seat=G.turn;
-  setTimeout(()=>{ if(G.phase==='over'||G.turn!==seat) return; aiAct(seat); },230+Math.random()*230);
+  // a beat you can read: shorter on a forced move, longer when there are two
+  // ends to choose between. Under a second either way - this is table feel, not
+  // a wait.
+  const mv=legalMoves(G.players[seat]);
+  const realChoice=mv.some(m=>m.side==='B')&&G.openL!==G.openR;
+  const base=realChoice?520:300;
+  setTimeout(()=>{ if(G.phase==='over'||G.turn!==seat) return; aiAct(seat); },base+Math.random()*200);
 }
 
 function aiAct(seat){
