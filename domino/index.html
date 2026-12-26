@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="526d8003">
+<html lang="ar" dir="rtl" data-build="68cd1a4e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1a1f'/><rect x='14' y='10' width='36' height='44' rx='6' fill='%23f8f1e4'/><rect x='16' y='31' width='32' height='2' fill='%2316232a'/><circle cx='24' cy='20' r='3' fill='%2316232a'/><circle cx='40' cy='20' r='3' fill='%2316232a'/><circle cx='24' cy='42' r='3' fill='%2316232a'/><circle cx='32' cy='42' r='3' fill='%2316232a'/><circle cx='40' cy='42' r='3' fill='%2316232a'/></svg>">
 <style>
 :root{
---asphalt:#0b1a1f; --asphalt2:#14282f; --cream:#f8f1e4; --muted:#9fb0b6;
+--asphalt:#0b1a1f; --asphalt2:#14282f; --cream:#f8f1e4; --muted:#b9c9cc;
 --gold:#f2b53c; --gold2:#ffd479; --teal:#2f9c8a; --teal2:#67c3b1; --red:#e0533f;
 --felt:#0f3b34; --felt2:#0a2b26; --tile:#f8f1e4; --pip:#16232a;
 --font:"Cairo","SF Arabic","Geeza Pro","Segoe UI",system-ui,Tahoma,Arial,sans-serif;
@@ -47,10 +47,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .primary small{font-size:12px;font-weight:700;opacity:.72}
 .opts{display:flex;flex-direction:column;gap:9px;margin-top:2px}
 .opt{}
-.opt .lbl{font-size:12px;color:var(--muted);margin:0 2px 5px}
+.opt .lbl{font-size:12.5px;color:#d7e2e2;font-weight:800;margin:0 2px 5px;letter-spacing:.2px}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:700;color:#cfe0dc;line-height:1.25}
-.seg button small{display:block;font-size:10px;font-weight:600;opacity:.7;margin-top:2px}
+.seg button{flex:1;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700;color:#eef3f1;line-height:1.25}
+.seg button small{display:block;font-size:10.5px;font-weight:700;opacity:.92;margin-top:2px;color:#e4dccb}
 .seg button.on{background:linear-gradient(180deg,#f2b53c,#c88a1c);border-color:#ffe9b0;color:#2a1a06;
   font-weight:900;box-shadow:0 2px 0 #7a4d0a}
 .seg button.on small{opacity:.85;color:#3a2606}
@@ -59,7 +59,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   box-shadow:0 3px 0 #170c33;margin-top:8px}
 .links{display:flex;gap:8px;padding-top:8px}
 .links button{flex:1;padding:11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:700;color:#cfe0dc}
-.foot{text-align:center;font-size:11px;color:#6f858a;padding-top:4px}
+.foot{text-align:center;font-size:11px;color:#a9b8bb;padding-top:4px}
 
 /* ---------- table ---------- */
 #table{gap:6px;padding-left:8px;padding-right:8px}
@@ -543,6 +543,26 @@ body{
 .chain .tile.turn{background:#ecdcb4 !important;box-shadow:inset 0 0 0 2px rgba(200,138,28,.55),0 2px 0 #bda173,0 3px 0 rgba(0,0,0,.32)}
 .chain .tile.turn::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);
   width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6px solid #c88a1c}
+
+/* contrast pass (tester-14, half-brightness): the floor for small text is now
+   near-white on the chrome, and the purple-on-purple chips get real contrast.
+   Gold, felt and cream were already right; this makes the rest behave like them. */
+.last{font-size:13.5px !important;color:#eae2d2 !important;font-weight:700 !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.9);opacity:1 !important}
+.oppnote{font-size:12.5px !important;color:#d9d0be !important;font-weight:600 !important;opacity:1 !important}
+.topbar .meta span{color:#f3e9d0 !important;background:rgba(255,255,255,.10) !important;
+  border-color:rgba(255,214,138,.55) !important}
+.sheet .sub{color:#cfd8d6 !important;font-weight:600}
+.sheet .big .us,.sheet .big .them{font-weight:900 !important}
+.sheet .big{text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.sheet .row span{color:#cfd8d6 !important}
+.sheet .row b{color:#f8f1e4 !important}
+
+.statusrow{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.statusrow .status{margin:0}
+.gloss{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,214,138,.55);
+  background:rgba(242,181,60,.14);color:#ffd479;font-weight:900;font-size:14px;line-height:1;padding:0;
+  display:grid;place-items:center}
 </style>
 </head>
 <body class="ds">
@@ -609,7 +629,7 @@ body{
       <button id="btnStats">إحصائياتي</button>
       <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">526d8003</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">68cd1a4e</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -643,7 +663,7 @@ body{
       <div class="oppnote" id="oppNote"></div>
   
       <div class="last" id="lastMove"></div>
-      <div class="status" id="status">دورك</div>
+      <div class="statusrow"><div class="status" id="status">دورك</div><button id="btnGloss" class="gloss" aria-label="معاني الكلمات">؟</button></div>
   
       <div class="mebar" id="seatMe"></div>
       <div class="handwrap">
@@ -829,18 +849,18 @@ function applyPlay(seat,mv){
     G.chain.push({id:t.id,l:t.a,r:t.b,side:'B'});
     G.originIdx=0;
     G.openL=t.a; G.openR=t.b; G.firstMove=false;
-    G.last=`${p.name} بدأ بـ ${t.a}-${t.b}`;
+    G.last=`${p.name} بدأ بـ ${arN(t.a)}-${arN(t.b)}`;
   } else if(side==='L'){
     const other=(t.a===G.openL)?t.b:t.a;
     G.chain.unshift({id:t.id,l:other,r:G.openL,side:'L'});
     G.originIdx=(G.originIdx||0)+1;
     G.openL=other;
-    G.last=`${p.name} لعب ${t.a}-${t.b} على الشمال`;
+    G.last=`${p.name} لعب ${arN(t.a)}-${arN(t.b)} على الشمال`;
   } else {
     const other=(t.a===G.openR)?t.b:t.a;
     G.chain.push({id:t.id,l:G.openR,r:other,side:'R'});
     G.openR=other;
-    G.last=`${p.name} لعب ${t.a}-${t.b} على اليمين`;
+    G.last=`${p.name} لعب ${arN(t.a)}-${arN(t.b)} على اليمين`;
   }
   G.scrollTo=side==='L'?'L':'R';
   G.lastSide=side==='L'?'L':'R';
@@ -958,7 +978,7 @@ function beginTurn(){
   if(G.stock.length){   // any format draws from the stock, not just 1v1
     const n=drawTo(p);
     G.note='';
-    if(!p.human) noteFor(n?(p.name+' سحب '+n+' من الستوك'):'',G.turn);
+    if(!p.human) noteFor(n?(p.name+' سحب '+arN(n)+' من الستوك'):'',G.turn);
     if(legalMoves(p).length){ G.phase='play'; G.sel=null; render(); if(!p.human) queueAI(); return; }
     return doPass();
   }
@@ -1939,6 +1959,18 @@ function showMatchSheet(){
   countUp();
 }
 
+function showGloss(){
+  // the three words a beginner stops on, one tap away, where they meet them
+  const b='<h2>معاني الكلمات</h2><div class="sub">بالمصري وبس</div>'+
+  '<div class="row"><span>الستوك</span><b style="max-width:62%;text-align:start">باقي الأحجار اللي مش في إيد حد</b></div>'+
+  '<div class="row"><span>دبل</span><b style="max-width:62%;text-align:start">حجر وشّينهم نفس الرقم</b></div>'+
+  '<div class="row"><span>خمسات</span><b style="max-width:62%;text-align:start">نقط لما مجموع طرفين الطاولة يبقى من مضاعفات خمسة</b></div>'+
+  '<div class="row"><span>بلوك</span><b style="max-width:62%;text-align:start">اللي يخلص أحجاره يكسب</b></div>'+
+  '<div class="row"><span>باص</span><b style="max-width:62%;text-align:start">معاك حجر ما يركبش والستوك خلص</b></div>'+
+  '<div class="row"><span>دومينو</span><b style="max-width:62%;text-align:start">خلصت أحجارك</b></div>'+
+  '<button class="btn" onclick="DOMINO_UI.close()">تمام</button>';
+  openSheet(b);
+}
 function showRules(){
   const b='<h2>القواعد</h2><div class="sub">دومينو مصري · ٢٨ حجر من ٠ لـ ٦</div>'+
   // the words a beginner actually stops on, said plainly, first
@@ -2012,10 +2044,36 @@ function shareCard(){
   x.fillStyle=G.matchWinner===0?'#67c3b1':'#e0533f';
   x.font='bold 54px Cairo, system-ui, sans-serif';
   x.fillText(G.matchWinner===0?'كسبت الماتش':'خسرت الماتش',450,300);
-  x.fillStyle='#f8f1e4';x.font='bold 150px Cairo, system-ui, sans-serif';
-  x.fillText(ar(G.scores[0])+' – '+ar(G.scores[1]),450,470);
-  x.font='32px Cairo, system-ui, sans-serif';x.fillStyle='#9fb0b6';
-  x.fillText(ar(G.round)+' جولة',450,530);
+  // score lockup: two labelled panels, and every zero drawn as a designed ring
+  // instead of the bare dot this font uses at display size
+  function panel(px,label,val,color){
+    x.fillStyle='rgba(255,255,255,.055)';
+    x.beginPath();
+    if(x.roundRect){ x.roundRect(px,336,330,196,26); } else { x.rect(px,336,330,196); }
+    x.fill();
+    x.strokeStyle=color; x.lineWidth=2; x.stroke();
+    x.textAlign='center'; x.fillStyle='#cfd8d6';
+    x.font='bold 30px Cairo, system-ui, sans-serif';
+    x.fillText(label,px+165,392);
+    const str=ar(val);
+    x.font='bold 104px Cairo, system-ui, sans-serif';
+    const ws=[...str].map(ch=>x.measureText(ch).width);
+    const tot=ws.reduce((a,b)=>a+b,0);
+    let cx=px+165-tot/2;
+    x.textAlign='left';
+    [...str].forEach((ch,i)=>{
+      if(ch==='٠'){
+        x.strokeStyle=color; x.lineWidth=9;
+        x.beginPath(); x.arc(cx+ws[i]/2,468,17,0,Math.PI*2); x.stroke();
+      } else { x.fillStyle=color; x.fillText(ch,cx,502); }
+      cx+=ws[i];
+    });
+    x.textAlign='center';
+  }
+  panel(480,'إنت',G.scores[0],'#ffd479');
+  panel(90,'الخصم',G.scores[1],'#ff9d8a');
+  x.font='30px Cairo, system-ui, sans-serif';x.fillStyle='#cfd8d6';
+  x.fillText(ar(G.round)+' جولة',450,580);
   // tiles row
   // tile ids are a*7+b with a<=b, so only those exist (42 is not a tile: it
   // used to throw here and kill the whole share). Keep a guard anyway.
@@ -2046,18 +2104,27 @@ function drawPips(x,px,py,w,h,v){
 async function share(){
   const c=shareCard();
   const txt=(G.matchWinner===0?'كسبت ':'خسرت ')+ar(G.scores[0])+'–'+ar(G.scores[1])+' في دومينو المحلة';
+  // The native sheet is only offered on a phone: on desktop canShare() can say
+  // yes and share() can then resolve without showing anything, which is how this
+  // button went silent with no artifact and no error.
+  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+  if(mobile){
+    try{
+      const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+      const file=new File([blob],'domino.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],text:txt});
+        return;
+      }
+    }catch(e){ /* fall through to the file the player can actually keep */ }
+  }
   try{
-    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
-    const file=new File([blob],'domino.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],text:txt});
-      return;
-    }
-  }catch(e){}
-  try{
+    const url=c.toDataURL('image/png');
     const a=document.createElement('a');
-    a.download='domino-result.png';a.href=c.toDataURL('image/png');a.click();
-  }catch(e){}
+    a.download='domino-result.png'; a.href=url;
+    document.body.appendChild(a); a.click(); a.remove();
+    note('الكارت اتحفظ في التنزيلات');
+  }catch(e){ note('مش عارف أعمل الكارت على المتصفح ده'); }
 }
 
 /* ---------- menu ---------- */
@@ -2144,7 +2211,7 @@ window.DOMINO_UI_READY=true;
 function boot(){
   window.DOMINO_UI={setHand:(h)=>setHand(h),nextRound:()=>{unlockSheet();closeSheet();D.nextRound();render();},
     newMatch:()=>{unlockSheet();D.clearSave();D.newMatch();closeSheet();$('menu').hidden=true;$('table').hidden=false;render();if(!G.players[G.turn].human)D.queueAI();},
-    share:()=>share(), close:()=>closeSheet(), rules:()=>showRules(), home:()=>{unlockSheet();home();},
+    share:()=>share(), close:()=>closeSheet(), rules:()=>showRules(), gloss:()=>showGloss(), home:()=>{unlockSheet();home();},
     toggleHand:()=>{ setHand(S.handed==='left'?'right':'left'); paintMenu(); },
     handShrink:()=>__handShrink,
     resetStats:()=>{D.LS.del('profile');location.reload();},
@@ -2189,6 +2256,7 @@ function boot(){
     D.beginTurn();
   });
   $('btnSort').addEventListener('click',()=>{S.sorted=!S.sorted;S.sorted?D.sortHand(G.players[humanSeat()]):G.players.forEach(p=>p.hand.reverse());render();});
+  if($('btnGloss')) $('btnGloss').addEventListener('click',showGloss);
   if($('btnHand')) $('btnHand').addEventListener('click',()=>{ setHand(S.handed==='left'?'right':'left'); paintMenu(); });
   $('btnRules').addEventListener('click',showRules);
   $('btnStats').addEventListener('click',showStats);
