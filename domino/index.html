@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1a1f">
 <title>دومينو المحلة</title>
+<link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design-system.css">
+<link rel="stylesheet" href="screens.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b1a1f'/><rect x='14' y='10' width='36' height='44' rx='6' fill='%23f8f1e4'/><rect x='16' y='31' width='32' height='2' fill='%2316232a'/><circle cx='24' cy='20' r='3' fill='%2316232a'/><circle cx='40' cy='20' r='3' fill='%2316232a'/><circle cx='24' cy='42' r='3' fill='%2316232a'/><circle cx='32' cy='42' r='3' fill='%2316232a'/><circle cx='40' cy='42' r='3' fill='%2316232a'/></svg>">
 <style>
 :root{
@@ -148,7 +151,7 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
 @keyframes fall{to{transform:translateY(110vh) rotate(420deg);opacity:.1}}
 
 /* ---------- reference table extras ---------- */
-.stockbadge{position:absolute;top:8px;left:8px;z-index:5;font-size:10.5px;font-weight:800;color:#cfe6dc;
+.stockbadge{position:absolute;bottom:8px;left:8px;z-index:5;font-size:10.5px;font-weight:800;color:#cfe6dc;
   background:rgba(4,16,14,.62);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 9px}
 .stakechip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;font-size:10.5px;font-weight:900;
   color:#3a2606;background:linear-gradient(180deg,#ffd479,#e8a520);border-radius:999px;padding:3px 11px;
@@ -168,9 +171,17 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
 .undobar button{min-height:44px;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:800;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#cfe0dc}
 .undobar button:disabled{opacity:.4}
+
+.secondary{width:100%;padding:12px;border-radius:14px;font-size:13.5px;font-weight:800;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#cfe0dc;margin-top:8px}
+.score .av{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:900}
+.score .av.us{background:linear-gradient(160deg,#ffd479,#c88a1c);color:#3a2606}
+.score .av.them{background:linear-gradient(160deg,#f08a7a,#a33a2a);color:#2a0703}
+
+.oppnote{font-size:11px;color:#8fb3a9;text-align:center;min-height:14px;padding:0 12px}
 </style>
 </head>
-<body>
+<body class="ds">
 <div class="app">
 
   <section id="menu" class="screen">
@@ -188,6 +199,7 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
       <div class="coins" id="coinText">🪙 ٠</div>
     </div>
 
+    <button id="btnResume" class="secondary" hidden>كمّل الماتش القديم</button>
     <button id="btnPlay" class="primary">
       العب ماتش
       <small id="playSub">١ ضد ١ · ١٠٠ نقطة · عادي</small>
@@ -197,9 +209,9 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
       <div class="opt">
         <div class="lbl">مين بيلعب</div>
         <div class="seg" id="segFormat">
-          <button data-v="1v1">١ ضد ١<small>إنت والكمبيوتر</small></button>
-          <button data-v="2v2">٢ ضد ٢<small>إنت وشريكك</small></button>
-          <button data-v="local">اتنين على الموبايل<small>واحد ورا التاني</small></button>
+          <button data-v="1v1">١ ضد ١<small>إنت ضد الكمبيوتر</small></button>
+          <button data-v="2v2">٢ ضد ٢<small>إنت + شريك كمبيوتر ضد ٢ كمبيوتر</small></button>
+          <button data-v="local">اتنين على الموبايل<small>إنت وصاحبك · مفيش كمبيوتر</small></button>
         </div>
       </div>
       <div class="opt">
@@ -237,12 +249,13 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
   <section id="table" class="screen" hidden>
     <div class="topbar">
       <button id="btnMenu" class="icon">☰</button>
-      <div class="score"><span class="us" id="scoreUs">٠</span><em>–</em><span class="them" id="scoreThem">٠</span></div>
+      <div class="score"><span class="av us">إ</span><span class="us" id="scoreUs">٠</span><em>–</em><span class="them" id="scoreThem">٠</span><span class="av them">خ</span></div>
       <div class="meta"><span id="chipMode">بلوك</span><span id="chipTarget">لـ ١٠٠</span></div>
       <button id="btnSound" class="icon">🔊</button>
     </div>
 
     <div class="seats" id="seats"></div>
+    <div class="oppnote" id="oppNote"></div>
 
     <div class="felt" id="felt">
       <div class="stockbadge" id="stockBadge">الستوك · 14</div>
@@ -361,7 +374,7 @@ function startRound(){
   for(let k=0;k<n*7;k++) G.players[k%n].hand.push(ids.pop());
   G.stock=ids;
   G.chain=[]; G.openL=null; G.openR=null; G.passes=0; G.boardPts=[0,0]; G.originIdx=0;
-  G.sel=null; G.note=''; G.last=''; G.firstMove=true; G.scrollTo=null; G.reveal=null; G.guard=0; G.hist=[];
+  G.sel=null; G.note=''; G.oppNote=''; G.last=''; G.firstMove=true; G.scrollTo=null; G.reveal=null; G.guard=0; G.hist=[];
   G.players.forEach(p=>sortHand(p));
   G.openingTile=null;
   let starter=0;
@@ -487,15 +500,18 @@ function beginTurn(){
   if(G.phase==='over') return;
   const p=G.players[G.turn];
   if(!p) return;
+  G.note='';
   if(legalMoves(p).length){ G.phase='play'; G.sel=null; render(); if(!p.human) queueAI(); return; }
   // cannot play
   if(G.players.length===2&&G.stock.length){
     const n=drawTo(p);
-    G.note=n?`مفيش حجر ينفع · سحب ${n} من الستوك`:'';
+    G.note='';
+    if(!p.human) G.oppNote=n?(p.name+' سحب '+n+' من الستوك'):'';
     if(legalMoves(p).length){ G.phase='play'; G.sel=null; render(); if(!p.human) queueAI(); return; }
     return doPass();
   }
-  G.note='مفيش حجر ينفع';
+  G.note='';
+  if(!p.human) G.oppNote=p.name+' عدّى';
   doPass();
 }
 
@@ -953,15 +969,16 @@ function renderStatus(){
   if(G.phase==='over'){ txt=''; }
   else if(seat!=null){
     const mine=D.legalMoves(G.players[seat]).length>0;
-    txt='دورك'+(mine&&G.note?' · '+G.note:'');
+    txt='دورك';
     cls='you';
     if(G.sel) txt='فين تحطه؟ دوس على الطرف المضيء';
-    else if(!mine) txt='مفيش حجر ينفع · هتعدي';
+    else if(!mine) txt='دورك · مفيش حجر ينفع';
   } else {
     txt=(G.players[G.turn]?G.players[G.turn].name:'')+' بيلعب…'+(G.note?' · '+G.note:'');
   }
   el.textContent=txt;
   el.className='status '+cls;
+  const on=$('oppNote'); if(on) on.textContent=G.oppNote||'';
   const lm=$('lastMove');
   if(lm) lm.textContent=G.last?('آخر حركة · '+G.last):'';
 }
@@ -1010,7 +1027,7 @@ function hint(){
   G.hintId=mv.id;
   renderHand();
   if(mv.side==='B'&&G.chain.length>0&&G.openL!==G.openR){ G.sel={id:mv.id,sides:['L','R']}; renderChain(); }
-  setTimeout(()=>{G.hintId=null;renderHand();},1800);
+  setTimeout(()=>{G.hintId=null;renderHand();},3200);
 }
 
 /* ---------- sheets ---------- */
@@ -1088,6 +1105,10 @@ function showRules(){
   '<li>الطاولة قفلت والكل باص؟ اللي نقاطه <span class="k">أقل</span> ياخد مجموع نقاط الخصم. لو النقاط متساوية، <span class="k">مفيش نقاط</span> لحد والجولة اللي بعدها بتتلعب عادي.</li>'+
   '<li>في <span class="k">الخمسات</span>: كل مرة مجموع الطرفين يقبل القسمة على ٥، بتاخد قدهم نقاط على طول والنقاط بتظهر في النتيجة فوراً. الدبل على الطرف بيتحسب <span class="k">مرتين</span> (٦-٦ = ١٢، ٥-٥ = ١٠).</li>'+
   '<li>في ٢ ضد ٢: إنت وشريكك فريق، والخصمين فريق تاني، والنقاط بتتجمع للفريق كله.</li>'+
+  '<li><span class="k">السحب والباص أوتوماتيك</span>: لو مفيش حجر ينفع، اللعبة بتسحب من الستوك لوحدها، ولما الستوك يخلص بتعدي دورك لوحدها.</li>'+
+  '<li><span class="k">المستويات</span>: هادي بيلعب عشوائي على الله · عادي بيحسب بسيط · شاطر بيحسب رد الخصم وبيمنعك من الطرف اللي ينفعك.</li>'+
+  '<li><span class="k">الجلوس</span>: ١ ضد ١ إنت ضد الكمبيوتر · ٢ ضد ٢ إنت وشريك كمبيوتر ضد اتنين · اتنين على الموبايل مفيش كمبيوتر خالص.</li>'+
+  '<li><span class="k">مساعد</span> بينوّر الحجر اللي يستحق تلعبه · <span class="k">ترتيب</span> بيرتب إيدك · الحجر الباهت مش راكب على أي طرف.</li>'+
   '<li>الماتش جولات ورا بعض. نقاط كل جولة بتتجمع، وأول فريق يوصل <span class="k">الهدف</span> (٣٠ / ١٠٠ / ٢٠٠) يكسب الماتش — مش اللي كسب آخر جولة.</li></ul>'+
   '<div class="note">اللعبة كلها على الموبايل. مفيش سيرفر ومفيش نت — الأرقام والفلوس والرتب محفوظة عندك بس.</div>'+
   '<button class="btn" onclick="DOMINO_UI.close()">تمام</button>';
@@ -1184,6 +1205,9 @@ async function share(){
 }
 
 /* ---------- menu ---------- */
+function sigOf(o){ return o.format+'|'+o.mode+'|'+o.target+'|'+o.diff; }
+function savedSig(){ const s=D.LS.get('save',null); return s?sigOf(s):null; }
+
 function paintMenu(){
   const d=D.division();
   $('rankIcon').textContent=d.n.charAt(0);
@@ -1199,12 +1223,16 @@ function paintMenu(){
   const fmt=S.format==='2v2'?'اتنين ضد اتنين':(S.format==='local'?'اتنين على الموبايل':'واحد ضد واحد');
   const df=S.format==='local'?'':(S.diff==='hard'?' · شاطر':S.diff==='easy'?' · هادي':' · عادي');
   $('playSub').textContent=fmt+' · '+ar(S.target)+' نقطة'+df;
-  $('btnPlay').firstChild.textContent=(D.hasSave()?'كمّل الماتش':'العب ماتش');
+  const saved=D.hasSave(), same=saved&&savedSig()===sigOf(S);
+  $('btnPlay').firstChild.textContent=(saved&&same?'كمّل الماتش':'العب ماتش');
+  const rb=$('btnResume');
+  if(rb){ rb.hidden=!(saved&&!same); rb.textContent='كمّل الماتش القديم'; }
 }
 
 function startMatch(fresh){
   closeSheet();
-  if(fresh||!D.hasSave()){ D.clearSave(); D.newMatch(); }
+  const same=D.hasSave()&&savedSig()===sigOf(S);
+  if(fresh||!same){ D.clearSave(); D.newMatch(); }
   else if(!G.running){ D.restore(); }
   $('menu').hidden=true; $('table').hidden=false;
   render();
@@ -1236,6 +1264,7 @@ function boot(){
     toggleSound:()=>{S.sound=!S.sound;D.saveSettings();render();showGameMenu();}};
 
   $('btnPlay').addEventListener('click',()=>startMatch(false));
+  if($('btnResume')) $('btnResume').addEventListener('click',()=>{ D.saveSettings(); startMatch(false); });
   $('btnMenu').addEventListener('click',showGameMenu);
   $('btnSound').addEventListener('click',()=>{S.sound=!S.sound;D.saveSettings();render();});
   $('btnHint').addEventListener('click',hint);
