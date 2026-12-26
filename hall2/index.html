@@ -885,6 +885,19 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .m-win{ padding-top:4px !important; padding-bottom:4px !important }
 }
 .spin-btn:disabled{ opacity:.72; filter:saturate(.8) }
+
+/* وميض الفوز الكبير */
+.flash{
+  position:fixed;inset:0;pointer-events:none;opacity:0;z-index:60;
+  background:radial-gradient(58% 42% at 50% 46%,rgba(255,246,214,.85) 0%,rgba(255,214,120,.45) 34%,rgba(255,200,80,0) 72%);
+}
+.flash.on{animation:flashOnce .38s ease-out 1}
+@keyframes flashOnce{
+  0%{opacity:0}
+  14%{opacity:.92}
+  42%{opacity:.34}
+  100%{opacity:0}
+}
 </style>
 </head>
 <body>
@@ -1062,6 +1075,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   </div>
 </div>
 
+<div id="flash" class="flash" aria-hidden="true"></div>
 <div id="toast" class="toast"></div>
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <script>/* ===================================================================
@@ -1222,8 +1236,8 @@ function winMismatch(where, shown, summed){
    ثوابت الحركة — كل الماكينات بتستخدم نفس الأرقام من هنا
    =================================================================== */
 const TIMING = {
-  spinTotal: 1.05,      // كل البكرات بتقف في نفس اللحظة على كل ماكينة
-  reelStagger: 0.085,   // فرق الوقوف بين بكرة والتالية
+  spinTotal: 1.36,      // مدة أطول بكرة
+  reelStagger: 0.15,    // فرق الوقوف بين بكرة والتالية (٦ بكرات = ٠٫٧٥ ثانية فرق)
   anticipation: 1.35,   // البكرة الأخيرة لما يكون فيه سكاتر قادم
   countUp: 620,         // مدة عدّاد الفوز (ms)
   winFrames: 110        // كام فريم نفضل نرسم بعد آخر حركة
@@ -2929,7 +2943,7 @@ const Slots = {
       if(this.tt[i] >= 1) continue;
       allDone = false;
       this.tt[i] = Math.min(1, this.tt[i] + dt / this.dur[i]);
-      const e = 1 - Math.pow(1 - this.tt[i], 3);
+      const e = 1 - Math.pow(1 - this.tt[i], 4);
       this.pos[i] = this.start[i] + (this.end[i] - this.start[i]) * e;
     }
     if(allDone){ this.state = 'idle'; this.settle(); }
@@ -3646,7 +3660,8 @@ const Cluster = {
       for(let k=0;k<c.cols;k++){
         const p = Math.min(1, this.spinT / this.colDur[k]);
         if(p < 1) all = false;
-        const e = 1 - Math.pow(1-p, 3);
+        // منحنى أبطأ في الآخر: ٤٠٪ من المسافة بتقطع في أول ٦٠٪ من الوقت
+        const e = 1 - Math.pow(1-p, 4);
         this.colPos[k] = (1 - e) * this.colDist0[k];
         this.colBlur[k] = (1-p) * (1-p);
         if(p >= 1 && !this.colLand[k]){
@@ -3678,6 +3693,17 @@ const Cluster = {
     const res = this.evaluate();
     if(res.wins.length){
       this.winSet = this.winCellsOf(res.wins);
+      // ترتيب التوهج: الرموز بتنوّر واحدة ورا التانية مش مرة واحدة
+      this.winAt = {};
+      let wi = 0;
+      for(let q=0;q<res.wins.length;q++){
+        const cs = res.wins[q].cells || [];
+        for(let j=0;j<cs.length;j++){
+          const kk = cs[j][0] + ',' + cs[j][1];
+          if(this.winAt[kk] === undefined) this.winAt[kk] = wi++ * 70;
+        }
+      }
+      this.winT0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
       const add = res.wins.reduce(function(a,w){ return a + w.pay; }, 0);
       this.lastLines = this.lastLines.concat(res.wins);
       // الإجمالي = مجموع الشرايب بعد ما الكاسكيد الجديد اتضاف.
@@ -4047,14 +4073,16 @@ const Cluster = {
           const x = this.pad + k*cw + shake.x, y = this.pad + r*ch + this.off[r][k] + shake.y;
           if(y + ch < -4 || y > H + 4) continue;
           const key = r + ',' + k;
+          const wAge = this.winSet[key] ? (tnow - (this.winT0 || 0)) : -1;
+          const wOn = wAge >= (this.winAt ? (this.winAt[key] || 0) : 0);
           this.cellArt(ctx, x, y, this.grid[r][k], {
             key: key,
-            win: !!this.winSet[key],
+            win: !!this.winSet[key] && wOn,
             sticky: !!this.sticky[key],
             marks: this.marks[key] || 0,
             struck: !!this.struck[key],
             bounce: this.bounce[key] || 0,
-            pulse: this.winSet[key] ? (0.5 + 0.5*Math.sin(tnow*11)) : 0
+            pulse: wOn ? (0.5 + 0.5*Math.sin(tnow*11)) : 0
           });
         }
       }
@@ -5469,6 +5497,15 @@ const App = {
     btn.disabled = (Slots.state !== 'idle');
   },
 
+  /* وميض قصير للفوز الكبير */
+  bigFlash: function(){
+    const f = byId('flash');
+    if(!f) return;
+    f.classList.remove('on');
+    void f.offsetWidth;
+    f.classList.add('on');
+  },
+
   onWin: function(n, lines){
     const el = byId('m-win-n');
     if(el && FX && FX.countTo){ FX.countTo(el, n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620)); FX.pop(byId('m-win')); }
@@ -5657,7 +5694,7 @@ const App = {
 
   onClusterWin: function(n, lines){
     Sfx.coin();
-    if(n >= Cluster.bet * 20) Sfx.win();
+    if(n >= Cluster.bet * 20){ Sfx.win(); this.bigFlash(); }
     const el = byId('c-win-n');
     if(el){
       Cluster._counting = true;
