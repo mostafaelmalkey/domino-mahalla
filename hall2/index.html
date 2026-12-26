@@ -854,6 +854,17 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   height:100%;min-height:0;width:100%;max-width:none;margin:0;
   border-radius:8px !important;font-size:clamp(.8rem,3.2vw,1rem) !important;
 }
+
+/* =====================================================================
+   تخطيط الماكينة: الكابينة تلزق في الشريط العلوي، والبلاطة تلزق فيها
+   ===================================================================== */
+.m-stage, .c-stage, #screen-cluster .c-stage{
+  flex:0 0 auto !important; min-height:0; padding:0 !important;
+  display:flex; align-items:flex-start; justify-content:center; position:relative;
+}
+.cab{width:100%}
+.m-win{ margin:0 !important }
+.m-free{ top:6px !important }
 </style>
 </head>
 <body>
@@ -2922,21 +2933,21 @@ const Slots = {
     if(!c || !this.cv) return;
     const host = this.cv.parentElement;
     const rect = host.getBoundingClientRect();
-    const availW = Math.max(260, Math.floor(rect.width - 10));
-    const availH = Math.max(200, Math.floor(rect.height - 10));
+    const availW = Math.max(260, Math.floor(rect.width));
+    const availH = Math.max(200, Math.floor(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cellW = (availW - 16) / c.cols;
+    const cellW = (availW - 8) / c.cols;
     const imgMode = (typeof SYM_IMG !== 'undefined') && !!(c.symbols && c.symbols[0] && c.symbols[0].img);
     const cellH = imgMode
-      ? Math.min(cellW * 1.08, (availH - 16) / c.rows)
-      : Math.min(cellW * 2.5, (availH - 16) / c.rows);
-    const W = Math.round(cellW * c.cols + 16);
-    const H = imgMode ? Math.round(availH) : Math.round(cellH * c.rows + 16);
+      ? Math.min(cellW * 1.08, (availH - 8) / c.rows)
+      : Math.min(cellW * 2.5, (availH - 8) / c.rows);
+    const W = Math.round(cellW * c.cols + 8);
+    const H = imgMode ? Math.round(availH) : Math.round(cellH * c.rows + 8);
     this.W = W; this.H = H; this.dpr = dpr;
     this.cellW = cellW; this.cellH = cellH;
     this.cell = Math.min(cellW, cellH);
     this.gridW = cellW * c.cols; this.gridH = cellH * c.rows;
-    this.ox = 8; this.oy = Math.max(8, Math.round((H - cellH * c.rows) / 2));
+    this.ox = 4; this.oy = Math.max(8, Math.round((H - cellH * c.rows) / 2));
     this.cv.style.width = W + 'px';
     this.cv.style.height = H + 'px';
     this.cv.width = Math.round(W * dpr);
@@ -3394,7 +3405,7 @@ const MAX_CASCADE = 12;   // سقف الكاسكيد في اللفة الواح�
 
 const Cluster = {
   cfg: null, cv: null, ctx: null,
-  W: 0, H: 0, cw: 0, ch: 0, dpr: 1, pad: 13,
+  W: 0, H: 0, cw: 0, ch: 0, dpr: 1, pad: 4,
   grid: [], off: [], winSet: {},
   state: 'idle', timer: 0, spinWin: 0, bet: 100, free: 0,
   cascade: 0, mult: 1, rageLeft: 0, rageCount: 0, lastLines: [],
@@ -3453,12 +3464,12 @@ const Cluster = {
     const c = this.cfg;
     const host = this.cv.parentElement;
     const rect = host.getBoundingClientRect();
-    const availW = Math.max(240, Math.floor(rect.width - 12));
-    const availH = Math.max(200, Math.floor(rect.height - 12));
+    const availW = Math.max(240, Math.floor(rect.width));
+    const availH = Math.max(200, Math.floor(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let cw = Math.floor((availW - this.pad*2) / c.cols);
     let ch = Math.min(Math.floor(cw * 1.12), Math.floor((availH - this.pad*2) / c.rows));
-    cw = Math.min(cw, Math.floor(ch * 0.95));
+    cw = Math.min(cw, Math.floor(ch * 1.05));
     this.cw = cw; this.ch = ch; this.dpr = dpr;
     this.W = cw * c.cols + this.pad*2;
     this.H = ch * c.rows + this.pad*2;
@@ -4870,10 +4881,11 @@ const Cab = {
     const cab = stage ? stage.querySelector('.cab') : null;
     if(!stage || !cab) return;
     const r = stage.getBoundingClientRect();
-    const availW = Math.max(160, Math.floor(r.width - 4));
-    const availH = Math.max(180, Math.floor(r.height - 4));
+    const availW = Math.max(160, Math.floor(r.width || window.innerWidth));
+    // سقف الارتفاع = اللي فاضل من الشاشة بعد الصفوف التانية
+    const maxH = Math.max(220, Math.floor(window.innerHeight - 330));
     let w = availW, h = w / this.AR;
-    if(h > availH){ h = availH; w = h * this.AR; }
+    if(h > maxH){ h = maxH; w = h * this.AR; }
     cab.style.width = Math.round(w) + 'px';
     cab.style.height = Math.round(h) + 'px';
     const win = cab.querySelector('.cab-win');
@@ -4882,6 +4894,23 @@ const Cab = {
     const scrEl = document.getElementById('screen-' + scr);
     const ctr = scrEl ? scrEl.querySelector('.m-controls') : null;
     if(ctr && ctr.parentElement !== cab) cab.appendChild(ctr);
+    // توزيع الفراغ المتبقي على الصفوف اللي تحت البلاطة بدل ما يبقى فراغ ميت تحت
+    const scrBox = document.getElementById('screen-' + scr);
+    if(scrBox){
+      const rows = [];
+      let n = cab.parentElement.nextElementSibling;
+      while(n){
+        if(n.offsetHeight > 0 && !n.classList.contains('hidden') && getComputedStyle(n).display !== 'none') rows.push(n);
+        n = n.nextElementSibling;
+      }
+      for(let i=0;i<rows.length;i++) rows[i].style.marginTop = '';
+      const lastRow = rows[rows.length - 1];
+      if(lastRow){
+        const slack = Math.max(0, Math.floor(window.innerHeight - lastRow.getBoundingClientRect().bottom));
+        const per = rows.length ? Math.min(36, Math.floor(slack / rows.length)) : 0;
+        if(per > 2) for(let i=0;i<rows.length;i++) rows[i].style.marginTop = per + 'px';
+      }
+    }
     win.style.left = (this.WIN.x * 100).toFixed(3) + '%';
     win.style.top = (this.WIN.y * 100).toFixed(3) + '%';
     win.style.width = (this.WIN.w * 100).toFixed(3) + '%';
