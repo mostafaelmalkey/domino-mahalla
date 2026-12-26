@@ -400,8 +400,9 @@ body{
 
 /* stock badge: top-left of the felt, out of the chain's way */
 .stockbadge{position:absolute !important;left:1.54cqw;bottom:1.54cqw;right:auto !important;top:auto !important;
-  width:11.8cqw;height:7.2cqw;display:flex;align-items:center;justify-content:center;
-  font-size:2.6cqw;font-weight:800;border-radius:2cqw;
+  width:auto;min-width:11.8cqw;max-width:26cqw;height:auto;min-height:7.2cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;
+  padding:1cqw 1.6cqw;font-size:2.5cqw;font-weight:800;line-height:1.25;text-align:center;border-radius:2cqw;
   background:linear-gradient(180deg,rgba(26,15,63,.92),rgba(10,6,26,.92));
   border:1px solid rgba(255,214,138,.4);color:#ffd479;box-shadow:0 2px 6px rgba(0,0,0,.5);z-index:6}
 
@@ -1183,7 +1184,8 @@ function render(){
   $('chipTarget').textContent='لـ '+ar(G.target);
   if($('scoreLbl')) $('scoreLbl').textContent='النقاط · جولة '+(G.round||1);
   $('btnSound').innerHTML=icon(S.sound?'sound':'mute');
-  const sb=$('stockBadge'); if(sb) sb.textContent='الستوك · '+(G.stock?G.stock.length:0);
+  const sb=$('stockBadge');
+  if(sb){ const n=G.stock?G.stock.length:0; sb.textContent=n?('الستوك · '+ar(n)):'الستوك فاضي'; }
   renderSeats(); renderHand(); renderChain(); renderStatus();
   // if the stack still runs past the viewport, shrink the hand until it fits
   const ub=document.querySelector('.undobar');
@@ -1252,7 +1254,7 @@ function renderSeats(){
     me.innerHTML='<div class="plate'+(turn?' turn':'')+'" data-seat="0">'+
       '<div class="pav">'+avatarSVG('إ',0)+'<span class="ring"></span></div>'+
       '<div class="col"><b class="nm">'+(G.players.filter(q=>q.human).length>1?p.name:'إنت')+'</b>'+
-      '<span class="ct">'+ar(p.hand.length)+' حجر · '+G.scores[0]+' : '+G.target+'</span></div></div>';
+      '<span class="ct">'+ar(p.hand.length)+' حجر · '+ar(G.scores[0])+' : '+ar(G.target)+'</span></div></div>';
   }
 }
 
@@ -1526,7 +1528,7 @@ function onTile(id,srcEl){
   const me=G.players[G.turn];
   if(me&&me.human&&D.legalMoves(me).map(m=>m.id).indexOf(id)<0){
     if(G.firstMove&&G.openingTile!=null) note('الجولة الأولى لازم تبدأ بـ '+T[G.openingTile].a+'-'+T[G.openingTile].b);
-    else note('الحجر ده مش ركاب على '+G.openL+' ولا '+G.openR);
+    else note('الحجر ده مش راكب على '+ar(G.openL)+' ولا '+ar(G.openR));
     sfx('nope'); return;
   }
   if(G.readonly){ note('اللعبة مفتوحة في تاب تاني'); return; }
@@ -1710,12 +1712,12 @@ function shareCard(){
   x.fillStyle='#f8f1e4';x.font='bold 62px Cairo, system-ui, sans-serif';
   x.fillText('دومينو المحلة',450,140);
   x.fillStyle='#9fb0b6';x.font='30px Cairo, system-ui, sans-serif';
-  x.fillText(G.mode==='fives'?'خمسات · هدف '+G.target:'بلوك · هدف '+G.target,450,195);
+  x.fillText(G.mode==='fives'?'خمسات · هدف '+ar(G.target):'بلوك · هدف '+ar(G.target),450,195);
   x.fillStyle=G.matchWinner===0?'#67c3b1':'#e0533f';
   x.font='bold 54px Cairo, system-ui, sans-serif';
   x.fillText(G.matchWinner===0?'كسبت الماتش':'خسرت الماتش',450,300);
   x.fillStyle='#f8f1e4';x.font='bold 150px Cairo, system-ui, sans-serif';
-  x.fillText(G.scores[0]+' – '+G.scores[1],450,470);
+  x.fillText(ar(G.scores[0])+' – '+ar(G.scores[1]),450,470);
   x.font='32px Cairo, system-ui, sans-serif';x.fillStyle='#9fb0b6';
   x.fillText(G.round+' جولة',450,530);
   // tiles row
@@ -1745,7 +1747,7 @@ function drawPips(x,px,py,w,h,v){
 }
 async function share(){
   const c=shareCard();
-  const txt=(G.matchWinner===0?'كسبت ':'خسرت ')+G.scores[0]+'–'+G.scores[1]+' في دومينو المحلة';
+  const txt=(G.matchWinner===0?'كسبت ':'خسرت ')+ar(G.scores[0])+'–'+ar(G.scores[1])+' في دومينو المحلة';
   try{
     const blob=await new Promise(r=>c.toBlob(r,'image/png'));
     const file=new File([blob],'domino.png',{type:'image/png'});
