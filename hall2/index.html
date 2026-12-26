@@ -865,6 +865,26 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .cab{width:100%}
 .m-win{ margin:0 !important }
 .m-free{ top:6px !important }
+
+/* =====================================================================
+   أهداف اللمس: ٤٤ بكسل على الأقل لكل زرار
+   ===================================================================== */
+.icon-btn{ min-width:44px; min-height:44px; width:44px; height:44px }
+.pay-btn{ min-height:44px }
+.bet-btn{ min-width:44px; min-height:44px }
+.w-plus{ min-width:44px; min-height:44px; width:44px; height:44px }
+.cab .m-controls{
+  top:auto !important; bottom:2.4% !important; height:44px !important; min-height:44px;
+}
+.cab .m-controls .spin-btn{ min-height:44px !important; height:44px }
+@media (max-height:700px){
+  .c-ladder{ padding-top:2px }
+  .c-hint{ font-size:.6rem; line-height:1.3 }
+  .m-pay{ padding-top:4px }
+  .c-betrow, .c-btns{ padding-top:4px }
+  .m-win{ padding-top:4px !important; padding-bottom:4px !important }
+}
+.spin-btn:disabled{ opacity:.72; filter:saturate(.8) }
 </style>
 </head>
 <body>
@@ -4441,6 +4461,7 @@ const Cluster = {
     if(rng){ const bs = c.bets; rng.textContent = 'من ' + arNum(bs[0]) + ' لـ ' + arNum(bs[bs.length-1]); }
     const btn = byId('c-spin');
     btn.classList.toggle('off', !this.canSpin());
+    btn.disabled = (this.state !== 'idle');
     // شرايب المكسب: كل سطر بمجموعه، وفي الآخر الإجمالي — المجموع لازم يساوي رقم الفوز
     let html = '';
     let wildName = 'وايلد';
@@ -4880,10 +4901,26 @@ const Cab = {
     const stage = document.querySelector('#screen-' + scr + ' .m-stage, #screen-' + scr + ' .c-stage');
     const cab = stage ? stage.querySelector('.cab') : null;
     if(!stage || !cab) return;
-    const r = stage.getBoundingClientRect();
-    const availW = Math.max(160, Math.floor(r.width || window.innerWidth));
-    // سقف الارتفاع = اللي فاضل من الشاشة بعد الصفوف التانية
-    const maxH = Math.max(220, Math.floor(window.innerHeight - 330));
+    const scrEl0 = document.getElementById('screen-' + scr);
+    // 1) نصفّر هوامش التوزيع الأول ونقيس الصفوف اللي تحت البلاطة
+    const rows = [];
+    let n = stage.nextElementSibling;
+    while(n){
+      if(n.offsetHeight > 0 && !n.classList.contains('hidden') && getComputedStyle(n).display !== 'none') rows.push(n);
+      n = n.nextElementSibling;
+    }
+    for(let i=0;i<rows.length;i++) rows[i].style.marginTop = '';
+    // 2) سقف الارتفاع = الشاشة ناقص كل الصفوف التانية، مقيسة فعليًا
+    let otherH = 0;
+    if(scrEl0){
+      for(let i=0;i<scrEl0.children.length;i++){
+        const ch = scrEl0.children[i];
+        if(ch === stage) continue;
+        if(ch.offsetHeight > 0 && getComputedStyle(ch).display !== 'none') otherH += ch.offsetHeight;
+      }
+    }
+    const availW = Math.max(160, Math.floor(stage.getBoundingClientRect().width || window.innerWidth));
+    const maxH = Math.max(200, Math.floor(window.innerHeight - otherH - 10));
     let w = availW, h = w / this.AR;
     if(h > maxH){ h = maxH; w = h * this.AR; }
     cab.style.width = Math.round(w) + 'px';
@@ -4894,22 +4931,12 @@ const Cab = {
     const scrEl = document.getElementById('screen-' + scr);
     const ctr = scrEl ? scrEl.querySelector('.m-controls') : null;
     if(ctr && ctr.parentElement !== cab) cab.appendChild(ctr);
-    // توزيع الفراغ المتبقي على الصفوف اللي تحت البلاطة بدل ما يبقى فراغ ميت تحت
-    const scrBox = document.getElementById('screen-' + scr);
-    if(scrBox){
-      const rows = [];
-      let n = cab.parentElement.nextElementSibling;
-      while(n){
-        if(n.offsetHeight > 0 && !n.classList.contains('hidden') && getComputedStyle(n).display !== 'none') rows.push(n);
-        n = n.nextElementSibling;
-      }
-      for(let i=0;i<rows.length;i++) rows[i].style.marginTop = '';
-      const lastRow = rows[rows.length - 1];
-      if(lastRow){
-        const slack = Math.max(0, Math.floor(window.innerHeight - lastRow.getBoundingClientRect().bottom));
-        const per = rows.length ? Math.min(36, Math.floor(slack / rows.length)) : 0;
-        if(per > 2) for(let i=0;i<rows.length;i++) rows[i].style.marginTop = per + 'px';
-      }
+    // 3) توزيع الفراغ المتبقي على الصفوف اللي تحت البلاطة بدل ما يبقى فراغ ميت تحت
+    const lastRow = rows[rows.length - 1];
+    if(lastRow){
+      const slack = Math.max(0, Math.floor(window.innerHeight - lastRow.getBoundingClientRect().bottom));
+      const per = rows.length ? Math.min(36, Math.floor(slack / rows.length)) : 0;
+      if(per > 2) for(let i=0;i<rows.length;i++) rows[i].style.marginTop = per + 'px';
     }
     win.style.left = (this.WIN.x * 100).toFixed(3) + '%';
     win.style.top = (this.WIN.y * 100).toFixed(3) + '%';
@@ -4955,7 +4982,6 @@ const App = {
     setInterval(function(){ App.chatTick(); }, 4200);
     requestAnimationFrame(this.loop);
     this.fitGrid();
-    this.debug();
   },
 
   /* فك تشفير كل صور الرموز قبل أول لفة — عشان أول لفة متتهزش */
@@ -5499,6 +5525,8 @@ const App = {
     if(free){ label.textContent = 'لفة مجانية'; btn.setAttribute('aria-label', 'لفة مجانية — فاضل ' + ar(Slots.freeSpins)); btn.classList.remove('off'); }
     else if(Save.d.coins < Slots.bet){ label.textContent = 'هدية'; btn.setAttribute('aria-label', 'هدية — المساعدة'); btn.classList.remove('off'); }
     else { label.textContent = 'لف'; btn.setAttribute('aria-label', 'لف بالرهان ' + arNum(Slots.bet)); btn.classList.toggle('off', !can); }
+    // الزرار بيتقفل وهو بيلف — أي دوسة تانية بتترمي من المتصفح نفسه
+    btn.disabled = (Slots.state !== 'idle');
   },
 
   onWin: function(n, lines){
@@ -5605,7 +5633,9 @@ const App = {
   },
 
   onEnd: function(n){
+    this._spinLock = false;
     this.refresh();
+    this.syncControls();
     this.announceSpin(n);
     if(n > 0) this.say('كسبت ' + arNum(n) + ' كوين');
     if(n > 0 && Slots.freeSpins <= 0) this.gambleOffer(n);
@@ -5638,8 +5668,11 @@ const App = {
   },
 
   spin: function(){
+    // قفل: أي دوسة تانية قبل ما اللفة تخلص بتترمي
+    if(this._spinLock) return;
     if(!this.artReady){
-      setTimeout(function(){ if(App.screen === 'machine' && Slots.state === 'idle') App.spin(); }, 120);
+      this._spinLock = true;
+      setTimeout(function(){ App._spinLock = false; if(App.screen === 'machine' && Slots.state === 'idle') App.spin(); }, 120);
       return;
     }
     this._lastWinMsg = '';
@@ -5654,7 +5687,8 @@ const App = {
       this.rescue();
       return;
     }
-    if(!Slots.spin()) return;
+    this._spinLock = true;
+    if(!Slots.spin()){ this._spinLock = false; return; }
     this.refresh();
     this.syncControls();
     Sfx.init(); Sfx.resume();
@@ -5663,8 +5697,10 @@ const App = {
 
   /* ---------- ماكينة التجميع الحر ---------- */
   clusterSpin: function(){
+    if(this._spinLock) return;
     if(!this.artReady){
-      setTimeout(function(){ if(App.screen === 'cluster' && Cluster.state === 'idle') App.clusterSpin(); }, 120);
+      this._spinLock = true;
+      setTimeout(function(){ App._spinLock = false; if(App.screen === 'cluster' && Cluster.state === 'idle') App.clusterSpin(); }, 120);
       return;
     }
     if(Cluster.state !== 'idle') return;
@@ -5672,7 +5708,8 @@ const App = {
       this.rescue();
       return;
     }
-    if(!Cluster.spin()) return;
+    this._spinLock = true;
+    if(!Cluster.spin()){ this._spinLock = false; return; }
     this.refresh();
     Sfx.init(); Sfx.resume();
     Sfx.tone(220, 0.06, 'triangle', 0.10, 0);
@@ -5698,6 +5735,7 @@ const App = {
   },
 
   onClusterEnd: function(n){
+    this._spinLock = false;
     this.refresh();
     if(Cluster.stormFired){
       Cluster.stormFired = false;
@@ -5883,45 +5921,6 @@ const App = {
       else if(self.screen === 'cluster') Cluster.layout();
       else self.fitGrid();
     });
-  },
-
-  debug: function(){
-    window.__hall = {
-      state: function(){
-        return {
-          screen: App.screen, coins: Save.d.coins, gems: Save.d.gems,
-          game: App.cfg ? App.cfg.id : null,
-          bet: App.screen === 'cluster' ? Cluster.bet : Slots.bet,
-          win: App.screen === 'cluster' ? Cluster.spinWin : Slots.win,
-          free: App.screen === 'cluster' ? Cluster.free : Slots.freeSpins,
-          state: App.screen === 'cluster' ? Cluster.state : Slots.state
-        };
-      },
-      open: function(id){ App.openMachine(id); },
-      go: function(s){ App.go(s); },
-      spin: function(){ if(App.screen === 'cluster') App.clusterSpin(); else App.spin(); },
-      fast: function(n){
-        n = n || 1;
-        for(let i=0;i<n;i++){
-          if(App.screen === 'cluster'){
-            Cluster.spin();
-            let guard = 0;
-            while(Cluster.state !== 'idle' && guard++ < 200){
-              for(let r=0;r<Cluster.cfg.rows;r++) for(let k=0;k<Cluster.cfg.cols;k++) Cluster.off[r][k] = 0;
-              Cluster.update(0.02);
-            }
-            Cluster.free = 0;
-          } else {
-            Slots.spin();
-            for(let k=0;k<Slots.cfg.cols;k++) Slots.pos[k] = Slots.end[k];
-            for(let k=0;k<Slots.cfg.cols;k++) Slots.tt[k] = 1;
-            Slots.update(0.001);
-          }
-        }
-      },
-      bet: function(v){ if(App.screen === 'cluster'){ Cluster.bet = v; Cluster.syncUI(); } else { Slots.bet = v; App.syncControls(); } },
-      give: function(n){ Save.addCoins(n); App.refresh(); }
-    };
   }
 };
 
