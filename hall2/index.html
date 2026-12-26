@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#08050f">
 <title>صالة المكافآت</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0714'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23e8b84b' stroke-width='3'/><circle cx='16' cy='16' r='3.2' fill='%23ffe9a8'/></svg>">
 <style>/* ============ صالة المكافآت — flat, CSS only, صفر صور ============ */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%;overflow-x:hidden;overflow-y:auto;background:#08050f}
@@ -2743,10 +2744,79 @@ const MACHINES = {
       { key:'turq',   name:'فيروز', img:'turquoise',shape:'gem',   m:'#2FB6A8', d:'#0d4a44', a:'#B8FFF4', pay:[0.15,0.5,1.5], w:14 },
       { key:'pearl',  name:'لؤلؤ',  img:'pearl',    shape:'gem',   m:'#E8E4D8', d:'#6b6656', a:'#FFFFFF', pay:[0.15,0.5,1.5], w:14 }
     ]
-  }
+  },
+
+  /* ===================== أنوبيس ===================== */
+  anubis: {
+    id:'anubis', en:'ANUBIS GOLD', ar:'ذهب أنوبيس', tag:'جديد', hot:true,
+    engine:'cluster', cols:6, rows:5, minMatch:8, diag:true,
+    bets:[100,250,500,1000,2500], scale:2.33,
+    ladder:[1,2,3,5,8,12],
+    free:{ trigger:4, spins:11, mult:3 },
+    bonus:{ type:'zeus', wilds:3, mults:[3,6,10], retrigger:3, retriggerChance:0.35 },
+    hint:'كل كسب بيملّي شريط الروح · لما يكمل بتاخد ٣ لفات ×٥',
+    colors:{ bg1:'#1A1206', bg2:'#3A2A10', reel:'#2E2410', gold:'#E8B84B', accent:'#C9A227', win:'#FFD76A', cell:'#241A0A', line:'#4A3A18' },
+    symbols:[
+      { key:'anubis', name:'أنوبيس', img:'anubis', shape:'statue', m:'#E8B84B', d:'#5a3f10', a:'#1E6E8C', pay:[1.5,3,6,12], w:3 },
+      { key:'sarc',   name:'التابوت', img:'sarcophagus', shape:'temple', m:'#C9A227', d:'#5a3f10', a:'#8C1E2E', pay:[0.8,1.5,3,6], w:6 },
+      { key:'scales', name:'الميزان', img:'scales', shape:'harp', m:'#D9C27A', d:'#5a3f10', a:'#FFD76A', pay:[0.5,1,2,4], w:9 },
+      { key:'canop',  name:'الكانوبي', img:'canopic', shape:'gem', m:'#4fa3f0', d:'#1d5a8a', a:'#9fd8ff', pay:[0.2,0.4,0.8,1.5], w:20 },
+      { key:'scarab', name:'الجعران', img:'scarab', shape:'gem', m:'#12B85A', d:'#064D26', a:'#9BFFC8', pay:[0.18,0.35,0.7,1.2], w:22 },
+      { key:'lapis',  name:'لازورد', img:'lapis', shape:'plate', m:'#2b6fd0', d:'#123a70', t:'ل', pay:[0.15,0.3,0.6,1], w:24 },
+      { key:'jade',   name:'يشب', img:'jade', shape:'plate', m:'#2fa07a', d:'#0d4634', t:'ي', pay:[0.12,0.25,0.5,0.9], w:26 },
+      { key:'gold',   name:'ذهب', img:'gold', shape:'bolt', m:'#FFD76A', d:'#7a5410', w:4, wild:true },
+      { key:'feather',name:'الريشة', img:'feather', shape:'shield', m:'#E8B84B', d:'#5a3f10', t:'★', w:3, scatter:true }
+    ]
+  },
+
+  /* ===================== بوسيدون ===================== */
+  poseidon: {
+    id:'poseidon', en:"POSEIDON'S TRIDENT", ar:'رمح بوسيدون', tag:'جديد', hot:true,
+    engine:'cluster', cols:6, rows:5, minMatch:8, diag:true,
+    bets:[100,250,500,1000,2500], scale:2.33,
+    ladder:[1,2,3,5,8,12],
+    free:{ trigger:4, spins:11, mult:3 },
+    bonus:{ type:'zeus', wilds:3, mults:[3,6,10], retrigger:3, retriggerChance:0.35 },
+    hint:'كل كسب بيملّي شريط الموج · لما يكمل بتاخد ٣ لفات ×٥',
+    colors:{ bg1:'#04141F', bg2:'#0B2E42', reel:'#0E3A52', gold:'#7FE3D4', accent:'#2FA8C9', win:'#BFF6EC', cell:'#0A2A3C', line:'#1E5A78' },
+    symbols:[
+      { key:'poseidon', name:'بوسيدون', img:'poseidon', shape:'statue', m:'#7FE3D4', d:'#0b4a5a', a:'#0e6b8a', pay:[1.5,3,6,12], w:3 },
+      { key:'trident',  name:'الرمح', img:'trident', shape:'harp', m:'#CFE9F5', d:'#3d5a68', a:'#7FE3D4', pay:[0.8,1.5,3,6], w:6 },
+      { key:'seahorse', name:'فرس البحر', img:'seahorse', shape:'helmet', m:'#F0B45A', d:'#7a4a10', a:'#7FE3D4', pay:[0.5,1,2,4], w:9 },
+      { key:'coral',    name:'مرجان', img:'coral', shape:'gem', m:'#F0705A', d:'#7a2418', a:'#FFC0A8', pay:[0.2,0.4,0.8,1.5], w:20 },
+      { key:'shell',    name:'صدفة', img:'shell', shape:'gem', m:'#F5D9C0', d:'#8a6040', a:'#FFF0E0', pay:[0.18,0.35,0.7,1.2], w:22 },
+      { key:'pearl',    name:'لؤلؤة', img:'pearl', shape:'plate', m:'#EFEFF6', d:'#8a8aa0', t:'ؤ', pay:[0.15,0.3,0.6,1], w:24 },
+      { key:'aqua',     name:'أكوامارين', img:'aquamarine', shape:'plate', m:'#4fd0d8', d:'#12606a', t:'أ', pay:[0.12,0.25,0.5,0.9], w:26 },
+      { key:'seaem',    name:'زمرد بحري', img:'sea_emerald', shape:'bolt', m:'#2fe0a0', d:'#0a5a40', w:4, wild:true },
+      { key:'wave',     name:'الموجة', img:'wave', shape:'shield', m:'#7FE3D4', d:'#0b4a5a', t:'★', w:3, scatter:true }
+    ]
+  },
+
+  /* ===================== رع ===================== */
+  ra: {
+    id:'ra', en:"RA'S SUN", ar:'شمس رع', tag:'جديد', hot:true,
+    engine:'cluster', cols:6, rows:5, minMatch:8, diag:true,
+    bets:[100,250,500,1000,2500], scale:2.33,
+    ladder:[1,2,3,5,8,12],
+    free:{ trigger:4, spins:11, mult:3 },
+    bonus:{ type:'zeus', wilds:3, mults:[3,6,10], retrigger:3, retriggerChance:0.35 },
+    hint:'كل كسب بيملّي قرص الشمس · لما يكمل بتاخد ٣ لفات ×٥',
+    colors:{ bg1:'#2A0F04', bg2:'#4A1A06', reel:'#5A2408', gold:'#FFC24B', accent:'#E2701E', win:'#FFE0A8', cell:'#3A1604', line:'#7A3410' },
+    symbols:[
+      { key:'ra',      name:'رع', img:'ra', shape:'statue', m:'#FFC24B', d:'#7a4410', a:'#E2701E', pay:[1.5,3,6,12], w:3 },
+      { key:'sundisc', name:'قرص الشمس', img:'sun_disc', shape:'harp', m:'#FFD76A', d:'#7a5410', a:'#FF8A2A', pay:[0.8,1.5,3,6], w:6 },
+      { key:'sunboat', name:'مركب الشمس', img:'sun_boat', shape:'helmet', m:'#F0C060', d:'#7a5410', a:'#1E6E8C', pay:[0.5,1,2,4], w:9 },
+      { key:'obelisk', name:'المسلة', img:'obelisk', shape:'gem', m:'#E8C070', d:'#7a5410', a:'#FFD76A', pay:[0.2,0.4,0.8,1.5], w:20 },
+      { key:'vulture', name:'النسر', img:'vulture', shape:'gem', m:'#8a6a40', d:'#3a2a10', a:'#C0A070', pay:[0.18,0.35,0.7,1.2], w:22 },
+      { key:'scarab',  name:'الجعران', img:'scarab', shape:'plate', m:'#2fa07a', d:'#0d4634', t:'ج', pay:[0.15,0.3,0.6,1], w:24 },
+      { key:'ruby',    name:'ياقوت', img:'ruby', shape:'plate', m:'#e0563f', d:'#7a1f14', t:'ي', pay:[0.12,0.25,0.5,0.9], w:26 },
+      { key:'gold',    name:'ذهب', img:'gold', shape:'bolt', m:'#FFD76A', d:'#7a5410', w:4, wild:true },
+      { key:'lapis',   name:'لازورد', img:'lapis', shape:'shield', m:'#2b6fd0', d:'#123a70', t:'★', w:3, scatter:true }
+    ]
+  },
 };
 
-const MACHINE_LIST = ['olympus','hades','kratos','seth','bass','egypt'];
+const MACHINE_LIST = ['olympus','anubis','poseidon','ra','hades','kratos','seth','bass','egypt'];
 
 function machineById(id){ return MACHINES[id] || null; }
 
@@ -2792,6 +2862,9 @@ function loadArt(){
   if(typeof HADES_ART !== 'undefined') load(HADES_ART, 'hd:');
   if(typeof SPARTAN_ART !== 'undefined') load(SPARTAN_ART, 'sp:');
   if(typeof STORM_ART !== 'undefined') load(STORM_ART, 'st:');
+  if(typeof ANUBIS_ART !== 'undefined') load(ANUBIS_ART, 'an:');
+  if(typeof POSEIDON_ART !== 'undefined') load(POSEIDON_ART, 'po:');
+  if(typeof RA_ART !== 'undefined') load(RA_ART, 'ra:');
   function bg(uri, id){ if(MACHINE_BG[id]) return; const im = new Image(); im.src = uri; im.onload = function(){ MACHINE_BG[id] = im; }; }
   if(typeof ZEUS_BG !== 'undefined') bg(ZEUS_BG, 'olympus');
   if(typeof EGYPT_BG !== 'undefined') bg(EGYPT_BG, 'egypt');
@@ -2799,6 +2872,9 @@ function loadArt(){
   if(typeof HADES_BG !== 'undefined') bg(HADES_BG, 'hades');
   if(typeof SPARTAN_BG !== 'undefined') bg(SPARTAN_BG, 'kratos');
   if(typeof STORM_BG !== 'undefined') bg(STORM_BG, 'seth');
+  if(typeof ANUBIS_BG !== 'undefined') bg(ANUBIS_BG, 'anubis');
+  if(typeof POSEIDON_BG !== 'undefined') bg(POSEIDON_BG, 'poseidon');
+  if(typeof RA_BG !== 'undefined') bg(RA_BG, 'ra');
 }
 loadArt();
 
@@ -2810,6 +2886,9 @@ function symImgOf(sym, machineId){
   else if(machineId === 'hades') key = 'hd:' + sym.img;
   else if(machineId === 'kratos') key = 'sp:' + sym.img;
   else if(machineId === 'seth') key = 'st:' + sym.img;
+  else if(machineId === 'anubis') key = 'an:' + sym.img;
+  else if(machineId === 'poseidon') key = 'po:' + sym.img;
+  else if(machineId === 'ra') key = 'ra:' + sym.img;
   const im = SYM_IMG[key];
   return (im && im.complete && im.naturalWidth) ? im : null;
 }
@@ -5224,7 +5303,8 @@ const App = {
     ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
 
     const hero = cfg.symbols[0];
-    const img = (typeof symImgOf === 'function') ? symImgOf(hero, cfg.id) : null;
+    let img = (typeof HERO_IMG !== 'undefined' && HERO_IMG[cfg.id]) ? HERO_IMG[cfg.id] : null;
+    if(!img && typeof symImgOf === 'function') img = symImgOf(hero, cfg.id);
     const box = Math.min(w * 0.94, h * 0.99);
     if(!img || !img.complete || !img.naturalWidth){
       // الصورة لسه بتتحمل: نرسم الرمز بالكود دلوقتي، وهنعيد الرسم لما توصل
@@ -5349,7 +5429,15 @@ const App = {
 
   /* صور كل ماكينة في ملف لوحدها — بتيجي أول ما اللاعب يدخل الماكينة */
   needArt: function(id){
-    const files = { egypt:'art-egypt.js', bass:'art-bass.js', hades:'art-hades.js', kratos:'art-kratos.js', seth:'art-seth.js' };
+    const files = { olympus:'art-zeus.js', anubis:'art-anubis.js', poseidon:'art-poseidon.js', ra:'art-ra.js', egypt:'art-egypt.js', bass:'art-bass.js', hades:'art-hades.js', kratos:'art-kratos.js', seth:'art-seth.js' };
+    // أصول الواجهة (الكابينة والأزرار) تتحمل مع أول ماكينة تفتح
+    if(!this._uiArt){
+      this._uiArt = true;
+      const u = document.createElement('script');
+      u.src = 'art.js'; u.async = true;
+      u.onload = function(){ try{ App.applyArt(); }catch(e){} };
+      document.head.appendChild(u);
+    }
     const src = files[id];
     if(!src) return;
     if(!this._artFiles) this._artFiles = {};
@@ -5939,8 +6027,9 @@ App.init();
   function go(){
     if(started) return;
     started = true;
-    // أصول الواجهة + رموز زيوس بس. صور كل ماكينة تانية بتيجي أول ما اللاعب يدخلها
-    grab('art.js', null);
+    // الصالة بتحتاج بس الصور المصغّرة لأبطال الماكينات (٩٢ كيلو).
+    // أصول الواجهة ورموز كل ماكينة بتيجي أول ما اللاعب يدخلها.
+    grab('hall-art.js', null);
   }
   if(document.readyState === 'complete') setTimeout(go, 0);
   else window.addEventListener('load', function(){ setTimeout(go, 0); });
