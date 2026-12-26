@@ -766,7 +766,7 @@ function render() {
     sh += '<div class="seat' + (S.turn === i && !view.over ? " is-turn" : "") + '" data-seat="' + i + '" data-home="' + st.home + '" data-level="' + (i === 0 ? "human" : st.level) + '">' +
       '<span class="seat__dot" style="background:' + COL[i] + '"></span>' +
       '<span class="seat__n">' + SHORT[i] + '</span>' +
-      '<span class="seat__p">' + num(st.home) + '/4</span></div>';
+      '<span class="seat__p"><bdi dir="ltr">' + num(st.home) + '/4</bdi></span></div>';
   }
   $("seats").innerHTML = sh;
 
@@ -971,7 +971,7 @@ function showResult() {
     .map(function (r) {
       return '<div class="res-row"><span class="res-row__dot" style="background:' + COL[r.i] + '"></span>' +
         '<span class="res-row__n">' + NAMES[r.i] + '</span>' +
-        '<span class="res-row__p">' + num(r.home) + '/4 في البيت</span></div>';
+        '<span class="res-row__p"><bdi dir="ltr">' + num(r.home) + '/4</bdi> في البيت</span></div>';
     }).join("");
   openSheet(win ? "كسبت الماتش" : "خسرت الماتش",
     '<div class="res-hero"><div class="res-medal">' + (win
