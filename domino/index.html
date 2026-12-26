@@ -388,12 +388,12 @@ body{
 /* --- designer pass 2: numerals, stock badge, turn line --- */
 .topbar .score{display:flex;align-items:center;gap:5px}
 .topbar .score .num{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"us col them" "lbl lbl lbl";
-  align-items:center;justify-items:center;column-gap:12px;row-gap:2px;
-  background:rgba(0,0,0,.52);border:1.5px solid rgba(255,214,138,.6);border-radius:12px;padding:1px 15px 3px;
+  align-items:center;justify-items:center;column-gap:8px;row-gap:2px;
+  background:rgba(0,0,0,.52);border:1.5px solid rgba(255,214,138,.6);border-radius:12px;padding:1px 8px 3px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .topbar .score .num .us{grid-area:us}.topbar .score .num .them{grid-area:them}.topbar .score .num em{grid-area:col}
 .topbar .score .num .lbl{grid-area:lbl;font-size:9.5px;white-space:nowrap;font-style:normal;font-weight:800;color:#ffd479;line-height:1;letter-spacing:.3px}
-.topbar .score .us,.topbar .score .them{font-size:27px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.topbar .score .us,.topbar .score .them{font-size:26px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.85)}
 .topbar .score em{font-size:20px;font-style:normal;opacity:.8;margin:0}
 .topbar .meta span{font-size:11px;font-weight:800;white-space:nowrap}
 .topbar .icon{font-size:11px;font-weight:800;line-height:1.15}
@@ -442,6 +442,9 @@ body{
 @keyframes ghostpulse{0%,100%{opacity:.6}50%{opacity:.78}}
 
 /* --- narrow phones: the top bar has to fit 360 without wrapping the chips --- */
+@media (max-width:400px){
+  .topbar{gap:6px}
+}
 @media (max-width:380px){
   .topbar{gap:4px}
   .topbar .meta #chipMode{display:none}
@@ -1782,13 +1785,23 @@ function paintMenu(){
   if(rb){ rb.hidden=!(saved&&!same); rb.textContent='كمّل الماتش القديم'; }
 }
 
-function startMatch(fresh){
+function startMatch(fresh,forceResume){
   try{ history.pushState({scr:'table'},''); }catch(e){}
   closeSheet();
   document.querySelector('.app').classList.remove('menu');
   window.scrollTo(0,0);
   const same=D.hasSave()&&savedSig()===sigOf(S);
-  if(fresh||!same){ D.clearSave(); D.newMatch(); }
+  if(forceResume&&D.hasSave()){
+    // continue the saved match on its own terms: adopt its settings, then restore it
+    const s=D.LS.get('save',null);
+    if(s){
+      if(s.format)S.format=s.format; if(s.mode)S.mode=s.mode;
+      if(s.target)S.target=s.target; if(s.diff)S.diff=s.diff;
+      D.saveSettings();
+    }
+    if(!D.restore()){ D.clearSave(); D.newMatch(); }   // stale or broken save: start clean, never an empty board
+  }
+  else if(fresh||!same){ D.clearSave(); D.newMatch(); }
   else if(!G.running){ D.restore(); }
   $('menu').hidden=true; $('table').hidden=false;
   render();
@@ -1824,7 +1837,7 @@ function boot(){
     toggleSound:()=>{S.sound=!S.sound;D.saveSettings();render();showGameMenu();}};
 
   $('btnPlay').addEventListener('click',()=>startMatch(false));
-  if($('btnResume')) $('btnResume').addEventListener('click',()=>{ D.saveSettings(); startMatch(false); });
+  if($('btnResume')) $('btnResume').addEventListener('click',()=>{ startMatch(false,true); });
   $('btnMenu').addEventListener('click',showGameMenu);
   $('btnSound').addEventListener('click',()=>{S.sound=!S.sound;D.saveSettings();render();});
   // 4) one writer per save: the second tab is told, and stops taking taps
