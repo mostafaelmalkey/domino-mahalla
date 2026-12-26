@@ -1027,13 +1027,49 @@ const Gl = (function(){
     if(o.t) txt(c,u,o.t,o.d,u*.30);
   }
 
+
+  /* ---------- رموز مصرية مرسومة (مش خطوط) ---------- */
+  function ankh(c,u,o){
+    ell(c,u*.5,u*.28,u*.11,u*.14,0); S(c,o.m,u*.075);
+    rr(c,u*.455,u*.40,u*.09,u*.46,u*.03); F(c,o.m); S(c,o.d,u*.02);
+    rr(c,u*.28,u*.46,u*.44,u*.085,u*.02); F(c,o.m); S(c,o.d,u*.02);
+    rr(c,u*.36,u*.84,u*.28,u*.07,u*.02); F(c,o.a||o.d);
+  }
+  function djed(c,u,o){
+    rr(c,u*.42,u*.22,u*.16,u*.64,u*.03); F(c,o.m); S(c,o.d,u*.024);
+    for(let i=0;i<4;i++){
+      rr(c,u*.34,u*(0.30+i*0.13),u*.32,u*.06,u*.02); F(c,o.a||o.d); S(c,o.d,u*.015);
+    }
+    poly(c,[[u*.30,u*.86],[u*.70,u*.86],[u*.66,u*.94],[u*.34,u*.94]]); F(c,o.d);
+    circ(c,u*.5,u*.18,u*.07); F(c,o.a||o.m); S(c,o.d,u*.018);
+  }
+  function feather(c,u,o){
+    poly(c,[[u*.5,u*.10],[u*.68,u*.34],[u*.66,u*.62],[u*.5,u*.80],[u*.34,u*.62],[u*.32,u*.34]]);
+    F(c,o.m); S(c,o.d,u*.026);
+    c.beginPath(); c.moveTo(u*.5,u*.16); c.lineTo(u*.5,u*.86); S(c,o.d,u*.026);
+    rr(c,u*.44,u*.82,u*.12,u*.08,u*.02); F(c,o.a||o.d);
+  }
+  function water(c,u,o){
+    for(let k=0;k<3;k++){
+      c.beginPath();
+      const y = u*(0.30 + k*0.22);
+      for(let i=0;i<=6;i++){
+        const x = u*(0.18 + i*0.107);
+        const yy = y + (i%2 ? -u*.055 : u*.055);
+        if(i===0) c.moveTo(x,yy); else c.lineTo(x,yy);
+      }
+      S(c,o.m,u*.075);
+    }
+    c.beginPath(); c.moveTo(u*.18,u*.86); c.lineTo(u*.82,u*.86); S(c,o.a||o.d,u*.05);
+  }
+
   const MAP = {
     gem:gem, plate:plate, statue:statue, warrior:warrior, queen:queen, mask:mask,
     falcon:falcon, sphinx:sphinx, cobra:cobra, eye:eye, scarab:scarab, scepter:scepter,
     hook:hook, cart:cart, chest:chest, dragonfly:dragonfly, jar:jar, boat:boat, fisher:fisher,
     harp:harp, helmet:helmet, cup:cup, chain:chain, medallion:medallion, crown:crown,
     axe:axe, shield:shield, skull:skull, bolt:bolt, flame:flame, phoenix:phoenix,
-    storm:storm, coin:coin
+    storm:storm, coin:coin, ankh:ankh, djed:djed, feather:feather, water:water
   };
 
   return {
@@ -1148,10 +1184,10 @@ const MACHINES = {
       { key:'eye',   name:'عين حورس',shape:'eye',    m:'#D9A94E', d:'#6b4a12', a:'#2a1a08', pay:[0.9,1.8,3.5,7], w:6 },
       { key:'scarab',name:'جعران',  shape:'scarab',  m:'#3f8a7a', d:'#1a3a32', a:'#D9A94E', pay:[0.6,1.2,2.4,5], w:9 },
       { key:'scepter',name:'صولجان',shape:'scepter', m:'#D9A94E', d:'#6b4a12', a:'#6B4FA8', pay:[0.4,0.8,1.6,3.2], w:12 },
-      { key:'h1',    name:'𓂀',     shape:'plate',   m:'#8a6a3a', d:'#3a2a12', t:'𓂀', pay:[0.25,0.5,1,2], w:17 },
-      { key:'h2',    name:'𓆣',     shape:'plate',   m:'#7a5a2a', d:'#3a2a12', t:'𓆣', pay:[0.2,0.4,0.8,1.5], w:19 },
-      { key:'h3',    name:'𓋹',     shape:'plate',   m:'#6b4a2a', d:'#3a2a12', t:'𓋹', pay:[0.15,0.3,0.6,1.1], w:21 },
-      { key:'h4',    name:'𓊽',     shape:'plate',   m:'#5a3a1a', d:'#3a2a12', t:'𓊽', pay:[0.12,0.25,0.5,1], w:23 },
+      { key:'h1',    name:'عنخ',    shape:'ankh',    m:'#D9A94E', d:'#6b4a12', a:'#8a6a2a', pay:[0.25,0.5,1,2], w:17 },
+      { key:'h2',    name:'عمود',   shape:'djed',    m:'#3f8a7a', d:'#1a3a32', a:'#7ad0bc', pay:[0.2,0.4,0.8,1.5], w:19 },
+      { key:'h3',    name:'ريشة',   shape:'feather', m:'#6B4FA8', d:'#2a1a4a', a:'#b8a0f0', pay:[0.15,0.3,0.6,1.1], w:21 },
+      { key:'h4',    name:'مياه',   shape:'water',   m:'#4fa3c8', d:'#1d4a5e', a:'#a8d8e8', pay:[0.12,0.25,0.5,1], w:23 },
       { key:'bolt2', name:'برق',    shape:'bolt',    m:'#FFE066', d:'#7a5410', w:4, wild:true },
       { key:'storm', name:'عاصفة',  shape:'storm',   m:'#6B4FA8', d:'#2a1a4a', a:'#FFE066', w:3, scatter:true }
     ]
@@ -1699,10 +1735,15 @@ const Cluster = {
   open: function(cfg){
     this.cfg = cfg;
     this.bet = cfg.bets[1] || cfg.bets[0];
+    // تصفير كل حالة الماكينة اللي قبلها — مفيش أرقام ولا شرايب قديمة
     this.free = 0; this.spinWin = 0; this.state = 'idle';
-    this.mult = 1; this.rageLeft = 0;
+    this.mult = 1; this.rageLeft = 0; this.rageCount = 0;
+    this.cascade = 0; this.lastLines = []; this.winSet = {}; this.timer = 0;
     this.cv = byId('c-reels');
     this.ctx = this.cv.getContext('2d');
+    byId('c-lines').innerHTML = '';
+    byId('c-win-n').textContent = 'صفر';
+    byId('c-win').classList.remove('won');
     this.fillFresh();
     this.layout();
     this.draw();
@@ -2340,6 +2381,7 @@ const App = {
 
   /* ---------- التنقّل ---------- */
   go: function(scr){
+    if(scr === 'hall') this.clearTimers();
     byId('screen-hall').classList.toggle('hidden', scr !== 'hall');
     byId('screen-machine').classList.toggle('hidden', scr !== 'machine');
     byId('screen-cluster').classList.toggle('hidden', scr !== 'cluster');
@@ -2364,6 +2406,7 @@ const App = {
   },
 
   openMachine: function(id){
+    this.clearTimers();
     const cfg = machineById(id);
     if(!cfg) return;
     this.game = cfg;
@@ -2385,6 +2428,10 @@ const App = {
       this.syncControls();
       this.go('machine');
     }
+  },
+
+  clearTimers: function(){
+    if(this._freeTimer){ clearTimeout(this._freeTimer); this._freeTimer = null; }
   },
 
   buildBetChips: function(cfg){
@@ -2477,8 +2524,12 @@ const App = {
       byId('m-lines').innerHTML = '';
     }
     if(Slots.freeSpins > 0){
-      setTimeout(function(){
-        if(App.screen === 'machine' && Slots.freeSpins > 0 && Slots.state === 'idle') App.spin();
+      const id = Slots.cfg.id;
+      this.clearTimers();
+      this._freeTimer = setTimeout(function(){
+        App._freeTimer = null;
+        if(App.screen === 'machine' && Slots.cfg && Slots.cfg.id === id &&
+           Slots.freeSpins > 0 && Slots.state === 'idle') App.spin();
       }, 900);
     }
   },
@@ -2534,8 +2585,12 @@ const App = {
   onClusterEnd: function(n){
     this.refresh();
     if(Cluster.free > 0){
-      setTimeout(function(){
-        if(App.screen === 'cluster' && Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
+      const id = Cluster.cfg.id;
+      this.clearTimers();
+      this._freeTimer = setTimeout(function(){
+        App._freeTimer = null;
+        if(App.screen === 'cluster' && Cluster.cfg && Cluster.cfg.id === id &&
+           Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
       }, 800);
     }
   },
@@ -2546,8 +2601,12 @@ const App = {
     badge.classList.remove('pulse');
     void badge.offsetWidth;
     badge.classList.add('pulse');
-    setTimeout(function(){
-      if(App.screen === 'cluster' && Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
+    const id = Cluster.cfg.id;
+    this.clearTimers();
+    this._freeTimer = setTimeout(function(){
+      App._freeTimer = null;
+      if(App.screen === 'cluster' && Cluster.cfg && Cluster.cfg.id === id &&
+         Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
     }, 900);
   },
 
