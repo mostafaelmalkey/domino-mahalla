@@ -238,9 +238,59 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .m-free b{font-variant-numeric:tabular-nums}
 
 .m-pay-head{
-  flex:0 0 auto;text-align:center;font-size:.6rem;color:var(--dim);padding:7px 0 0;
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:.6rem;color:var(--dim);padding:7px 12px 0;
 }
 .m-pay-head b{font-size:.74rem;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.pay-btn{
+  flex:0 0 auto;padding:.34em .7em;border-radius:7px;font-size:.6rem;font-weight:800;
+  background:var(--panel-2);border:1px solid var(--line);color:var(--gold-l);
+  box-shadow:0 2px 0 var(--shadow);
+}
+.pay-btn:active{transform:translateY(2px);box-shadow:none}
+
+/* ---------- لوحة جدول المكاسب ---------- */
+.pay-sheet{
+  position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end;
+  background:rgba(4,2,8,.78);
+}
+.pay-box{
+  width:100%;max-height:88%;overflow-y:auto;
+  background:var(--panel);border-top:2px solid var(--gold-d);
+  border-radius:14px 14px 0 0;
+  padding:12px 12px calc(var(--safe-b) + 14px);
+  box-shadow:0 -6px 0 rgba(4,2,8,.55);
+}
+.pay-hd{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #241a38}
+.pay-hd b{font-size:.92rem;color:var(--gold)}
+.pay-hd span{flex:1;font-size:.62rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.pay-x{
+  flex:0 0 auto;padding:.36em .8em;border-radius:7px;font-size:.64rem;font-weight:800;
+  background:var(--panel-2);border:1px solid var(--line);color:#cfc2e2;
+  box-shadow:0 2px 0 var(--shadow);
+}
+.pay-x:active{transform:translateY(2px);box-shadow:none}
+.pr{
+  display:grid;align-items:center;gap:4px;
+  padding:5px 0;border-bottom:1px solid #1c1330;
+}
+.pay-tbl.cols3 .pr{grid-template-columns:34px 1fr 54px 54px 54px}
+.pay-tbl.cols4 .pr{grid-template-columns:34px 1fr 46px 46px 46px 46px}
+.pr.head{border-bottom:1px solid var(--line);padding-bottom:6px}
+.pr.head b{font-size:.64rem;color:var(--gold-l);text-align:center;font-variant-numeric:tabular-nums}
+.pr.head .pr-n{font-size:.6rem;color:var(--dim)}
+.pr.note{border-bottom:0}
+.pr-note{font-size:.62rem;color:var(--dim);text-align:start;line-height:1.5}
+.pr canvas{width:28px;height:28px;display:block}
+.pr-n{font-size:.74rem;color:#e6dcc8}
+.pr b{
+  font-size:.74rem;color:#fff3d0;font-weight:800;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.pr.sc b{color:var(--gold-l)}
+.pay-note{
+  font-size:.6rem;line-height:1.7;color:var(--dim);padding-top:10px;
+}
 .m-pay{
   flex:0 0 auto;display:flex;gap:6px;padding:6px 12px 0;
 }
@@ -264,6 +314,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   font-size:.62rem;color:#cfc2e2;
 }
 .wl i{width:8px;height:8px;border-radius:50%;display:block;flex:0 0 auto}
+.wl u{
+  text-decoration:none;font-weight:800;color:#160e24;background:#cfc2e2;
+  border-radius:4px;padding:0 3px;font-size:.56rem;line-height:1.5;
+}
+.wl.more{color:var(--dim)}
 .wl b{color:#fff3d0;font-weight:800;font-variant-numeric:tabular-nums}
 .wl em{font-style:normal;color:var(--gold-l);font-weight:800;font-variant-numeric:tabular-nums}
 
@@ -324,9 +379,59 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .jp-head b{font-size:1.15rem}
   .chat{min-height:44px}
   .m-pay-head{
-  flex:0 0 auto;text-align:center;font-size:.6rem;color:var(--dim);padding:7px 0 0;
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:.6rem;color:var(--dim);padding:7px 12px 0;
 }
 .m-pay-head b{font-size:.74rem;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.pay-btn{
+  flex:0 0 auto;padding:.34em .7em;border-radius:7px;font-size:.6rem;font-weight:800;
+  background:var(--panel-2);border:1px solid var(--line);color:var(--gold-l);
+  box-shadow:0 2px 0 var(--shadow);
+}
+.pay-btn:active{transform:translateY(2px);box-shadow:none}
+
+/* ---------- لوحة جدول المكاسب ---------- */
+.pay-sheet{
+  position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end;
+  background:rgba(4,2,8,.78);
+}
+.pay-box{
+  width:100%;max-height:88%;overflow-y:auto;
+  background:var(--panel);border-top:2px solid var(--gold-d);
+  border-radius:14px 14px 0 0;
+  padding:12px 12px calc(var(--safe-b) + 14px);
+  box-shadow:0 -6px 0 rgba(4,2,8,.55);
+}
+.pay-hd{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #241a38}
+.pay-hd b{font-size:.92rem;color:var(--gold)}
+.pay-hd span{flex:1;font-size:.62rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.pay-x{
+  flex:0 0 auto;padding:.36em .8em;border-radius:7px;font-size:.64rem;font-weight:800;
+  background:var(--panel-2);border:1px solid var(--line);color:#cfc2e2;
+  box-shadow:0 2px 0 var(--shadow);
+}
+.pay-x:active{transform:translateY(2px);box-shadow:none}
+.pr{
+  display:grid;align-items:center;gap:4px;
+  padding:5px 0;border-bottom:1px solid #1c1330;
+}
+.pay-tbl.cols3 .pr{grid-template-columns:34px 1fr 54px 54px 54px}
+.pay-tbl.cols4 .pr{grid-template-columns:34px 1fr 46px 46px 46px 46px}
+.pr.head{border-bottom:1px solid var(--line);padding-bottom:6px}
+.pr.head b{font-size:.64rem;color:var(--gold-l);text-align:center;font-variant-numeric:tabular-nums}
+.pr.head .pr-n{font-size:.6rem;color:var(--dim)}
+.pr.note{border-bottom:0}
+.pr-note{font-size:.62rem;color:var(--dim);text-align:start;line-height:1.5}
+.pr canvas{width:28px;height:28px;display:block}
+.pr-n{font-size:.74rem;color:#e6dcc8}
+.pr b{
+  font-size:.74rem;color:#fff3d0;font-weight:800;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.pr.sc b{color:var(--gold-l)}
+.pay-note{
+  font-size:.6rem;line-height:1.7;color:var(--dim);padding-top:10px;
+}
 .m-pay{
   flex:0 0 auto;display:flex;gap:6px;padding:6px 12px 0;
 }
@@ -339,6 +444,42 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 .m-win{padding:0 0 4px}
 }
+
+
+/* ---------- ماكينة التجميع الحر ---------- */
+.c-stage{
+  flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  position:relative;padding:6px;
+}
+.c-stage canvas{display:block;border-radius:12px}
+.c-status{
+  flex:0 0 auto;text-align:center;font-size:.66rem;color:var(--dim);
+  padding:4px 0 0;font-variant-numeric:tabular-nums;
+}
+.mult-badge{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:2.4em;padding:.28em .55em;border-radius:20px;
+  background:#3a2410;border:1px solid var(--gold-d);color:var(--gold-l);
+  font-weight:800;font-size:.8rem;font-variant-numeric:tabular-nums;
+}
+.m-top .mult-badge{margin-inline-start:auto}
+.card .sub{display:block;font-size:.52rem;color:#8a7ab0;margin-top:3px}
+#screen-cluster .m-bets{gap:6px}
+#screen-cluster .bet-val{flex:1}
+#screen-cluster .pay-btn{font-size:.58rem;padding:.5em .6em}
+
+.c-ladder{flex:0 0 auto;display:flex;justify-content:center;gap:4px;padding:6px 12px 0}
+.c-ladder b{
+  font-size:.6rem;font-weight:800;padding:.22em .5em;border-radius:6px;
+  background:var(--panel);border:1px solid var(--line);color:#6f6386;
+  font-variant-numeric:tabular-nums;
+}
+.c-ladder b.on{background:#3a2410;border-color:var(--gold-d);color:var(--gold-l)}
+.c-betrow{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px 0}
+.c-btns{flex:0 0 auto;display:flex;gap:8px;padding:8px 12px 0}
+.pay-btn.wide{flex:1;padding:.62em 0;font-size:.66rem}
+#screen-cluster .m-pay{padding-top:8px}
+#screen-cluster .c-stage{flex:1 1 auto;padding:8px 6px}
 </style>
 </head>
 <body>
@@ -399,11 +540,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div class="chat" id="chat"></div>
   </section>
 
-  <!-- ================= الماكينة ================= -->
+  <!-- ================= ماكينة الخطوط ================= -->
   <section id="screen-machine" class="screen hidden">
     <header class="m-top">
       <button class="icon-btn" id="m-back"><svg class="i"><use href="#i-back"/></svg></button>
-      <div class="m-title"><b id="m-name">SETH</b><small id="m-sub">سهم</small></div>
+      <div class="m-title"><b id="m-name">NILE QUEEN</b><small id="m-sub">ملكة النيل</small></div>
       <span class="w-chip gold"><span class="coin"></span><b id="m-coins">٠</b></span>
     </header>
 
@@ -414,9 +555,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
     <div class="m-win" id="m-win">فوز <b id="m-win-n">صفر</b></div>
     <div class="m-lines" id="m-lines"></div>
-    <div class="m-pay-head">أعلى مكسب على رهان <b id="m-pay-bet">٢٥</b> · <b>٩</b> خطوط</div>
+    <div class="m-pay-head">
+      <span>أعلى مكسب <b id="m-pay-max">٠</b> · رهان <b id="m-bet-n">٢٥</b></span>
+      <button class="pay-btn" id="pay-open">جدول المكاسب</button>
+    </div>
     <div class="m-pay" id="m-pay"></div>
-
 
     <div class="m-bets">
       <span class="m-bets-l">رهان</span>
@@ -428,6 +571,58 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     </footer>
   </section>
 
+  <!-- ================= ماكينة التجميع الحر ٦×٥ ================= -->
+  <section id="screen-cluster" class="screen hidden">
+    <header class="m-top">
+      <button class="icon-btn" id="c-back"><svg class="i"><use href="#i-back"/></svg></button>
+      <div class="m-title"><b id="c-name">ZEUS BOLT</b><small id="c-sub">صاعقة زيوس</small></div>
+      <span class="mult-badge" id="c-mult">x١</span>
+      <span class="w-chip gold"><span class="coin"></span><b id="c-coins">٠</b></span>
+    </header>
+
+    <div class="c-stage">
+      <canvas id="c-reels" aria-label="شبكة الماكينة"></canvas>
+      <div class="m-free hidden" id="c-free">لفات مجانية <b id="c-free-n">١٠</b></div>
+    </div>
+
+    <div class="m-win" id="c-win">فوز <b id="c-win-n">صفر</b></div>
+    <div class="m-lines" id="c-lines"></div>
+
+    <div class="c-ladder" id="c-ladder"></div>
+    <div class="m-pay" id="c-paystrip"></div>
+
+    <div class="c-betrow">
+      <button class="bet-btn" id="c-minus" aria-label="أقل">−</button>
+      <div class="bet-val"><span>الرهان الكلي</span><b id="c-bet">١٠٠</b></div>
+      <button class="bet-btn" id="c-plus" aria-label="أكتر">+</button>
+    </div>
+    <div class="c-btns">
+      <button class="pay-btn wide" id="c-max">أقصى رهان</button>
+      <button class="pay-btn wide" id="c-pay">جدول المكاسب</button>
+    </div>
+    <div class="c-status" id="c-status">دوس لف</div>
+
+    <footer class="m-controls">
+      <button class="spin-btn" id="c-spin"><svg class="i"><use href="#i-spin"/></svg><span>لف</span></button>
+    </footer>
+  </section>
+
+</div>
+
+<!-- ================= جدول المكاسب ================= -->
+<div class="pay-sheet hidden" id="pay-sheet">
+  <div class="pay-box">
+    <div class="pay-hd">
+      <b id="pay-title">جدول المكاسب</b>
+      <span id="pay-bet-line">رهان ٢٥</span>
+      <button class="pay-x" id="pay-x">إغلاق</button>
+    </div>
+    <div class="pay-tbl cols3" id="pay-tbl"></div>
+    <div class="pay-note">
+      المكسب بيتحسب من أول بكرة على اليمين على الخطوط، والتجميع الحر في أي مكان.
+      الوايلد بياخد مكان أي رمز. كل الأرقام فوق مضروبة في الرهان المختار.
+    </div>
+  </div>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -536,420 +731,464 @@ const Save = {
 };
 
 /* ===================================================================
-   الرسم: كله أشكال فيكتور بتتبني بالكود.
-   مفيش صور، مفيش بيتmaps، مفيش تدرّجات بتحاكي النور.
-   ألوان مسطحة + خط شعرة + ظل صلب واحد.
+   مكتبة الرموز — كلها مسطّحة، خطوط بس، من غير صور.
+   كل رمز: fill مسطح + خط شعرة غامق. الرمز بيتنده بالشكل واللون.
    =================================================================== */
-const SYMBOLS = [
-  { key:'cherry',  name:'كرز',   main:'#e0424f', dark:'#8c1a26' },
-  { key:'lemon',   name:'ليمون', main:'#f2c53d', dark:'#b8860f' },
-  { key:'seven',   name:'سبعة',  main:'#e8b84b', dark:'#8a6420' },
-  { key:'diamond', name:'ألماس', main:'#4fc4e8', dark:'#1d6b8a' },
-  { key:'coin',    name:'كوينز', main:'#e8b84b', dark:'#8a6420' },
-  { key:'bell',    name:'جرس',   main:'#e88a3c', dark:'#a8551a' },
-  { key:'chip',    name:'شيب',   main:'#9d6be0', dark:'#6a3fb0' },
-  { key:'wild',    name:'وايلد',  main:'#f0cf7d', dark:'#8a6420' },
-  { key:'scatter', name:'صندوق',  main:'#e8b84b', dark:'#7a4a10' }
+const Gl = (function(){
+  function rr(c,x,y,w,h,r){
+    r = Math.min(r, w/2, h/2);
+    c.beginPath();
+    c.moveTo(x+r,y);
+    c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+    c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    c.lineTo(x+r,y+h); c.quadraticCurveTo(x,y+h,x,y+h-r);
+    c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y);
+    c.closePath();
+  }
+  function circ(c,x,y,r){ c.beginPath(); c.arc(x,y,r,0,6.2832); c.closePath(); }
+  function ell(c,x,y,rx,ry,rot){ c.beginPath(); c.ellipse(x,y,rx,ry,rot||0,0,6.2832); c.closePath(); }
+  function poly(c,pts,close){
+    c.beginPath(); c.moveTo(pts[0][0],pts[0][1]);
+    for(let i=1;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]);
+    if(close !== false) c.closePath();
+  }
+  function F(c,col){ c.fillStyle = col; c.fill(); }
+  function S(c,col,w){ c.strokeStyle = col; c.lineWidth = w; c.lineJoin='round'; c.lineCap='round'; c.stroke(); }
+
+  /* ---------- رموز حروف وجواهر ---------- */
+  function gem(c,u,o){
+    const cx=u*.5, cy=u*.5, r=u*.34;
+    poly(c,[[cx,cy-r],[cx+r,cy],[cx,cy+r],[cx-r,cy]]); F(c,o.m); S(c,o.d,u*.035);
+    poly(c,[[cx,cy-r*.62],[cx+r*.62,cy],[cx,cy+r*.62],[cx-r*.62,cy]]); S(c,o.a||o.d,u*.02);
+    if(o.t) txt(c,u,o.t,o.d,u*.30);
+  }
+  function plate(c,u,o){
+    const s=u*.36;
+    rr(c,u*.5-s,u*.5-s,s*2,s*2,u*.10); F(c,o.m); S(c,o.d,u*.032);
+    if(o.t) txt(c,u,o.t,o.d,u*.42);
+  }
+  function txt(c,u,t,col,size){
+    c.fillStyle=col; c.textAlign='center'; c.textBaseline='middle';
+    c.font='800 '+Math.round(size)+'px system-ui,sans-serif';
+    c.fillText(t,u*.5,u*.54);
+  }
+  /* ---------- شخصيات ---------- */
+  function statue(c,u,o){
+    // تمثال نصفي: كتفين + راس + تاج
+    poly(c,[[u*.18,u*.92],[u*.24,u*.60],[u*.38,u*.52],[u*.62,u*.52],[u*.76,u*.60],[u*.82,u*.92]]);
+    F(c,o.m); S(c,o.d,u*.028);
+    circ(c,u*.5,u*.36,u*.19); F(c,o.m); S(c,o.d,u*.028);
+    poly(c,[[u*.31,u*.24],[u*.37,u*.13],[u*.5,u*.09],[u*.63,u*.13],[u*.69,u*.24],[u*.5,u*.19]]);
+    F(c,o.a||o.d); S(c,o.d,u*.024);
+    circ(c,u*.44,u*.36,u*.026); F(c,o.d);
+    circ(c,u*.56,u*.36,u*.026); F(c,o.d);
+    // لحية
+    poly(c,[[u*.42,u*.46],[u*.5,u*.58],[u*.58,u*.46],[u*.5,u*.50]]); F(c,o.d);
+  }
+  function warrior(c,u,o){
+    poly(c,[[u*.16,u*.93],[u*.22,u*.62],[u*.36,u*.53],[u*.64,u*.53],[u*.78,u*.62],[u*.84,u*.93]]);
+    F(c,o.m); S(c,o.d,u*.028);
+    circ(c,u*.5,u*.38,u*.18); F(c,o.m); S(c,o.d,u*.028);
+    // خوذة إسبرطية
+    poly(c,[[u*.30,u*.40],[u*.32,u*.20],[u*.5,u*.10],[u*.68,u*.20],[u*.70,u*.40],[u*.62,u*.34],[u*.5,u*.30],[u*.38,u*.34]]);
+    F(c,o.a||o.d); S(c,o.d,u*.024);
+    // قناع
+    rr(c,u*.40,u*.34,u*.20,u*.10,u*.03); F(c,o.d);
+    poly(c,[[u*.44,u*.50],[u*.5,u*.60],[u*.56,u*.50]]); F(c,o.d);
+  }
+  function queen(c,u,o){
+    circ(c,u*.5,u*.5,u*.30); F(c,o.m); S(c,o.d,u*.03);
+    poly(c,[[u*.20,u*.52],[u*.26,u*.16],[u*.38,u*.34],[u*.5,u*.12],[u*.62,u*.34],[u*.74,u*.16],[u*.80,u*.52]]);
+    F(c,o.a||o.d); S(c,o.d,u*.024);
+    // شعر
+    poly(c,[[u*.22,u*.52],[u*.24,u*.80],[u*.36,u*.72],[u*.30,u*.52]]); F(c,o.d);
+    poly(c,[[u*.78,u*.52],[u*.76,u*.80],[u*.64,u*.72],[u*.70,u*.52]]); F(c,o.d);
+    // وش
+    ell(c,u*.5,u*.60,u*.15,u*.19); F(c,'#e8c88a'); S(c,o.d,u*.02);
+    circ(c,u*.445,u*.58,u*.022); F(c,o.d);
+    circ(c,u*.555,u*.58,u*.022); F(c,o.d);
+    poly(c,[[u*.46,u*.68],[u*.54,u*.68],[u*.5,u*.72]]); F(c,'#a8503a');
+  }
+  function mask(c,u,o){
+    poly(c,[[u*.28,u*.20],[u*.72,u*.20],[u*.76,u*.58],[u*.5,u*.86],[u*.24,u*.58]]);
+    F(c,o.m); S(c,o.d,u*.03);
+    poly(c,[[u*.30,u*.20],[u*.34,u*.08],[u*.5,u*.13],[u*.66,u*.08],[u*.70,u*.20]]);
+    F(c,o.a||o.d); S(c,o.d,u*.022);
+    poly(c,[[u*.36,u*.40],[u*.46,u*.40],[u*.44,u*.46],[u*.38,u*.46]]); F(c,o.d);
+    poly(c,[[u*.54,u*.40],[u*.64,u*.40],[u*.62,u*.46],[u*.56,u*.46]]); F(c,o.d);
+    poly(c,[[u*.40,u*.64],[u*.60,u*.64],[u*.56,u*.72],[u*.44,u*.72]]); F(c,o.d);
+  }
+  function falcon(c,u,o){
+    circ(c,u*.46,u*.44,u*.22); F(c,o.m); S(c,o.d,u*.028);
+    poly(c,[[u*.60,u*.38],[u*.86,u*.48],[u*.62,u*.56]]); F(c,o.a||o.d); S(c,o.d,u*.02);
+    poly(c,[[u*.24,u*.52],[u*.34,u*.86],[u*.46,u*.60]]); F(c,o.d);
+    circ(c,u*.40,u*.40,u*.045); F(c,o.d);
+    poly(c,[[u*.30,u*.22],[u*.34,u*.10],[u*.44,u*.20]]); F(c,o.d);
+  }
+  function sphinx(c,u,o){
+    // جسم راقد + راس بالغترة
+    rr(c,u*.14,u*.56,u*.74,u*.26,u*.10); F(c,o.m); S(c,o.d,u*.026);
+    rr(c,u*.16,u*.74,u*.20,u*.14,u*.04); F(c,o.d);
+    rr(c,u*.36,u*.74,u*.20,u*.14,u*.04); F(c,o.d);
+    // راس
+    circ(c,u*.38,u*.38,u*.15); F(c,o.m); S(c,o.d,u*.024);
+    poly(c,[[u*.22,u*.40],[u*.24,u*.18],[u*.38,u*.14],[u*.52,u*.18],[u*.54,u*.40],[u*.44,u*.32],[u*.38,u*.30],[u*.30,u*.32]]);
+    F(c,o.a||o.d); S(c,o.d,u*.022);
+    circ(c,u*.33,u*.38,u*.022); F(c,o.d);
+    circ(c,u*.43,u*.38,u*.022); F(c,o.d);
+    poly(c,[[u*.86,u*.70],[u*.96,u*.50],[u*.90,u*.74]]); F(c,o.d);
+  }
+  function cobra(c,u,o){
+    // جسم ملفوف
+    ell(c,u*.52,u*.80,u*.26,u*.10,0); F(c,o.m); S(c,o.d,u*.024);
+    // قلنسوة
+    poly(c,[[u*.5,u*.16],[u*.70,u*.30],[u*.66,u*.54],[u*.5,u*.62],[u*.34,u*.54],[u*.30,u*.30]]);
+    F(c,o.m); S(c,o.d,u*.026);
+    poly(c,[[u*.5,u*.24],[u*.60,u*.34],[u*.58,u*.50],[u*.5,u*.54],[u*.42,u*.50],[u*.40,u*.34]]);
+    F(c,o.a||o.d);
+    // راس
+    ell(c,u*.5,u*.20,u*.09,u*.07,0); F(c,o.d);
+    circ(c,u*.465,u*.18,u*.018); F(c,'#fff');
+    circ(c,u*.535,u*.18,u*.018); F(c,'#fff');
+  }
+  function eye(c,u,o){
+    poly(c,[[u*.12,u*.50],[u*.50,u*.22],[u*.88,u*.50],[u*.50,u*.78]]);
+    F(c,o.m); S(c,o.d,u*.03);
+    circ(c,u*.5,u*.5,u*.15); F(c,o.a||'#1a1030'); S(c,o.d,u*.022);
+    circ(c,u*.5,u*.5,u*.06); F(c,o.d);
+    poly(c,[[u*.30,u*.66],[u*.26,u*.82],[u*.40,u*.74]]); F(c,o.d);
+  }
+  function scarab(c,u,o){
+    ell(c,u*.5,u*.56,u*.20,u*.28); F(c,o.m); S(c,o.d,u*.028);
+    poly(c,[[u*.30,u*.34],[u*.24,u*.18],[u*.40,u*.26]]); F(c,o.a||o.d);
+    poly(c,[[u*.70,u*.34],[u*.76,u*.18],[u*.60,u*.26]]); F(c,o.a||o.d);
+    circ(c,u*.5,u*.30,u*.11); F(c,o.a||o.d); S(c,o.d,u*.02);
+    c.beginPath(); c.moveTo(u*.5,u*.38); c.lineTo(u*.5,u*.80); S(c,o.d,u*.02);
+  }
+  function scepter(c,u,o){
+    rr(c,u*.46,u*.26,u*.08,u*.62,u*.04); F(c,o.m); S(c,o.d,u*.024);
+    circ(c,u*.5,u*.22,u*.14); F(c,o.a||o.d); S(c,o.d,u*.026);
+    circ(c,u*.5,u*.22,u*.06); F(c,o.m);
+    poly(c,[[u*.30,u*.88],[u*.70,u*.88],[u*.66,u*.96],[u*.34,u*.96]]); F(c,o.d);
+  }
+  /* ---------- رموز بحرية ---------- */
+  function hook(c,u,o){
+    c.beginPath();
+    c.moveTo(u*.36,u*.16);
+    c.lineTo(u*.36,u*.56);
+    c.arc(u*.52,u*.56,u*.16,Math.PI,0,true);
+    S(c,o.m,u*.10);
+    rr(c,u*.30,u*.08,u*.12,u*.14,u*.03); F(c,o.d);
+    poly(c,[[u*.50,u*.34],[u*.66,u*.34],[u*.58,u*.46]]); F(c,o.a||o.d);
+  }
+  function cart(c,u,o){
+    rr(c,u*.16,u*.30,u*.52,u*.34,u*.06); F(c,o.m); S(c,o.d,u*.026);
+    circ(c,u*.28,u*.74,u*.11); F(c,o.d); circ(c,u*.60,u*.74,u*.11); F(c,o.d);
+    poly(c,[[u*.68,u*.30],[u*.86,u*.30],[u*.86,u*.52],[u*.68,u*.52]]); F(c,o.a||o.d); S(c,o.d,u*.02);
+    rr(c,u*.22,u*.36,u*.40,u*.10,u*.03); F(c,o.a||'#ffffff22');
+  }
+  function chest(c,u,o){
+    rr(c,u*.16,u*.44,u*.68,u*.42,u*.06); F(c,o.m); S(c,o.d,u*.026);
+    poly(c,[[u*.16,u*.44],[u*.24,u*.22],[u*.76,u*.22],[u*.84,u*.44]]); F(c,o.a||o.d); S(c,o.d,u*.024);
+    rr(c,u*.44,u*.50,u*.12,u*.16,u*.03); F(c,o.d);
+    rr(c,u*.16,u*.44,u*.68,u*.08,u*.02); F(c,o.d);
+  }
+  function dragonfly(c,u,o){
+    rr(c,u*.47,u*.30,u*.06,u*.46,u*.03); F(c,o.d);
+    ell(c,u*.32,u*.38,u*.20,u*.09,-0.4); F(c,o.m); S(c,o.d,u*.02);
+    ell(c,u*.68,u*.38,u*.20,u*.09,0.4); F(c,o.m); S(c,o.d,u*.02);
+    ell(c,u*.34,u*.56,u*.16,u*.07,-0.2); F(c,o.a||o.m); S(c,o.d,u*.018);
+    ell(c,u*.66,u*.56,u*.16,u*.07,0.2); F(c,o.a||o.m); S(c,o.d,u*.018);
+    circ(c,u*.5,u*.26,u*.075); F(c,o.d);
+  }
+  function jar(c,u,o){
+    poly(c,[[u*.34,u*.26],[u*.66,u*.26],[u*.72,u*.46],[u*.70,u*.82],[u*.30,u*.82],[u*.28,u*.46]]);
+    F(c,o.m); S(c,o.d,u*.028);
+    rr(c,u*.32,u*.16,u*.36,u*.12,u*.04); F(c,o.d);
+    rr(c,u*.34,u*.50,u*.32,u*.16,u*.03); F(c,o.a||'#ffffff22');
+  }
+  function boat(c,u,o){
+    poly(c,[[u*.14,u*.60],[u*.86,u*.60],[u*.72,u*.80],[u*.28,u*.80]]); F(c,o.m); S(c,o.d,u*.028);
+    poly(c,[[u*.50,u*.14],[u*.50,u*.58],[u*.30,u*.58]]); F(c,o.a||o.d); S(c,o.d,u*.022);
+    poly(c,[[u*.52,u*.20],[u*.72,u*.58],[u*.52,u*.58]]); F(c,o.d);
+    rr(c,u*.44,u*.10,u*.10,u*.12,u*.02); F(c,o.d);
+  }
+  function fisher(c,u,o){
+    circ(c,u*.5,u*.26,u*.14); F(c,o.m); S(c,o.d,u*.026);
+    poly(c,[[u*.34,u*.16],[u*.38,u*.06],[u*.5,u*.10],[u*.62,u*.06],[u*.66,u*.16],[u*.5,u*.13]]);
+    F(c,o.d);
+    rr(c,u*.30,u*.40,u*.40,u*.30,u*.06); F(c,o.m); S(c,o.d,u*.024);
+    c.beginPath(); c.moveTo(u*.70,u*.30); c.lineTo(u*.86,u*.14); S(c,o.a||o.d,u*.04);
+    circ(c,u*.88,u*.12,u*.05); F(c,o.d);
+  }
+  /* ---------- رموز إغريقية/قتال ---------- */
+  function harp(c,u,o){
+    c.beginPath();
+    c.moveTo(u*.34,u*.86);
+    c.quadraticCurveTo(u*.22,u*.40,u*.50,u*.16);
+    c.quadraticCurveTo(u*.78,u*.40,u*.66,u*.86);
+    S(c,o.m,u*.09);
+    c.beginPath(); c.moveTo(u*.34,u*.86); c.lineTo(u*.66,u*.86); S(c,o.m,u*.09);
+    for(let i=0;i<4;i++){
+      c.beginPath(); c.moveTo(u*(0.40+i*0.07),u*.80); c.lineTo(u*(0.44+i*0.05),u*.30); S(c,o.a||o.d,u*.02);
+    }
+    circ(c,u*.5,u*.16,u*.05); F(c,o.d);
+  }
+  function helmet(c,u,o){
+    poly(c,[[u*.26,u*.60],[u*.28,u*.30],[u*.5,u*.14],[u*.72,u*.30],[u*.74,u*.60],[u*.62,u*.56],[u*.5,u*.52],[u*.38,u*.56]]);
+    F(c,o.m); S(c,o.d,u*.028);
+    rr(c,u*.40,u*.42,u*.20,u*.10,u*.03); F(c,o.d);
+    poly(c,[[u*.30,u*.62],[u*.30,u*.82],[u*.44,u*.74],[u*.44,u*.62]]); F(c,o.a||o.d);
+    poly(c,[[u*.70,u*.62],[u*.70,u*.82],[u*.56,u*.74],[u*.56,u*.62]]); F(c,o.a||o.d);
+  }
+  function cup(c,u,o){
+    poly(c,[[u*.32,u*.20],[u*.68,u*.20],[u*.64,u*.52],[u*.5,u*.64],[u*.36,u*.52]]);
+    F(c,o.m); S(c,o.d,u*.026);
+    rr(c,u*.46,u*.62,u*.08,u*.16,u*.02); F(c,o.d);
+    poly(c,[[u*.34,u*.80],[u*.66,u*.80],[u*.62,u*.88],[u*.38,u*.88]]); F(c,o.a||o.d);
+    c.beginPath(); c.arc(u*.72,u*.32,u*.10,-1.2,1.2); S(c,o.d,u*.03);
+    c.beginPath(); c.arc(u*.28,u*.32,u*.10,1.9,4.4); S(c,o.d,u*.03);
+  }
+  function chain(c,u,o){
+    for(let i=0;i<3;i++){
+      const cy=u*(0.28+i*0.22);
+      ell(c,u*.5,cy,u*.22,u*.12,i%2?0.5:-0.5); S(c,o.m,u*.075);
+    }
+  }
+  function medallion(c,u,o){
+    circ(c,u*.5,u*.5,u*.30); F(c,o.m); S(c,o.d,u*.03);
+    circ(c,u*.5,u*.5,u*.21); S(c,o.a||o.d,u*.022);
+    poly(c,[[u*.5,u*.34],[u*.57,u*.47],[u*.5,u*.62],[u*.43,u*.47]]); F(c,o.d);
+    rr(c,u*.44,u*.10,u*.12,u*.10,u*.02); F(c,o.d);
+  }
+  function crown(c,u,o){
+    poly(c,[[u*.20,u*.70],[u*.24,u*.28],[u*.36,u*.46],[u*.5,u*.20],[u*.64,u*.46],[u*.76,u*.28],[u*.80,u*.70]]);
+    F(c,o.m); S(c,o.d,u*.028);
+    rr(c,u*.20,u*.70,u*.60,u*.14,u*.03); F(c,o.a||o.d); S(c,o.d,u*.02);
+    circ(c,u*.5,u*.55,u*.05); F(c,o.d);
+  }
+  function axe(c,u,o){
+    rr(c,u*.46,u*.16,u*.08,u*.72,u*.03); F(c,o.a||o.d); S(c,o.d,u*.022);
+    poly(c,[[u*.54,u*.24],[u*.80,u*.30],[u*.82,u*.56],[u*.54,u*.60]]); F(c,o.m); S(c,o.d,u*.026);
+    poly(c,[[u*.46,u*.24],[u*.24,u*.32],[u*.30,u*.52],[u*.46,u*.50]]); F(c,o.m); S(c,o.d,u*.022);
+  }
+  function shield(c,u,o){
+    poly(c,[[u*.5,u*.12],[u*.82,u*.24],[u*.78,u*.60],[u*.5,u*.88],[u*.22,u*.60],[u*.18,u*.24]]);
+    F(c,o.m); S(c,o.d,u*.03);
+    if(o.t){ txt(c,u,o.t,o.d,u*.22); }
+    else { poly(c,[[u*.5,u*.30],[u*.60,u*.50],[u*.5,u*.68],[u*.40,u*.50]]); F(c,o.a||o.d); }
+  }
+  function skull(c,u,o){
+    circ(c,u*.5,u*.42,u*.24); F(c,o.m); S(c,o.d,u*.028);
+    rr(c,u*.38,u*.60,u*.24,u*.18,u*.05); F(c,o.m); S(c,o.d,u*.026);
+    circ(c,u*.42,u*.42,u*.065); F(c,o.d); circ(c,u*.58,u*.42,u*.065); F(c,o.d);
+    poly(c,[[u*.47,u*.52],[u*.53,u*.52],[u*.5,u*.58]]); F(c,o.d);
+    c.beginPath(); c.moveTo(u*.44,u*.68); c.lineTo(u*.44,u*.76); S(c,o.d,u*.02);
+    c.beginPath(); c.moveTo(u*.56,u*.68); c.lineTo(u*.56,u*.76); S(c,o.d,u*.02);
+  }
+  function bolt(c,u,o){
+    poly(c,[[u*.56,u*.08],[u*.30,u*.52],[u*.46,u*.52],[u*.38,u*.92],[u*.70,u*.44],[u*.52,u*.44]]);
+    F(c,o.m); S(c,o.d,u*.03);
+  }
+  function flame(c,u,o){
+    poly(c,[[u*.5,u*.08],[u*.66,u*.36],[u*.72,u*.60],[u*.62,u*.86],[u*.38,u*.86],[u*.28,u*.60],[u*.36,u*.38]]);
+    F(c,o.m); S(c,o.d,u*.028);
+    poly(c,[[u*.5,u*.40],[u*.58,u*.60],[u*.5,u*.78],[u*.42,u*.60]]); F(c,o.a||'#ffd76a');
+  }
+  function phoenix(c,u,o){
+    poly(c,[[u*.5,u*.30],[u*.72,u*.16],[u*.66,u*.42],[u*.84,u*.38],[u*.66,u*.60],[u*.5,u*.88],[u*.34,u*.60],[u*.16,u*.38],[u*.34,u*.42],[u*.28,u*.16]]);
+    F(c,o.m); S(c,o.d,u*.026);
+    circ(c,u*.5,u*.34,u*.07); F(c,o.a||'#ffd76a');
+  }
+  function storm(c,u,o){
+    poly(c,[[u*.16,u*.46],[u*.34,u*.30],[u*.56,u*.32],[u*.70,u*.24],[u*.86,u*.38],[u*.80,u*.58],[u*.60,u*.66],[u*.38,u*.64],[u*.22,u*.60]]);
+    F(c,o.m); S(c,o.d,u*.026);
+    poly(c,[[u*.56,u*.58],[u*.40,u*.78],[u*.52,u*.78],[u*.44,u*.92],[u*.64,u*.68],[u*.52,u*.68]]);
+    F(c,o.a||'#ffe066'); S(c,o.d,u*.02);
+  }
+  function coin(c,u,o){
+    circ(c,u*.5,u*.5,u*.32); F(c,o.m); S(c,o.d,u*.03);
+    circ(c,u*.5,u*.5,u*.23); S(c,o.a||o.d,u*.022);
+    if(o.t) txt(c,u,o.t,o.d,u*.30);
+  }
+
+  const MAP = {
+    gem:gem, plate:plate, statue:statue, warrior:warrior, queen:queen, mask:mask,
+    falcon:falcon, sphinx:sphinx, cobra:cobra, eye:eye, scarab:scarab, scepter:scepter,
+    hook:hook, cart:cart, chest:chest, dragonfly:dragonfly, jar:jar, boat:boat, fisher:fisher,
+    harp:harp, helmet:helmet, cup:cup, chain:chain, medallion:medallion, crown:crown,
+    axe:axe, shield:shield, skull:skull, bolt:bolt, flame:flame, phoenix:phoenix,
+    storm:storm, coin:coin
+  };
+
+  return {
+    has: function(k){ return !!MAP[k]; },
+    draw: function(c, u, o){
+      const fn = MAP[o.shape] || plate;
+      c.save();
+      fn(c, u, o);
+      c.restore();
+    },
+    rr: rr, circ: circ, poly: poly, F: F, S: S, txt: txt
+  };
+})();
+
+/* ===================================================================
+   إعدادات الست ماكينات — كل ماكينة = بيانات، والمحرك واحد.
+   القيم كلها مضاعفات الرهان. مفيش أي صورة: كل رمز له شكل من مكتبة Gl.
+   =================================================================== */
+const LINES10 = [
+  [1,1,1,1,1],
+  [0,0,0,0,0],
+  [2,2,2,2,2],
+  [0,1,2,1,0],
+  [2,1,0,1,2],
+  [0,0,1,2,2],
+  [2,2,1,0,0],
+  [1,0,0,0,1],
+  [1,2,2,2,1],
+  [0,1,1,1,0]
 ];
-const NTYPES = SYMBOLS.length;
-const RAINBOW = -1;
 
-const C = {
-  felt:    '#0e3a2a',
-  feltCell:'#123f2d',
-  feltLine:'#1c533b',
-  feltEdge:'#245b41',
-  panel:   '#1b1230',
-  gold:    '#e8b84b',
-  goldL:   '#f6d98a',
-  goldD:   '#8a6420',
-  ink:     '#f5ecd8',
-  dark:    '#2a1a0c',
-  green:   '#4e8f3f',
-  hint:    '#46d9c8'
+const MACHINES = {
+
+  /* ---------- صاعقة زيوس : ٦×٥ تجميع حر ---------- */
+  'olympus': {
+    id:'olympus', en:'ZEUS BOLT', ar:'صاعقة زيوس', tag:'جديد', hot:true,
+    engine:'cluster', cols:6, rows:5, minMatch:10,
+    bets:[100,250,500,1000,2500], scale:0.97,
+    ladder:[1,2,3,5,8,12],
+    free:{ trigger:4, spins:10, mult:3 },
+    colors:{ bg1:'#1B1035', bg2:'#2E1B5E', reel:'#3B2A6B', gold:'#F5C542', accent:'#8A5CF6', win:'#FFD76A', cell:'#2A1B52', line:'#4B3580' },
+    symbols:[
+      { key:'zeus',  name:'زيوس',  shape:'statue',  m:'#F5C542', d:'#7a5410', a:'#3fae6a', pay:[1.5,3,6,12], w:3 },
+      { key:'harp',  name:'قيثارة', shape:'harp',    m:'#F5C542', d:'#7a5410', a:'#FFD76A', pay:[0.8,1.5,3,6], w:6 },
+      { key:'helm',  name:'خوذة',   shape:'helmet',  m:'#c8d2dc', d:'#5d6b78', a:'#8A5CF6', pay:[0.5,1,2,4], w:9 },
+      { key:'psi',   name:'Ψ',      shape:'gem',     m:'#4fa3f0', d:'#1d5a8a', a:'#9fd8ff', t:'Ψ', pay:[0.2,0.4,0.8,1.5], w:20 },
+      { key:'omega', name:'Ω',      shape:'gem',     m:'#4fbf6a', d:'#1e6b34', a:'#a8f0b8', t:'Ω', pay:[0.18,0.35,0.7,1.2], w:22 },
+      { key:'aa',    name:'A',      shape:'plate',   m:'#e0563f', d:'#7a1f14', t:'A', pay:[0.15,0.3,0.6,1], w:24 },
+      { key:'zz',    name:'Z',      shape:'plate',   m:'#9d6be0', d:'#4a2a80', t:'Z', pay:[0.12,0.25,0.5,0.9], w:26 },
+      { key:'bolt',  name:'برق',    shape:'bolt',    m:'#FFD76A', d:'#7a5410', w:4, wild:true },
+      { key:'shield',name:'درع',    shape:'shield',  m:'#8A5CF6', d:'#3a1f6b', t:'★', w:3, scatter:true }
+    ]
+  },
+
+  /* ---------- لهيب هاديس : ٦×٥ تجميع حر ---------- */
+  'hades': {
+    id:'hades', en:'HADES FIRE', ar:'لهيب هاديس',
+    engine:'cluster', cols:6, rows:5, minMatch:8,
+    bets:[100,250,500,1000,2500], scale:1.55,
+    ladder:[1,2,4,6,10],
+    free:{ trigger:4, spins:12, mult:3 },
+    colors:{ bg1:'#14090B', bg2:'#3A0F12', reel:'#24100F', gold:'#E8B44A', accent:'#FF6B2C', win:'#FFD76A', cell:'#2A1010', line:'#5A2020' },
+    symbols:[
+      { key:'medal', name:'ميدالية', shape:'medallion', m:'#E8B44A', d:'#7a5410', a:'#FF6B2C', pay:[1.6,3.2,6.5,13], w:3 },
+      { key:'crown', name:'تاج',     shape:'crown',     m:'#E8B44A', d:'#7a5410', a:'#FF6B2C', pay:[0.9,1.8,3.5,7], w:6 },
+      { key:'cup',   name:'كأس',     shape:'cup',       m:'#d9a94e', d:'#7a5410', a:'#FF6B2C', pay:[0.55,1.1,2.2,4.5], w:9 },
+      { key:'chain', name:'سلسلة',   shape:'chain',     m:'#c9a35a', d:'#6b4a12', pay:[0.3,0.6,1.2,2.5], w:12 },
+      { key:'eta',   name:'η',       shape:'gem',       m:'#c94b3a', d:'#6b1a10', a:'#ffb0a0', t:'η', pay:[0.2,0.4,0.8,1.5], w:18 },
+      { key:'omega2',name:'ω',       shape:'gem',       m:'#e08a3c', d:'#7a4210', a:'#ffd0a0', t:'ω', pay:[0.18,0.35,0.7,1.3], w:20 },
+      { key:'psi2',  name:'Ψ',       shape:'gem',       m:'#9d6be0', d:'#4a2a80', a:'#d8c0ff', t:'Ψ', pay:[0.15,0.3,0.6,1.1], w:22 },
+      { key:'rho',   name:'ρ',       shape:'gem',       m:'#5f8fb8', d:'#26455e', a:'#b8dcf0', t:'ρ', pay:[0.12,0.25,0.5,1], w:24 },
+      { key:'pound', name:'£',       shape:'plate',     m:'#8a7a6a', d:'#3a322a', t:'£', pay:[0.1,0.2,0.4,0.8], w:26 },
+      { key:'phoenix',name:'فينيق',  shape:'phoenix',   m:'#FF6B2C', d:'#7a1f0a', a:'#FFD76A', w:4, wild:true },
+      { key:'hmask', name:'قناع',    shape:'mask',      m:'#8c2233', d:'#3a0a10', a:'#E8B44A', w:3, scatter:true }
+    ]
+  },
+
+  /* ---------- غضب الإسبرطي : ٦×٥ تجميع حر ---------- */
+  'kratos': {
+    id:'kratos', en:'SPARTAN RAGE', ar:'غضب الإسبرطي',
+    engine:'cluster', cols:6, rows:5, minMatch:8,
+    bets:[100,250,500,1000,2500], scale:0.4,
+    ladder:[1,2,3,5,8],
+    rage:{ need:5, spins:3, mult:5 },
+    free:{ trigger:4, spins:10, mult:3 },
+    colors:{ bg1:'#1A0E0E', bg2:'#4A1414', reel:'#2A1412', gold:'#C98B3A', accent:'#B01E1E', win:'#FFD76A', cell:'#2A1512', line:'#5a2a20' },
+    symbols:[
+      { key:'warrior',name:'محارب', shape:'warrior', m:'#C98B3A', d:'#6b3f12', a:'#B01E1E', pay:[1.5,3,6,12], w:3 },
+      { key:'axe',    name:'فأس',   shape:'axe',     m:'#9AA7B2', d:'#4a5560', a:'#C98B3A', pay:[0.9,1.8,3.5,7], w:6 },
+      { key:'sh',     name:'درع',   shape:'shield',  m:'#C98B3A', d:'#6b3f12', a:'#9AA7B2', t:'Λ', pay:[0.6,1.2,2.4,5], w:9 },
+      { key:'helmet2',name:'خوذة',  shape:'helmet',  m:'#9AA7B2', d:'#4a5560', a:'#B01E1E', pay:[0.4,0.8,1.6,3.2], w:12 },
+      { key:'sp1',    name:'Ψ',     shape:'gem',     m:'#b8703a', d:'#5a3010', a:'#e8b88a', t:'Ψ', pay:[0.2,0.4,0.8,1.5], w:18 },
+      { key:'sp2',    name:'Ω',     shape:'gem',     m:'#a04a4a', d:'#4a1818', a:'#e8a0a0', t:'Ω', pay:[0.18,0.35,0.7,1.3], w:20 },
+      { key:'sp3',    name:'η',     shape:'gem',     m:'#8a7a5a', d:'#3a3220', a:'#d8c8a0', t:'η', pay:[0.15,0.3,0.6,1.1], w:22 },
+      { key:'coin2',  name:'عملة',  shape:'coin',    m:'#C98B3A', d:'#6b3f12', a:'#e8c88a', t:'Δ', pay:[0.12,0.25,0.5,1], w:24 },
+      { key:'flame',  name:'شعلة',  shape:'flame',   m:'#FF6B2C', d:'#7a1f0a', a:'#FFD76A', w:4, wild:true },
+      { key:'skull',  name:'جمجمة', shape:'skull',   m:'#d8d0c0', d:'#4a453a', w:3, scatter:true }
+    ]
+  },
+
+  /* ---------- عاصفة ست : ٦×٥ تجميع حر ---------- */
+  'seth': {
+    id:'seth', en:'STORM OF SET', ar:'عاصفة ست',
+    engine:'cluster', cols:6, rows:5, minMatch:8,
+    bets:[100,250,500,1000,2500], scale:0.41,
+    ladder:[1,2,3,5,8,12],
+    free:{ trigger:4, spins:10, mult:3 },
+    storm:{ every:4 },
+    colors:{ bg1:'#2A1A08', bg2:'#5A3A12', reel:'#3A2810', gold:'#D9A94E', accent:'#6B4FA8', win:'#FFE066', cell:'#3a2a12', line:'#6b4a20' },
+    symbols:[
+      { key:'set',   name:'ست',     shape:'statue',  m:'#D9A94E', d:'#6b4a12', a:'#6B4FA8', pay:[1.5,3,6,12], w:3 },
+      { key:'eye',   name:'عين حورس',shape:'eye',    m:'#D9A94E', d:'#6b4a12', a:'#2a1a08', pay:[0.9,1.8,3.5,7], w:6 },
+      { key:'scarab',name:'جعران',  shape:'scarab',  m:'#3f8a7a', d:'#1a3a32', a:'#D9A94E', pay:[0.6,1.2,2.4,5], w:9 },
+      { key:'scepter',name:'صولجان',shape:'scepter', m:'#D9A94E', d:'#6b4a12', a:'#6B4FA8', pay:[0.4,0.8,1.6,3.2], w:12 },
+      { key:'h1',    name:'𓂀',     shape:'plate',   m:'#8a6a3a', d:'#3a2a12', t:'𓂀', pay:[0.25,0.5,1,2], w:17 },
+      { key:'h2',    name:'𓆣',     shape:'plate',   m:'#7a5a2a', d:'#3a2a12', t:'𓆣', pay:[0.2,0.4,0.8,1.5], w:19 },
+      { key:'h3',    name:'𓋹',     shape:'plate',   m:'#6b4a2a', d:'#3a2a12', t:'𓋹', pay:[0.15,0.3,0.6,1.1], w:21 },
+      { key:'h4',    name:'𓊽',     shape:'plate',   m:'#5a3a1a', d:'#3a2a12', t:'𓊽', pay:[0.12,0.25,0.5,1], w:23 },
+      { key:'bolt2', name:'برق',    shape:'bolt',    m:'#FFE066', d:'#7a5410', w:4, wild:true },
+      { key:'storm', name:'عاصفة',  shape:'storm',   m:'#6B4FA8', d:'#2a1a4a', a:'#FFE066', w:3, scatter:true }
+    ]
+  },
+
+  /* ---------- السنارة الذهبية : ٥×٣ خطوط ---------- */
+  'bass': {
+    id:'bass', en:'GOLDEN HOOK', ar:'السنارة الذهبية',
+    engine:'lines', cols:5, rows:3, lines:LINES10,
+    bets:[100,250,500,1000,2500], scale:45,
+    free:{ trigger:3, spins:10 },
+    colors:{ bg1:'#0A3B5C', bg2:'#1E7FA8', reel:'#10506F', gold:'#FFD35C', accent:'#4FE0C0', win:'#FFE9A8', cell:'#0d4a68', line:'#1d7a9c' },
+    symbols:[
+      { key:'hook',  name:'سنارة', shape:'hook',      m:'#FFD35C', d:'#7a5410', a:'#4FE0C0', pay:[0.5,2,8], w:3 },
+      { key:'cart',  name:'عربة',  shape:'cart',      m:'#4FE0C0', d:'#1a6b5c', a:'#0d4a68', pay:[0.4,1.5,6], w:5 },
+      { key:'chest', name:'كنز',   shape:'chest',     m:'#c9922a', d:'#6b4a12', a:'#FFD35C', pay:[0.3,1,4], w:7 },
+      { key:'fly',   name:'يعسوب', shape:'dragonfly', m:'#4FE0C0', d:'#1a6b5c', a:'#FFD35C', pay:[0.25,0.8,3], w:9 },
+      { key:'kk',    name:'K',     shape:'plate',     m:'#4a8fc0', d:'#1a3a5c', t:'K', pay:[0.2,0.6,2], w:12 },
+      { key:'qq',    name:'Q',     shape:'plate',     m:'#5aa8a0', d:'#1a4a46', t:'Q', pay:[0.15,0.5,1.5], w:14 },
+      { key:'jar',   name:'برطمان',shape:'jar',       m:'#8ab0c0', d:'#2a4a58', a:'#FFD35C', pay:[0.1,0.4,1.2], w:16 },
+      { key:'fisher',name:'الصياد',shape:'fisher',    m:'#FFD35C', d:'#7a5410', a:'#4FE0C0', w:4, wild:true },
+      { key:'boat',  name:'مركب',  shape:'boat',      m:'#FF7A59', d:'#7a2a14', a:'#FFD35C', w:3, scatter:true }
+    ]
+  },
+
+  /* ---------- ملكة النيل : ٥×٣ خطوط ---------- */
+  'egypt': {
+    id:'egypt', en:'NILE QUEEN', ar:'ملكة النيل',
+    engine:'lines', cols:5, rows:3, lines:LINES10,
+    bets:[100,250,500,1000,2500], scale:104,
+    free:{ trigger:3, spins:8 },
+    colors:{ bg1:'#3A2410', bg2:'#6B4A1E', reel:'#4A3014', gold:'#F2C24A', accent:'#1E4FA8', win:'#FFE9A8', cell:'#4a3416', line:'#7a5a24' },
+    symbols:[
+      { key:'pharaoh',name:'قناع',  shape:'mask',   m:'#F2C24A', d:'#7a5410', a:'#1E4FA8', pay:[0.6,2.5,10], w:3 },
+      { key:'queen2', name:'الملكة',shape:'queen',  m:'#E8C88A', d:'#7a5410', a:'#F2C24A', pay:[0.5,2,8], w:4 },
+      { key:'falcon', name:'حورس',  shape:'falcon', m:'#1E4FA8', d:'#0e2a5c', a:'#F2C24A', pay:[0.4,1.4,5], w:6 },
+      { key:'sphinx', name:'أبو الهول',shape:'sphinx',m:'#E8C88A', d:'#7a5410', a:'#1E4FA8', pay:[0.35,1.2,4], w:7 },
+      { key:'cobra',  name:'كوبرا', shape:'cobra',  m:'#3fae6a', d:'#1a5a30', a:'#F2C24A', pay:[0.3,1,3], w:9 },
+      { key:'t10',    name:'10',    shape:'plate',  m:'#c9922a', d:'#6b4a12', t:'10', pay:[0.2,0.6,2], w:12 },
+      { key:'kk2',    name:'K',     shape:'plate',  m:'#c9922a', d:'#6b4a12', t:'K', pay:[0.2,0.6,2], w:12 },
+      { key:'aa2',    name:'A',     shape:'plate',  m:'#a87a2a', d:'#5a3a10', t:'A', pay:[0.15,0.5,1.5], w:14 },
+      { key:'qq2',    name:'Q',     shape:'plate',  m:'#a87a2a', d:'#5a3a10', t:'Q', pay:[0.15,0.5,1.5], w:14 },
+      { key:'jj',     name:'J',     shape:'plate',  m:'#a87a2a', d:'#5a3a10', t:'J', pay:[0.15,0.5,1.5], w:14 },
+      { key:'eye2',   name:'عين',   shape:'eye',    m:'#F2C24A', d:'#7a5410', a:'#1E4FA8', w:4, wild:true },
+      { key:'scarab2',name:'جعران', shape:'scarab', m:'#1E4FA8', d:'#0e2a5c', a:'#F2C24A', w:3, scatter:true }
+    ]
+  }
 };
 
-/* ---------- بناء أشكال Path2D ---------- */
-function rrPath(p, x, y, w, h, r){
-  r = Math.min(r, w/2, h/2);
-  p.moveTo(x+r, y);
-  p.lineTo(x+w-r, y);
-  p.arcTo(x+w, y, x+w, y+r, r);
-  p.lineTo(x+w, y+h-r);
-  p.arcTo(x+w, y+h, x+w-r, y+h, r);
-  p.lineTo(x+r, y+h);
-  p.arcTo(x, y+h, x, y+h-r, r);
-  p.lineTo(x, y+r);
-  p.arcTo(x, y, x+r, y, r);
-  p.closePath();
-}
+const MACHINE_LIST = ['olympus','hades','kratos','seth','bass','egypt'];
 
-function poly(p, pts){
-  p.moveTo(pts[0][0], pts[0][1]);
-  for(let i=1;i<pts.length;i++) p.lineTo(pts[i][0], pts[i][1]);
-  p.closePath();
-}
-
-function starPts(cx, cy, r, inner){
-  const pts = [];
-  for(let i=0;i<10;i++){
-    const a = -Math.PI/2 + i*Math.PI/5;
-    const rad = (i % 2) ? r*inner : r;
-    pts.push([cx + Math.cos(a)*rad, cy + Math.sin(a)*rad]);
-  }
-  return pts;
-}
-
-function Rec(){
-  this.ops = [];
-  this.p = null;
-}
-Rec.prototype.start = function(){ this.p = new Path2D(); return this.p; };
-Rec.prototype.fill = function(style){ this.ops.push({ p:this.p, f:style }); this.p = null; return this; };
-Rec.prototype.stroke = function(style, w, dash){
-  this.ops.push({ p:this.p, s:style, w:w, d:dash });
-  this.p = null; return this;
-};
-
-/* ---------- لوح البلاطة ---------- */
-function buildPlate(S, type, special){
-  const r = new Rec();
-  const pad = S * 0.045;
-  const w = S - pad*2;
-  const rad = S * 0.13;
-  const p = r.start();
-  rrPath(p, pad, pad, w, w, rad);
-  r.fill(C.feltCell);
-  const p2 = r.start();
-  rrPath(p2, pad, pad, w, w, rad);
-  r.stroke(special ? C.gold : C.feltLine, Math.max(1, S*0.014));
-  return r.ops;
-}
-
-/* ---------- الرموز ---------- */
-function buildSymbol(S, type){
-  const r = new Rec();
-  const sym = SYMBOLS[type];
-  const M = sym.main, D = sym.dark;
-  const lw = Math.max(1, S*0.018);
-
-  switch(type){
-    case 7: { // WILD - نجمة
-      let p = r.start(); poly(p, starPts(S*0.5, S*0.5, S*0.40, 0.44));
-      r.fill('#f0cf7d');
-      p = r.start(); poly(p, starPts(S*0.5, S*0.5, S*0.40, 0.44));
-      r.stroke('#8a6420', Math.max(1, S*0.028));
-      p = r.start(); poly(p, starPts(S*0.5, S*0.5, S*0.20, 0.44));
-      r.fill('#8a6420');
-      break;
-    }
-    case 8: { // SCATTER - صندوق كنز
-      let p = r.start();
-      poly(p, [[S*0.16,S*0.46],[S*0.84,S*0.46],[S*0.84,S*0.84],[S*0.16,S*0.84]]);
-      r.fill('#e8b84b');
-      p = r.start();
-      poly(p, [[S*0.16,S*0.46],[S*0.84,S*0.46],[S*0.84,S*0.84],[S*0.16,S*0.84]]);
-      r.stroke('#7a4a10', Math.max(1, S*0.026));
-      p = r.start();
-      poly(p, [[S*0.16,S*0.46],[S*0.28,S*0.22],[S*0.72,S*0.22],[S*0.84,S*0.46]]);
-      r.fill('#c9922a');
-      p = r.start();
-      poly(p, [[S*0.16,S*0.46],[S*0.28,S*0.22],[S*0.72,S*0.22],[S*0.84,S*0.46]]);
-      r.stroke('#7a4a10', Math.max(1, S*0.026));
-      p = r.start(); poly(p, [[S*0.44,S*0.56],[S*0.56,S*0.56],[S*0.56,S*0.72],[S*0.44,S*0.72]]);
-      r.fill('#7a4a10');
-      break;
-    }
-    case 0: { // كرز
-      let p = r.start();
-      p.moveTo(S*0.50, S*0.20);
-      p.quadraticCurveTo(S*0.42, S*0.38, S*0.355, S*0.50);
-      r.stroke(C.green, S*0.048);
-      p = r.start();
-      p.moveTo(S*0.50, S*0.20);
-      p.quadraticCurveTo(S*0.62, S*0.40, S*0.655, S*0.51);
-      r.stroke(C.green, S*0.048);
-      p = r.start();
-      p.ellipse(S*0.615, S*0.195, S*0.115, S*0.052, -0.5, 0, 6.2832);
-      r.fill(C.green);
-      p = r.start(); p.arc(S*0.355, S*0.635, S*0.165, 0, 6.2832);
-      r.fill(M);
-      p = r.start(); p.arc(S*0.355, S*0.635, S*0.165, 0, 6.2832);
-      r.stroke(D, lw);
-      p = r.start(); p.arc(S*0.655, S*0.655, S*0.165, 0, 6.2832);
-      r.fill(M);
-      p = r.start(); p.arc(S*0.655, S*0.655, S*0.165, 0, 6.2832);
-      r.stroke(D, lw);
-      break;
-    }
-    case 1: { // ليمون
-      const cx = S*0.5, cy = S*0.51;
-      let p = r.start();
-      p.ellipse(cx, cy, S*0.295, S*0.215, -0.26, 0, 6.2832);
-      r.fill(M);
-      p = r.start();
-      p.ellipse(cx, cy, S*0.295, S*0.215, -0.26, 0, 6.2832);
-      r.stroke(D, lw);
-      p = r.start(); p.arc(cx + Math.cos(-0.26)*S*0.30, cy + Math.sin(-0.26)*S*0.30, S*0.045, 0, 6.2832);
-      r.fill(D);
-      p = r.start(); p.arc(cx - Math.cos(-0.26)*S*0.30, cy - Math.sin(-0.26)*S*0.30, S*0.045, 0, 6.2832);
-      r.fill(D);
-      p = r.start();
-      p.ellipse(S*0.60, S*0.245, S*0.10, S*0.045, -0.7, 0, 6.2832);
-      r.fill(C.green);
-      break;
-    }
-    case 2: { // سبعة
-      let p = r.start();
-      poly(p, [
-        [S*0.16, S*0.17], [S*0.84, S*0.17], [S*0.84, S*0.35],
-        [S*0.575, S*0.87], [S*0.365, S*0.87], [S*0.605, S*0.37], [S*0.16, S*0.37]
-      ]);
-      r.fill(M);
-      p = r.start();
-      poly(p, [
-        [S*0.16, S*0.17], [S*0.84, S*0.17], [S*0.84, S*0.35],
-        [S*0.575, S*0.87], [S*0.365, S*0.87], [S*0.605, S*0.37], [S*0.16, S*0.37]
-      ]);
-      r.stroke(D, Math.max(1, S*0.024));
-      break;
-    }
-    case 3: { // ألماس
-      let p = r.start();
-      poly(p, [[S*0.185, S*0.40], [S*0.5, S*0.87], [S*0.815, S*0.40]]);
-      r.fill('#2a8fb8');
-      p = r.start();
-      poly(p, [[S*0.185, S*0.40], [S*0.5, S*0.13], [S*0.815, S*0.40]]);
-      r.fill(M);
-      p = r.start();
-      poly(p, [[S*0.385, S*0.40], [S*0.5, S*0.21], [S*0.615, S*0.40]]);
-      r.fill('#a8e8f8');
-      p = r.start();
-      poly(p, [[S*0.185, S*0.40], [S*0.5, S*0.13], [S*0.815, S*0.40], [S*0.5, S*0.87]]);
-      r.stroke(D, Math.max(1, S*0.022));
-      p = r.start();
-      p.moveTo(S*0.185, S*0.40); p.lineTo(S*0.815, S*0.40);
-      r.stroke(D, Math.max(1, S*0.016));
-      break;
-    }
-    case 4: { // كوين
-      let p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
-      r.fill(M);
-      p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
-      r.stroke(D, Math.max(1, S*0.022));
-      p = r.start(); p.arc(S*0.5, S*0.5, S*0.225, 0, 6.2832);
-      r.stroke(D, Math.max(1, S*0.016));
-      p = r.start(); poly(p, starPts(S*0.5, S*0.5, S*0.135, 0.44));
-      r.fill(D);
-      break;
-    }
-    case 5: { // جرس
-      let p = r.start();
-      p.moveTo(S*0.50, S*0.17);
-      p.bezierCurveTo(S*0.70, S*0.17, S*0.715, S*0.40, S*0.755, S*0.585);
-      p.bezierCurveTo(S*0.775, S*0.665, S*0.815, S*0.675, S*0.815, S*0.705);
-      p.lineTo(S*0.185, S*0.705);
-      p.bezierCurveTo(S*0.185, S*0.675, S*0.225, S*0.665, S*0.245, S*0.585);
-      p.bezierCurveTo(S*0.285, S*0.40, S*0.30, S*0.17, S*0.50, S*0.17);
-      p.closePath();
-      r.fill(M);
-      p = r.start();
-      p.moveTo(S*0.50, S*0.17);
-      p.bezierCurveTo(S*0.70, S*0.17, S*0.715, S*0.40, S*0.755, S*0.585);
-      p.bezierCurveTo(S*0.775, S*0.665, S*0.815, S*0.675, S*0.815, S*0.705);
-      p.lineTo(S*0.185, S*0.705);
-      p.bezierCurveTo(S*0.185, S*0.675, S*0.225, S*0.665, S*0.245, S*0.585);
-      p.bezierCurveTo(S*0.285, S*0.40, S*0.30, S*0.17, S*0.50, S*0.17);
-      p.closePath();
-      r.stroke(D, Math.max(1, S*0.022));
-      p = r.start(); p.arc(S*0.5, S*0.775, S*0.082, 0, 6.2832);
-      r.fill(D);
-      p = r.start(); p.arc(S*0.5, S*0.775, S*0.032, 0, 6.2832);
-      r.fill(C.ink);
-      break;
-    }
-    case 6: { // شيب
-      let p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
-      r.fill(M);
-      p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
-      r.stroke(D, Math.max(1, S*0.022));
-      for(let i=0;i<8;i++){
-        const a = i * Math.PI/4;
-        p = r.start();
-        p.arc(S*0.5, S*0.5, S*0.258, a, a + 0.44);
-        r.stroke(C.ink, S*0.095);
-      }
-      p = r.start(); p.arc(S*0.5, S*0.5, S*0.165, 0, 6.2832);
-      r.stroke(C.ink, Math.max(1, S*0.022), [S*0.05, S*0.042]);
-      break;
-    }
-  }
-  return r.ops;
-}
-
-/* ---------- علامات الرمز المميز ---------- */
-function buildSpecial(S, sp){
-  const r = new Rec();
-  if(sp === 'row' || sp === 'col'){
-    const p = r.start();
-    if(sp === 'row'){
-      p.rect(S*0.10, S*0.455, S*0.80, S*0.09);
-    } else {
-      p.rect(S*0.455, S*0.10, S*0.09, S*0.80);
-    }
-    r.fill(C.ink);
-    const p2 = r.start();
-    if(sp === 'row'){
-      poly(p2, [[S*0.055,S*0.5],[S*0.175,S*0.405],[S*0.175,S*0.595]]);
-      r.fill(C.ink);
-      const p3 = r.start();
-      poly(p3, [[S*0.945,S*0.5],[S*0.825,S*0.405],[S*0.825,S*0.595]]);
-      r.fill(C.ink);
-    } else {
-      poly(p2, [[S*0.5,S*0.055],[S*0.405,S*0.175],[S*0.595,S*0.175]]);
-      r.fill(C.ink);
-      const p3 = r.start();
-      poly(p3, [[S*0.5,S*0.945],[S*0.405,S*0.825],[S*0.595,S*0.825]]);
-      r.fill(C.ink);
-    }
-  } else if(sp === 'bomb'){
-    let p = r.start(); p.arc(S*0.5, S*0.5, S*0.315, 0, 6.2832);
-    r.stroke(C.dark, Math.max(2, S*0.075));
-    p = r.start(); p.arc(S*0.5, S*0.5, S*0.315, 0, 6.2832);
-    r.stroke(SYMBOLS[5].main, Math.max(1, S*0.028));
-    for(let i=0;i<8;i++){
-      const a = i * Math.PI/4;
-      const c = Math.cos(a), s = Math.sin(a);
-      p = r.start();
-      poly(p, [
-        [S*0.5 + c*S*0.40 - s*S*0.045, S*0.5 + s*S*0.40 + c*S*0.045],
-        [S*0.5 + c*S*0.50, S*0.5 + s*S*0.50],
-        [S*0.5 + c*S*0.40 + s*S*0.045, S*0.5 + s*S*0.40 - c*S*0.045]
-      ]);
-      r.fill(SYMBOLS[5].main);
-    }
-  } else if(sp === 'rainbow'){
-    const cols = ['#e0424f','#e8b84b','#7cc94b','#46d9c8','#4fc4e8','#9d6be0'];
-    for(let i=0;i<cols.length;i++){
-      const p = r.start();
-      p.arc(S*0.5, S*0.5, S*0.305, i*0.196 - 0.1, i*0.196 + 0.196 - 0.1);
-      r.stroke(cols[i], S*0.10);
-    }
-    const p2 = r.start(); p2.arc(S*0.5, S*0.5, S*0.205, 0, 6.2832);
-    r.fill(C.ink);
-    const p3 = r.start(); p3.arc(S*0.5, S*0.5, S*0.205, 0, 6.2832);
-    r.stroke('#3a2a55', Math.max(1, S*0.02));
-  }
-  return r.ops;
-}
-
-/* ---------- كاش ---------- */
-const TileOps = new Map();
-let TileOpsSize = -1;
-
-function clearTileOps(){ TileOps.clear(); TileOpsSize = -1; }
-
-function tileOps(S, type, sp){
-  const key = type + '|' + (sp || '');
-  let ops = TileOps.get(key);
-  if(ops) return ops;
-  ops = [];
-  ops = ops.concat(buildPlate(S, type, !!sp));
-  if(type >= 0) ops = ops.concat(buildSymbol(S, type));
-  if(sp) ops = ops.concat(buildSpecial(S, sp));
-  TileOps.set(key, ops);
-  return ops;
-}
-
-function replay(ctx, ops){
-  for(let i=0;i<ops.length;i++){
-    const o = ops[i];
-    if(o.f){ ctx.fillStyle = o.f; ctx.fill(o.p); }
-    if(o.s){
-      ctx.strokeStyle = o.s;
-      ctx.lineWidth = o.w;
-      if(o.d) ctx.setLineDash(o.d); else ctx.setLineDash([]);
-      ctx.stroke(o.p);
-    }
-  }
-  ctx.setLineDash([]);
-}
-
-function drawTile(ctx, cell, x, y, type, sp, scale, alpha){
-  const ops = tileOps(cell, type, sp);
-  ctx.save();
-  if(alpha != null && alpha !== 1) ctx.globalAlpha = alpha;
-  ctx.translate(x + cell/2, y + cell/2);
-  if(scale != null && scale !== 1) ctx.scale(scale, scale);
-  ctx.translate(-cell/2, -cell/2);
-  replay(ctx, ops);
-  ctx.restore();
-}
-
-/* ---------- خلفية الطاولة + الحلقات ---------- */
-function buildTable(W, H){
-  const ops = [];
-  let p = new Path2D();
-  rrPath(p, 0, 0, W, H, 14);
-  ops.push({ p:p, f:C.panel });
-  p = new Path2D();
-  rrPath(p, 5, 5, W-10, H-10, 10);
-  ops.push({ p:p, f:C.felt });
-  ops.push({ p:p, s:C.feltEdge, w:1 });
-  return ops;
-}
-
-function buildFelt(W, H, cell, ox, oy){
-  const ops = buildTable(W, H);
-  // إطار ذهبي حوالين الشبكة
-  const frame = new Path2D();
-  rrPath(frame, ox - 4, oy - 4, cell*COLS + 8, cell*ROWS + 8, 10);
-  ops.push({ p:frame, s:C.goldD, w:2 });
-
-  const cells = new Path2D();
-  const gap = cell * 0.055;
-  for(let r=0;r<ROWS;r++){
-    for(let c=0;c<COLS;c++){
-      rrPath(cells, ox + c*cell + gap, oy + r*cell + gap,
-             cell - gap*2, cell - gap*2, cell*0.13);
-    }
-  }
-  ops.push({ p:cells, f:C.feltCell });
-  ops.push({ p:cells, s:C.feltLine, w:1 });
-  return ops;
-}
-
-function buildRing(cell, color, width){
-  const ops = [];
-  const p = new Path2D();
-  rrPath(p, cell*0.05, cell*0.05, cell*0.90, cell*0.90, cell*0.15);
-  ops.push({ p:p, s:color, w:width });
-  return ops;
-}
-
-function drawRing(ctx, cell, x, y, ops, alpha){
-  ctx.save();
-  ctx.globalAlpha = alpha == null ? 1 : alpha;
-  ctx.translate(x, y);
-  replay(ctx, ops);
-  ctx.restore();
-}
-
-/* ---------- أيقونة الهدف ---------- */
-function drawMiniSymbol(cv, type, sp, zoom){
-  const S = cv.width;
-  const ctx = cv.getContext('2d');
-  ctx.clearRect(0, 0, S, S);
-  replay(ctx, buildPlate(S, type, !!sp));
-  if(type >= 0){
-    const z = zoom || 1;
-    ctx.save();
-    if(z !== 1){ ctx.translate(S/2, S/2); ctx.scale(z, z); ctx.translate(-S/2, -S/2); }
-    replay(ctx, buildSymbol(S, type));
-    ctx.restore();
-  }
-  if(sp) replay(ctx, buildSpecial(S, sp));
-}
+function machineById(id){ return MACHINES[id] || null; }
 
 /* ============================================================
    فن الكروت — كل مشهد مرسوم SVG، مفيش صور
@@ -1152,112 +1391,75 @@ const Art = (function(){
 })();
 
 /* ===================================================================
-   الماكينة: ٥ بكرات × ٣ صفوف، ٩ خطوط فوز، كوينز بس
+   محرك الخطوط: ٥ بكرات × ٣ صفوف، ١٠ خطوط، من الشمال لليمين.
+   كل حاجة بتتقرا من إعدادات الماكينة (config.js).
    =================================================================== */
-const REELS = 5, ROWS = 3;
-const NSYM = 9;
-
-/* شريط مرجّح: الرموز الغالية أقل */
-const STRIP = (function(){
-  const w = [9, 9, 8, 7, 6, 5, 4, 3, 3]; // كرز، ليمون، شيب، كوين، جرس، ألماس، سبعة، وايلد، سكاتر
-  const out = [];
-  for(let t=0;t<NSYM;t++) for(let k=0;k<w[t];k++) out.push(t);
-  // خلط ثابت (بذرة رقمية) — نفس الشريط كل مرة
-  let a = 20261226;
-  const rnd = function(){
-    a |= 0; a = a + 0x6D2B79F5 | 0;
-    let t = Math.imul(a ^ a >>> 15, 1 | a);
-    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-  for(let i=out.length-1;i>0;i--){
-    const j = Math.floor(rnd() * (i + 1));
-    const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
-  }
-  return out;
-})();
-
-/* أرباح كل رمز عند رهان ١٠ (٣، ٤، ٥) */
-const LINE_COLORS = ['#f0cf7d','#5fd8e8','#f07ab0','#8ce06a','#b48cff'];
-
-const PAY = [
-  [0, 0, 4, 8, 16],      // كرز
-  [0, 0, 4, 12, 20],     // ليمون
-  [0, 0, 16, 40, 80],    // سبعة
-  [0, 0, 8, 24, 48],     // ألماس
-  [0, 0, 8, 16, 32],     // كوين
-  [0, 0, 8, 20, 40],     // جرس
-  [0, 0, 4, 12, 28],     // شيب
-  [0, 0, 20, 60, 120],   // وايلد
-  [0, 0, 8, 20, 32]      // سكاتر
-];
-
-const LINES = [
-  [1,1,1,1,1],
-  [0,0,0,0,0],
-  [2,2,2,2,2],
-  [0,1,2,1,0],
-  [2,1,0,1,2],
-  [0,0,1,2,2],
-  [2,2,1,0,0],
-  [1,0,0,0,1],
-  [1,2,2,2,1]
-];
-
-const WILD = 7, SCATTER = 8;
+const LINE_COLORS = ['#f0cf7d','#5fd8e8','#f07ab0','#8ce06a','#b48cff','#ff9f45','#46d9c8','#c9a8ff','#ff6b6b','#ffd76a'];
 
 const Slots = {
-  cv: null, ctx: null,
-  W: 0, H: 0, cell: 0, dpr: 1, padX: 0, padY: 0,
+  cfg: null, cv: null, ctx: null,
+  W: 0, H: 0, cellW: 0, cellH: 0, dpr: 1, pad: 8,
   strips: [], pos: [], start: [], end: [], dur: [], tt: [],
-  state: 'idle', tsec: 0,
-  win: 0, winLines: [], winCells: {}, bet: 25, freeSpins: 0,
+  state: 'idle',
+  win: 0, winLines: [], winCells: {}, bet: 25, freeSpins: 0, scatterWin: 0, scatters: 0,
   onWin: null, onSpin: null, onEnd: null, onFree: null,
-  scatters: 0,
 
-  init: function(cv){
-    this.cv = cv;
-    this.ctx = cv.getContext('2d');
-    this.strips = [];
-    this.pos = [];
-    for(let i=0;i<REELS;i++){
-      const s = STRIP.slice();
-      // إزاحة مختلفة لكل بكرة
+  open: function(cfg){
+    this.cfg = cfg;
+    this.cv = byId('reels');
+    this.ctx = this.cv.getContext('2d');
+    this.bet = cfg.bets[1] || cfg.bets[0];
+    this.freeSpins = 0; this.win = 0; this.winLines = []; this.winCells = {}; this.scatterWin = 0;
+    this.state = 'idle';
+    this.buildStrips();
+    this.layout();
+    this.draw();
+  },
+
+  buildStrips: function(){
+    const c = this.cfg, sy = c.symbols;
+    const base = [];
+    for(let t=0;t<sy.length;t++) for(let k=0;k<(sy[t].w || 1);k++) base.push(t);
+    this.strips = []; this.pos = []; this.start = []; this.end = []; this.dur = []; this.tt = [];
+    for(let i=0;i<c.cols;i++){
+      const s = base.slice();
+      let a = 7919 * (i + 3);
+      const rnd = function(){
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+      for(let j=s.length-1;j>0;j--){ const k = Math.floor(rnd() * (j+1)); const tmp = s[j]; s[j] = s[k]; s[k] = tmp; }
       const off = (i * 11) % s.length;
       this.strips.push(s.slice(off).concat(s.slice(0, off)));
-      this.pos.push(0);
+      this.pos.push(0); this.start.push(0); this.end.push(0); this.dur.push(1); this.tt.push(0);
     }
-    this.bet = 25;
   },
 
   layout: function(){
+    const c = this.cfg;
+    if(!c || !this.cv) return;
     const host = this.cv.parentElement;
     const rect = host.getBoundingClientRect();
-    const availW = Math.max(280, Math.floor(rect.width - 10));
-    const availH = Math.max(220, Math.floor(rect.height - 10));
+    const availW = Math.max(260, Math.floor(rect.width - 10));
+    const availH = Math.max(200, Math.floor(rect.height - 10));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const cellW = (availW - 16) / REELS;
-    const cellH = Math.min(cellW * 2.0, (availH - 16) / ROWS);
-    const W = Math.round(cellW * REELS + 16);
-    const H = Math.round(cellH * ROWS + 16);
-
+    const cellW = (availW - 16) / c.cols;
+    const cellH = Math.min(cellW * 1.9, (availH - 16) / c.rows);
+    const W = Math.round(cellW * c.cols + 16);
+    const H = Math.round(cellH * c.rows + 16);
     this.W = W; this.H = H; this.dpr = dpr;
-    this.cellW = cellW;
-    this.cellH = cellH;
+    this.cellW = cellW; this.cellH = cellH;
     this.cell = Math.min(cellW, cellH);
-    this.gridW = cellW * REELS;
-    this.gridH = cellH * ROWS;
-    this.ox = 8;
-    this.oy = 8;
-
+    this.gridW = cellW * c.cols; this.gridH = cellH * c.rows;
+    this.ox = 8; this.oy = 8;
     this.cv.style.width = W + 'px';
     this.cv.style.height = H + 'px';
     this.cv.width = Math.round(W * dpr);
     this.cv.height = Math.round(H * dpr);
   },
 
-  /* ---------- الدوران ---------- */
   canSpin: function(){
     if(this.state !== 'idle') return false;
     if(this.freeSpins > 0) return true;
@@ -1273,266 +1475,575 @@ const Slots = {
       Save.spend(this.bet);
       if(this.onSpin) this.onSpin(this.bet);
     }
-    this.win = 0;
-    this.winLines = [];
-    this.winCells = {};
-    this.scatters = 0;
+    this.win = 0; this.winLines = []; this.winCells = {}; this.scatters = 0; this.scatterWin = 0;
     this.state = 'spinning';
-    for(let i=0;i<REELS;i++){
+    for(let i=0;i<this.cfg.cols;i++){
       const len = this.strips[i].length;
       this.start[i] = this.pos[i];
-      const extra = len * 2 + Math.floor(Math.random() * len);
-      this.end[i] = this.start[i] + extra;
-      this.dur[i] = 0.85 + i * 0.14;
+      this.end[i] = this.start[i] + len * 2 + Math.floor(Math.random() * len);
+      this.dur[i] = 0.7 + i * 0.11;
       this.tt[i] = 0;
     }
     return true;
   },
 
   update: function(dt){
-    this.tsec += dt;
     if(this.state !== 'spinning') return;
     let allDone = true;
-    for(let i=0;i<REELS;i++){
+    for(let i=0;i<this.cfg.cols;i++){
       if(this.tt[i] >= 1) continue;
       allDone = false;
       this.tt[i] = Math.min(1, this.tt[i] + dt / this.dur[i]);
       const e = 1 - Math.pow(1 - this.tt[i], 3);
       this.pos[i] = this.start[i] + (this.end[i] - this.start[i]) * e;
     }
-    if(allDone){
-      this.state = 'idle';
-      this.settle();
-    }
+    if(allDone){ this.state = 'idle'; this.settle(); }
   },
 
   symbolAt: function(reel, row){
-    const strip = this.strips[reel];
+    const strip = this.strips[reel], len = strip.length;
     const base = Math.round(this.pos[reel]);
-    const len = strip.length;
     return strip[((base + row) % len + len) % len];
   },
 
   grid: function(){
     const g = [];
-    for(let r=0;r<REELS;r++){
+    for(let r=0;r<this.cfg.cols;r++){
       const col = [];
-      for(let k=0;k<ROWS;k++) col.push(this.symbolAt(r, k));
+      for(let k=0;k<this.cfg.rows;k++) col.push(this.symbolAt(r, k));
       g.push(col);
     }
     return g;
   },
 
-  settle: function(){
-    const g = this.grid();
-    let total = 0;
-    const lines = [];
-    const cells = {};
+  linePay: function(sym, count){
+    const c = this.cfg, sy = c.symbols[sym];
+    if(!sy || !sy.pay) return 0;
+    const idx = count - 3;
+    if(idx < 0 || idx >= sy.pay.length) return 0;
+    return Math.round(sy.pay[idx] * (c.scale || 1) * this.bet / c.lines.length);
+  },
 
-    for(let li=0;li<LINES.length;li++){
-      const line = LINES[li];
-      const first = g[0][line[0]];
-      let base = first;
-      let wildRun = 0;
-      if(first === WILD){
-        // لو كله وايلد، اعتبره أعلى رمز
+  settle: function(){
+    const c = this.cfg, g = this.grid();
+    let wild = -1, scat = -1;
+    for(let i=0;i<c.symbols.length;i++){ if(c.symbols[i].wild) wild = i; if(c.symbols[i].scatter) scat = i; }
+    let total = 0;
+    const lines = [], cells = {};
+
+    for(let li=0;li<c.lines.length;li++){
+      const line = c.lines[li];
+      let base = g[0][line[0]];
+      if(base === wild){
         let allWild = true;
-        for(let r=0;r<REELS;r++) if(g[r][line[r]] !== WILD) allWild = false;
-        base = allWild ? WILD : null;
+        for(let r=0;r<c.cols;r++) if(g[r][line[r]] !== wild) allWild = false;
+        if(!allWild) base = null;
       }
       let count = 0;
-      for(let r=0;r<REELS;r++){
+      for(let r=0;r<c.cols;r++){
         const s = g[r][line[r]];
-        if(s === WILD){ count++; continue; }
+        if(s === wild){ count++; continue; }
         if(base === null){ base = s; count++; continue; }
-        if(s === base){ count++; } else break;
+        if(s === base) count++; else break;
       }
-      if(base === null) base = WILD;
-      if(base === SCATTER) continue;         // السكاتر مش على الخطوط
+      if(base === null) base = wild;
+      if(base === scat || base < 0) continue;
       if(count >= 3){
-        const pay = (PAY[base][count] || 0) * this.bet;
+        const pay = this.linePay(base, count);
         if(pay > 0){
           total += pay;
-          lines.push({ li: li, sym: base, count: count, pay: pay });
+          lines.push({ li:li, sym:base, count:count, pay:pay });
           for(let r=0;r<count;r++) cells[r + ',' + line[r]] = true;
         }
       }
     }
 
-    // سكاتر في أي مكان
+    // السكاتر في أي مكان
     let sc = 0;
-    for(let r=0;r<REELS;r++) for(let k=0;k<ROWS;k++) if(g[r][k] === SCATTER) sc++;
-    if(sc >= 3){
-      const pay = PAY[SCATTER][Math.min(sc, 5)] * this.bet;
-      total += pay;
+    for(let r=0;r<c.cols;r++) for(let k=0;k<c.rows;k++) if(g[r][k] === scat) sc++;
+    if(sc >= c.free.trigger){
       this.scatters = sc;
-      for(let r=0;r<REELS;r++) for(let k=0;k<ROWS;k++) if(g[r][k] === SCATTER) cells[r + ',' + k] = true;
+      for(let r=0;r<c.cols;r++) for(let k=0;k<c.rows;k++) if(g[r][k] === scat) cells[r + ',' + k] = true;
+      this.freeSpins += c.free.spins;
+      if(this.onFree) this.onFree(this.freeSpins, true);
     }
 
     this.win = Math.round(total);
     this.winLines = lines;
     this.winCells = cells;
+    Save.d.spins = (Save.d.spins || 0) + 1;
     if(this.win > 0){
       Save.addCoins(this.win);
-      Save.d.spins = (Save.d.spins || 0) + 1;
       if(this.win > (Save.d.best || 0)) Save.d.best = this.win;
-      Save.flush();
       if(this.onWin) this.onWin(this.win, lines);
-    } else {
-      Save.d.spins = (Save.d.spins || 0) + 1;
-      Save.flush();
     }
-    if(sc >= 3){
-      this.freeSpins += 10;
-      if(this.onFree) this.onFree(this.freeSpins, true);
-    }
+    Save.flush();
     if(this.onEnd) this.onEnd(this.win);
   },
 
-  /* ---------- الرسم ---------- */
   draw: function(){
-    const ctx = this.ctx;
-    if(!ctx) return;
-    const W = this.W, H = this.H, cellW = this.cellW, cellH = this.cellH;
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
+    const ctx = this.ctx, c = this.cfg;
+    if(!ctx || !c) return;
+    const W = this.W, H = this.H, cw = this.cellW, chh = this.cellH;
+    ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
+    ctx.clearRect(0,0,W,H);
 
-    // إطار الماكينة حوالين الشبكة بالظبط
     const frame = new Path2D();
-    rrPath(frame, 0, 0, W, H, 14);
-    ctx.fillStyle = C.panel;
-    ctx.fill(frame);
-    ctx.strokeStyle = C.goldD;
-    ctx.lineWidth = 2;
-    ctx.stroke(frame);
+    Gl.rr(ctx, 0, 0, W, H, 14);
+    ctx.fillStyle = c.colors.reel; ctx.fill();
+    ctx.strokeStyle = c.colors.gold; ctx.lineWidth = 2; ctx.stroke();
 
-    // شبكة البكرات
-    const g = new Path2D();
-    rrPath(g, this.ox - 4, this.oy - 4, this.gridW + 8, this.gridH + 8, 10);
-    ctx.fillStyle = '#0b0714';
-    ctx.fill(g);
-    ctx.strokeStyle = '#3a2a55';
-    ctx.lineWidth = 1;
-    ctx.stroke(g);
+    Gl.rr(ctx, this.ox-4, this.oy-4, this.gridW+8, this.gridH+8, 10);
+    ctx.fillStyle = c.colors.bg1; ctx.fill();
+    ctx.strokeStyle = c.colors.line; ctx.lineWidth = 1; ctx.stroke();
 
-    // فواصل البكرات
-    ctx.strokeStyle = '#241a38';
-    ctx.lineWidth = 1;
-    for(let i=1;i<REELS;i++){
-      const x = this.ox + i * cellW;
-      ctx.beginPath(); ctx.moveTo(x, this.oy); ctx.lineTo(x, this.oy + this.gridH); ctx.stroke();
+    ctx.strokeStyle = c.colors.line;
+    for(let i=1;i<c.cols;i++){
+      const x = this.ox + i*cw;
+      ctx.beginPath(); ctx.moveTo(x, this.oy); ctx.lineTo(x, this.oy+this.gridH); ctx.stroke();
     }
-    for(let k=1;k<ROWS;k++){
-      const y = this.oy + k * cellH;
-      ctx.beginPath(); ctx.moveTo(this.ox, y); ctx.lineTo(this.ox + this.gridW, y); ctx.stroke();
+    for(let k=1;k<c.rows;k++){
+      const y = this.oy + k*chh;
+      ctx.beginPath(); ctx.moveTo(this.ox, y); ctx.lineTo(this.ox+this.gridW, y); ctx.stroke();
     }
 
-    // الرموز
     ctx.save();
-    ctx.beginPath();
-    ctx.rect(this.ox, this.oy, this.gridW, this.gridH);
-    ctx.clip();
-
-    for(let i=0;i<REELS;i++){
-      const strip = this.strips[i];
-      const len = strip.length;
-      const base = Math.floor(this.pos[i]);
-      const frac = this.pos[i] - base;
-      for(let k=-1;k<=ROWS;k++){
+    ctx.beginPath(); ctx.rect(this.ox, this.oy, this.gridW, this.gridH); ctx.clip();
+    for(let i=0;i<c.cols;i++){
+      const strip = this.strips[i], len = strip.length;
+      const base = Math.floor(this.pos[i]), frac = this.pos[i] - base;
+      for(let k=-1;k<=c.rows;k++){
         const idx = ((base + k) % len + len) % len;
         const sym = strip[idx];
-        const y = this.oy + (k - frac) * cellH;
-        if(y > this.oy + this.gridH + cellH || y < this.oy - cellH * 2) continue;
-        this.drawSymbol(ctx, sym, this.ox + i * cellW, y, cellW, cellH);
+        const y = this.oy + (k - frac) * chh;
+        if(y > this.oy + this.gridH + chh || y < this.oy - chh*2) continue;
+        this.drawSymbol(ctx, sym, this.ox + i*cw, y, cw, chh);
       }
     }
     ctx.restore();
 
-    // خطوط الفوز
     if(this.winLines.length && this.state === 'idle'){
-      const unit = Math.min(cellW, cellH);
+      const unit = Math.min(cw, chh);
       for(let i=0;i<this.winLines.length;i++){
-        const wl = this.winLines[i];
-        const line = LINES[wl.li];
+        const wl = this.winLines[i], line = c.lines[wl.li];
         const col = LINE_COLORS[i % LINE_COLORS.length];
-        const n = Math.max(3, Math.min(wl.count, REELS));
+        const n = Math.max(3, Math.min(wl.count, c.cols));
         ctx.beginPath();
         for(let r=0;r<n;r++){
-          const x = this.ox + r * cellW + cellW/2;
-          const y = this.oy + line[r] * cellH + cellH/2;
-          if(r === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          const x = this.ox + r*cw + cw/2, y = this.oy + line[r]*chh + chh/2;
+          if(r === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
         }
-        ctx.strokeStyle = col;
-        ctx.lineWidth = Math.max(2, unit * 0.032);
-        ctx.lineCap = 'round';
-        ctx.stroke();
-        // رقم الخط
-        const bx = this.ox + cellW * 0.5 - cellW * 0.34;
-        const by = this.oy + line[0] * cellH + cellH * 0.16;
-        const rr = unit * 0.13;
-        ctx.beginPath(); ctx.arc(bx, by, rr, 0, Math.PI * 2);
-        ctx.fillStyle = col; ctx.fill();
+        ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, unit*0.032);
+        ctx.lineCap = 'round'; ctx.stroke();
+        const bx = this.ox + cw*0.5 - cw*0.34, by = this.oy + line[0]*chh + chh*0.16;
+        const rr = unit*0.13;
+        ctx.beginPath(); ctx.arc(bx, by, rr, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill();
         ctx.fillStyle = '#160e24';
-        ctx.font = '800 ' + Math.round(rr * 1.35) + 'px system-ui,sans-serif';
+        ctx.font = '800 ' + Math.round(rr*1.35) + 'px system-ui,sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(ar(i + 1), bx, by + rr * 0.06);
+        ctx.fillText(ar(i+1), bx, by + rr*0.06);
       }
-      // تحديد الخلايا الفائزة
       const keys = Object.keys(this.winCells);
       for(let i=0;i<keys.length;i++){
-        const parts = keys[i].split(',');
-        const x = this.ox + Number(parts[0]) * cellW;
-        const y = this.oy + Number(parts[1]) * cellH;
-        const p = new Path2D();
-        rrPath(p, x + 3, y + 3, cellW - 6, cellH - 6, Math.min(cellW, cellH) * 0.12);
-        ctx.strokeStyle = C.gold;
-        ctx.lineWidth = Math.max(2, Math.min(cellW, cellH) * 0.03);
-        ctx.stroke(p);
+        const p2 = keys[i].split(',');
+        const x = this.ox + Number(p2[0])*cw, y = this.oy + Number(p2[1])*chh;
+        Gl.rr(ctx, x+3, y+3, cw-6, chh-6, Math.min(cw,chh)*0.12);
+        ctx.strokeStyle = c.colors.win; ctx.lineWidth = Math.max(2, Math.min(cw,chh)*0.03); ctx.stroke();
       }
     }
   },
 
   drawSymbol: function(ctx, sym, x, y, cw, chh){
+    const c = this.cfg, sy = c.symbols[sym];
     const cell = Math.min(cw, chh);
-    const pad = cell * 0.09;
-    const S = cell - pad * 2;
-    // بلاطة الرمز
-    const p = new Path2D();
-    rrPath(p, x + pad, y + pad, cw - pad * 2, chh - pad * 2, cell * 0.14);
-    ctx.fillStyle = (sym === WILD) ? '#2a1c40' : '#12352a';
-    ctx.fill(p);
-    ctx.strokeStyle = (sym === WILD) ? C.goldD : C.feltLine;
-    ctx.lineWidth = 1;
-    ctx.stroke(p);
-
-    const ops = symOps(S, sym);
+    const pad = cell*0.07;
+    Gl.rr(ctx, x+pad, y+pad, cw-pad*2, chh-pad*2, cell*0.14);
+    ctx.fillStyle = c.colors.cell; ctx.fill();
+    ctx.strokeStyle = sy.wild ? c.colors.gold : c.colors.line;
+    ctx.lineWidth = 1; ctx.stroke();
+    const u = cell*0.84;
     ctx.save();
-    ctx.translate(x + (cw - S) / 2, y + (chh - S) / 2);
-    replay(ctx, ops);
+    ctx.translate(x + (cw-u)/2, y + (chh-u)/2);
+    Gl.draw(ctx, u, { shape:sy.shape, m:sy.m, d:sy.d, a:sy.a, t:sy.t });
     ctx.restore();
   }
 };
 
-/* كاش رموز بالحجم */
-const SymOps = new Map();
-function symOps(S, type){
-  const key = Math.round(S) + '|' + type;
-  let o = SymOps.get(key);
-  if(!o){ o = buildSymbol(Math.round(S), type); SymOps.set(key, o); }
-  return o;
-}
+/* ===================================================================
+   محرك التجميع الحر: ٦ بكرات × ٥ صفوف، ٨ رموز أو أكتر في أي مكان،
+   كاسكيد بمضاعف بيزيد. نفس المحرك بيشغّل ٤ ماكينات من الستة.
+   =================================================================== */
+const Cluster = {
+  cfg: null, cv: null, ctx: null,
+  W: 0, H: 0, cw: 0, ch: 0, dpr: 1, pad: 6,
+  grid: [], off: [], winSet: {},
+  state: 'idle', timer: 0, spinWin: 0, bet: 100, free: 0,
+  cascade: 0, mult: 1, rageLeft: 0, rageCount: 0, lastLines: [],
+  onDone: null,
+
+  open: function(cfg){
+    this.cfg = cfg;
+    this.bet = cfg.bets[1] || cfg.bets[0];
+    this.free = 0; this.spinWin = 0; this.state = 'idle';
+    this.mult = 1; this.rageLeft = 0;
+    this.cv = byId('c-reels');
+    this.ctx = this.cv.getContext('2d');
+    this.fillFresh();
+    this.layout();
+    this.draw();
+    this.syncUI();
+  },
+
+  /* ---------- الشبكة ---------- */
+  fillFresh: function(){
+    const c = this.cfg;
+    this.grid = []; this.off = [];
+    for(let r=0;r<c.rows;r++){
+      const row = [], o = [];
+      for(let k=0;k<c.cols;k++){ row.push(this.pick()); o.push(0); }
+      this.grid.push(row); this.off.push(o);
+    }
+    this.winSet = {};
+  },
+
+  pick: function(){
+    const sy = this.cfg.symbols;
+    let tot = 0;
+    for(let i=0;i<sy.length;i++) tot += (sy[i].w || 0);
+    let x = Math.random() * tot;
+    for(let i=0;i<sy.length;i++){
+      x -= (sy[i].w || 0);
+      if(x <= 0) return i;
+    }
+    return sy.length - 1;
+  },
+
+  layout: function(){
+    const c = this.cfg;
+    const host = this.cv.parentElement;
+    const rect = host.getBoundingClientRect();
+    const availW = Math.max(240, Math.floor(rect.width - 12));
+    const availH = Math.max(200, Math.floor(rect.height - 12));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let cw = Math.floor((availW - this.pad*2) / c.cols);
+    let ch = Math.min(Math.floor(cw * 1.12), Math.floor((availH - this.pad*2) / c.rows));
+    cw = Math.min(cw, Math.floor(ch * 0.95));
+    this.cw = cw; this.ch = ch; this.dpr = dpr;
+    this.W = cw * c.cols + this.pad*2;
+    this.H = ch * c.rows + this.pad*2;
+    this.cv.style.width = this.W + 'px';
+    this.cv.style.height = this.H + 'px';
+    this.cv.width = Math.round(this.W * dpr);
+    this.cv.height = Math.round(this.H * dpr);
+  },
+
+  /* ---------- اللف ---------- */
+  canSpin: function(){
+    if(this.state !== 'idle') return false;
+    if(this.free > 0) return true;
+    return Save.d.coins >= this.bet;
+  },
+
+  spin: function(){
+    if(!this.canSpin()) return false;
+    if(this.free > 0){
+      this.free--;
+      if(this.free === 0) this.mult = 1;
+    } else {
+      Save.spend(this.bet);
+    }
+    this.spinWin = 0;
+    this.cascade = 0;
+    this.winSet = {};
+    this.lastLines = [];
+    this.rageCount = 0;
+    this.mult = this.rageLeft > 0 ? this.cfg.rage.mult
+              : (this.free > 0 ? (this.cfg.free.mult || 1) : 1);
+    if(this.rageLeft > 0) this.rageLeft--;
+    // شبكة جديدة بتنزل من فوق
+    const c = this.cfg;
+    for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
+      this.grid[r][k] = this.pick();
+      this.off[r][k] = -(c.rows - r) * this.ch - 8;
+    }
+    this.state = 'drop';
+    this.syncUI();
+    return true;
+  },
+
+  /* ---------- الحساب ---------- */
+  payIndex: function(n){
+    return n >= 15 ? 3 : n >= 12 ? 2 : n >= 10 ? 1 : 0;
+  },
+
+  evaluate: function(){
+    const c = this.cfg, sy = c.symbols;
+    let wild = -1, scat = -1;
+    for(let i=0;i<sy.length;i++){ if(sy[i].wild) wild = i; if(sy[i].scatter) scat = i; }
+    const cells = [];
+    const counts = new Array(sy.length).fill(0);
+    for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
+      const s = this.grid[r][k];
+      counts[s] = (counts[s] || 0) + 1;
+      cells.push([r,k]);
+    }
+    const wilds = wild >= 0 ? counts[wild] : 0;
+    const wins = [];
+    const used = {};
+    // أفضل رمز بياخد الوايلد
+    let bestSym = -1, bestPay = 0;
+    for(let i=0;i<sy.length;i++){
+      if(i === wild || i === scat || !sy[i].pay) continue;
+      const n = counts[i] + wilds;
+      if(n >= c.minMatch){
+        const p = sy[i].pay[this.payIndex(n)] * (c.scale||1) * this.bet * this.mult;
+        if(p > bestPay){ bestPay = p; bestSym = i; }
+      }
+    }
+    if(bestSym >= 0){
+      const n = counts[bestSym] + wilds;
+      wins.push({ sym:bestSym, count:n, pay:Math.round(bestPay) });
+      used[bestSym] = true;
+    }
+    // الباقي من غير وايلد
+    for(let i=0;i<sy.length;i++){
+      if(i === wild || i === scat || used[i] || !sy[i].pay) continue;
+      if(counts[i] >= c.minMatch){
+        wins.push({ sym:i, count:counts[i], pay:Math.round(sy[i].pay[this.payIndex(counts[i])] * (c.scale||1) * this.bet * this.mult) });
+      }
+    }
+    // السكاتر
+    const scatters = scat >= 0 ? counts[scat] : 0;
+    const bonus = scatters >= c.free.trigger ? c.free : null;
+    return { wins:wins, bonus:bonus, wild:wild, scat:scat, scatters:scatters, wilds:wilds };
+  },
+
+  winCellsOf: function(wins, wild){
+    const c = this.cfg, set = {};
+    for(let w=0;w<wins.length;w++){
+      const sym = wins[w].sym;
+      for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
+        const s = this.grid[r][k];
+        if(s === sym) set[r+','+k] = true;
+      }
+    }
+    // الوايلد اللي شارك في الفوز
+    if(wild >= 0 && wins.length){
+      for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++) if(this.grid[r][k] === wild) set[r+','+k] = true;
+    }
+    return set;
+  },
+
+  /* ---------- الحالة ---------- */
+  update: function(dt){
+    const c = this.cfg;
+    if(!c) return;
+    // حركة النزول
+    let moving = false;
+    for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
+      if(this.off[r][k] < 0){
+        this.off[r][k] = Math.min(0, this.off[r][k] + dt * 2600);
+        moving = true;
+      }
+    }
+    if(this.state === 'drop' && !moving){
+      this.afterDrop();
+    } else if(this.state === 'flash'){
+      this.timer -= dt;
+      if(this.timer <= 0) this.clearWinners();
+    }
+  },
+
+  afterDrop: function(){
+    const res = this.evaluate();
+    if(res.wins.length){
+      this.winSet = this.winCellsOf(res.wins, res.wild);
+      const add = res.wins.reduce(function(a,w){ return a + w.pay; }, 0);
+      this.spinWin += add;
+      this.lastLines = this.lastLines.concat(res.wins);
+      Save.addCoins(add);
+      Save.flush();
+      this.state = 'flash';
+      this.timer = 0.55;
+      this.syncUI();
+      if(this.onWin) this.onWin(this.spinWin, this.lastLines);
+      return;
+    }
+    if(res.bonus && this.free === 0){
+      this.free = res.bonus.spins;
+      this.mult = res.bonus.mult || 1;
+      this.state = 'idle';
+      this.syncUI();
+      if(this.onFree) this.onFree(this.free);
+      return;
+    }
+    this.state = 'idle';
+    this.mult = 1;
+    this.syncUI();
+    if(this.onDone) this.onDone(this.spinWin);
+  },
+
+  clearWinners: function(){
+    const c = this.cfg;
+    this.cascade++;
+    if(c.rage && this.cascade >= c.rage.need && this.rageLeft === 0){
+      this.rageLeft = c.rage.spins;
+      this.syncUI();
+    }
+    if(c.storm && this.cascade % c.storm.every === 0){
+      const row = Math.floor(Math.random() * c.rows);
+      for(let k=0;k<c.cols;k++) this.grid[row][k] = -1;
+    }
+    for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
+      if(this.winSet[r+','+k]) this.grid[r][k] = -1;
+    }
+    this.winSet = {};
+    // نزول + تعبئة
+    for(let k=0;k<c.cols;k++){
+      let write = c.rows - 1;
+      for(let r=c.rows-1;r>=0;r--){
+        const s = this.grid[r][k];
+        if(s >= 0){
+          if(write !== r){
+            this.grid[write][k] = s;
+            this.off[write][k] = this.off[r][k];
+            this.grid[r][k] = -1;
+          }
+          write--;
+        }
+      }
+      let n = 0;
+      for(let r=write;r>=0;r--){ this.grid[r][k] = this.pick(); n++; }
+      let i = 0;
+      for(let r=write;r>=0;r--){
+        this.off[r][k] = -(n - i) * this.ch - 6;
+        i++;
+      }
+    }
+    // مضاعف الكاسكيد
+    const lad = c.ladder || [1];
+    this.mult = this.free > 0 ? (c.free.mult || 1) : lad[Math.min(this.cascade, lad.length-1)];
+    this.state = 'drop';
+    this.syncUI();
+  },
+
+  /* ---------- الرسم ---------- */
+  draw: function(){
+    const ctx = this.ctx, c = this.cfg;
+    if(!ctx || !c) return;
+    const W = this.W, H = this.H, cw = this.cw, ch = this.ch;
+    ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    // خلفية البكرات
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0, c.colors.bg1);
+    g.addColorStop(1, c.colors.bg2);
+    ctx.fillStyle = g;
+    Gl.rr(ctx, 0, 0, W, H, 12); ctx.fill();
+    // شبكة الخلايا
+    for(let r=0;r<c.rows;r++){
+      for(let k=0;k<c.cols;k++){
+        const x = this.pad + k*cw, y = this.pad + r*ch + this.off[r][k];
+        if(y + ch < -4 || y > H + 4) continue;
+        const s = this.grid[r][k];
+        if(s < 0) continue;
+        Gl.rr(ctx, x+1.5, y+1.5, cw-3, ch-3, Math.min(cw,ch)*0.14);
+        ctx.fillStyle = c.colors.cell; ctx.fill();
+        ctx.strokeStyle = c.colors.line; ctx.lineWidth = 1; ctx.stroke();
+        const sy = c.symbols[s];
+        const u = Math.min(cw, ch) * 0.84;
+        ctx.save();
+        ctx.translate(x + (cw-u)/2, y + (ch-u)/2);
+        Gl.draw(ctx, u, { shape:sy.shape, m:sy.m, d:sy.d, a:sy.a, t:sy.t });
+        ctx.restore();
+        if(this.winSet[r+','+k]){
+          Gl.rr(ctx, x+1.5, y+1.5, cw-3, ch-3, Math.min(cw,ch)*0.14);
+          ctx.strokeStyle = c.colors.win; ctx.lineWidth = Math.max(2, cw*0.05); ctx.stroke();
+        }
+      }
+    }
+    // إطار
+    Gl.rr(ctx, 1, 1, W-2, H-2, 12);
+    ctx.strokeStyle = c.colors.gold; ctx.lineWidth = 2; ctx.stroke();
+  },
+
+  /* ---------- الواجهة ---------- */
+  syncUI: function(){
+    const c = this.cfg;
+    if(!c) return;
+    byId('c-coins').textContent = arNum(Save.d.coins);
+    byId('c-bet').textContent = arNum(this.bet);
+    byId('c-mult').textContent = 'x' + ar(this.mult);
+    const free = this.free > 0;
+    byId('c-free').classList.toggle('hidden', !free);
+    if(free) byId('c-free-n').textContent = ar(this.free);
+    byId('c-win-n').textContent = this.spinWin > 0 ? arNum(this.spinWin) : 'صفر';
+    byId('c-win').classList.toggle('won', this.spinWin > 0);
+    const st = byId('c-status');
+    if(this.state === 'idle'){
+      st.textContent = free ? 'لفات مجانية · فاضل ' + ar(this.free) : (this.rageLeft > 0 ? 'RAGE · مضاعف x' + ar(c.rage.mult) : 'دوس لف');
+    } else if(this.state === 'flash' || this.state === 'drop'){
+      st.textContent = 'كاسكيد ' + ar(this.cascade + 1) + ' · مضاعف x' + ar(this.mult);
+    }
+    // سلّم المضاعف
+    const lad = c.ladder || [1];
+    let lh = '';
+    for(let i=0;i<lad.length;i++){
+      lh += '<b' + (lad[i] === this.mult ? ' class="on"' : '') + '>x' + ar(lad[i]) + '</b>';
+    }
+    byId('c-ladder').innerHTML = lh;
+    // شريط أعلى الرموز
+    const top = [];
+    for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].pay) top.push(i);
+    top.sort(function(a,b){ return c.symbols[b].pay[3] - c.symbols[a].pay[3]; });
+    let ph = '';
+    for(let i=0;i<Math.min(5, top.length); i++){
+      const s2 = top[i];
+      ph += '<div class="pay-item"><canvas data-sym="' + s2 + '" width="52" height="52"></canvas>' +
+            '<b>' + arNum(Math.round(c.symbols[s2].pay[3] * (c.scale||1) * this.bet)) + '</b></div>';
+    }
+    const pbox = byId('c-paystrip');
+    pbox.innerHTML = ph;
+    const pcvs = pbox.querySelectorAll('canvas');
+    for(let i=0;i<pcvs.length;i++){
+      const s2 = Number(pcvs[i].getAttribute('data-sym'));
+      const ctx2 = pcvs[i].getContext('2d');
+      const S2 = pcvs[i].width;
+      ctx2.clearRect(0,0,S2,S2);
+      Gl.draw(ctx2, S2*0.86, { shape:c.symbols[s2].shape, m:c.symbols[s2].m, d:c.symbols[s2].d, a:c.symbols[s2].a, t:c.symbols[s2].t });
+    }
+    const btn = byId('c-spin');
+    btn.classList.toggle('off', !this.canSpin());
+    let html = '';
+    for(let i=0;i<this.lastLines.length && i<4;i++){
+      const w = this.lastLines[i];
+      const col = LINE_COLORS[i % LINE_COLORS.length];
+      html += '<span class="wl"><i style="background:' + col + '"></i><b>' + ar(w.count) + '</b> ' +
+              c.symbols[w.sym].name + '<em>' + arNum(w.pay) + '</em></span>';
+    }
+    byId('c-lines').innerHTML = html;
+  },
+
+  setBet: function(dir){
+    const c = this.cfg;
+    const i = c.bets.indexOf(this.bet);
+    let n = i + dir;
+    if(n < 0) n = 0;
+    if(n > c.bets.length-1) n = c.bets.length-1;
+    this.bet = c.bets[n];
+    this.syncUI();
+  },
+
+  maxBet: function(){
+    this.bet = this.cfg.bets[this.cfg.bets.length-1];
+    this.syncUI();
+  }
+};
 
 /* ===================================================================
-   الصالة + توصيل الماكينة
+   الصالة + توصيل الماكينات
    =================================================================== */
-const GAMES = [
-  { id:'seth',    en:'SETH',         ar:'سهم',           color:'#3fb0c8', shape:'dia' },
-  { id:'olympus', en:'OLYMPUS',      ar:'ملك أوليمبوس',  color:'#e8b84b', shape:'sun', hot:true },
-  { id:'hades',   en:'HADES STRIKE', ar:'ضربة هاديس',    color:'#e0563f', shape:'bolt' },
-  { id:'egypt',   en:'EGYPT QUEEN',  ar:'ملكة مصر',      color:'#4fc4e8', shape:'pyr' },
-  { id:'bass',    en:'BIG BASS',     ar:'صياد السمك',    color:'#7cc94b', shape:'fish' },
-  { id:'kratos',  en:'KRATOS RAGE',  ar:'غضب كراتوس',    color:'#c94b7a', shape:'crown' }
-];
+const GAMES = MACHINE_LIST.map(function(id){ return MACHINES[id]; });
 
 const OFFERS = [
   { t:'مونوبولي', c:'#c9922a' },
@@ -1545,13 +2056,13 @@ const OFFERS = [
 ];
 
 const CHAT_POOL = [
-  ['أحمد_٢٣', 'جبت ٤٠٠ على SETH والله'],
+  ['أحمد_٢٣', 'جبت ٤٠٠ على صاعقة زيوس والله'],
   ['منى', 'الماكينة سخنة النهاردة'],
-  ['كريم', 'مين جرب OLYMPUS؟'],
+  ['كريم', 'مين جرب لهيب هاديس؟'],
   ['سلمى', 'لفتين مجانيين وطلعت منهم ١٥٠'],
   ['حسن', 'الجايزة الكبرى بقت كبيرة أوي'],
   ['نور', 'أنا لسه بجمع كوينز'],
-  ['مصطفى', 'BIG BASS أحلى واحدة'],
+  ['مصطفى', 'السنارة الذهبية أحلى واحدة'],
   ['ياسمين', 'خدت VIP من العجلة'],
   ['عمر', 'أي حد شاف الكنز الغامض؟'],
   ['ريم', 'أحسن حاجة في الصالة دي إن مفيش فلوس حقيقية']
@@ -1562,15 +2073,85 @@ function arNum(n){
   return ar(s);
 }
 
+/* ================= جدول المكاسب (مشترك بين المحركين) ================= */
+const PaySheet = {
+  cfg: null, bet: 0, open: false,
+
+  show: function(cfg, bet){
+    this.cfg = cfg; this.bet = bet; this.open = true;
+    byId('pay-sheet').classList.remove('hidden');
+    this.render();
+    Sfx.click();
+  },
+  hide: function(){
+    this.open = false;
+    byId('pay-sheet').classList.add('hidden');
+    Sfx.click();
+  },
+  render: function(){
+    const c = this.cfg;
+    if(!c) return;
+    const bet = this.bet;
+    const lines = c.engine === 'lines';
+    byId('pay-title').textContent = 'جدول المكاسب · ' + c.ar;
+    byId('pay-bet-line').textContent = 'رهان ' + arNum(bet) + (lines ? ' · ' + ar(c.lines.length) + ' خطوط' : ' · تجميع حر');
+    const sy = c.symbols;
+    const payOf = function(s, n){
+      const p = sy[s].pay;
+      if(!p) return 0;
+      if(lines){
+        const idx = n - 3;
+        if(idx < 0 || idx >= p.length) return 0;
+        return Math.round(p[idx] * (c.scale||1) * bet / c.lines.length);
+      }
+      const idx = n >= 15 ? 3 : n >= 12 ? 2 : n >= 10 ? 1 : 0;
+      return Math.round(p[idx] * (c.scale||1) * bet);
+    };
+    const order = [];
+    for(let i=0;i<sy.length;i++) if(sy[i].pay) order.push(i);
+    order.sort(function(a,b){ return payOf(b, lines ? 5 : 15) - payOf(a, lines ? 5 : 15); });
+
+    const heads = lines ? ['٣','٤','٥'] : ['٨','١٠','١٢','١٥+'];
+    const counts = lines ? [3,4,5] : [8,10,12,15];
+
+    let html = '<div class="pr head"><span></span><span class="pr-n">الرمز</span>' +
+      heads.map(function(h){ return '<b>' + h + '</b>'; }).join('') + '</div>';
+    for(let i=0;i<order.length;i++){
+      const s = order[i];
+      html += '<div class="pr"><canvas data-sym="' + s + '" width="56" height="56"></canvas>' +
+        '<span class="pr-n">' + sy[s].name + '</span>' +
+        counts.map(function(n){ return '<b>' + arNum(payOf(s, n)) + '</b>'; }).join('') +
+        '</div>';
+    }
+    // وايلد وسكاتر
+    for(let i=0;i<sy.length;i++){
+      if(sy[i].pay) continue;
+      const note = sy[i].wild ? 'بياخد مكان أي رمز' : ar(c.free.trigger) + '+ = ' + ar(c.free.spins) + ' لفات مجانية';
+      html += '<div class="pr note"><canvas data-sym="' + i + '" width="56" height="56"></canvas>' +
+        '<span class="pr-n">' + sy[i].name + '</span>' +
+        '<span class="pr-note" style="grid-column:span ' + (lines ? 3 : 4) + '">' + note + '</span></div>';
+    }
+    const box = byId('pay-tbl');
+    box.className = 'pay-tbl ' + (lines ? 'cols3' : 'cols4');
+    box.innerHTML = html;
+    const cvs = box.querySelectorAll('canvas');
+    for(let i=0;i<cvs.length;i++){
+      const s = Number(cvs[i].getAttribute('data-sym'));
+      const ctx = cvs[i].getContext('2d');
+      const S = cvs[i].width;
+      ctx.clearRect(0,0,S,S);
+      Gl.draw(ctx, S*0.86, { shape:sy[s].shape, m:sy[s].m, d:sy[s].d, a:sy[s].a, t:sy[s].t });
+    }
+  }
+};
+
 const App = {
   screen: 'hall',
   game: null,
+  cfg: null,
   jp: { grand: 1250000, mega: 340000, mini: 42000, fast: 8500 },
   vipLeft: 33 * 3600 + 32 * 60 + 36,
-  chatIdx: 0,
-  chatRows: [],
-  last: 0,
-  winAnim: 0,
+  chatIdx: 0, chatRows: [], last: 0,
 
   init: function(){
     Save.load();
@@ -1581,10 +2162,15 @@ const App = {
     this.chatIdx = 2;
     this.renderChat();
     this.bind();
-    Slots.init(byId('reels'));
+
     Slots.onWin = function(n, lines){ App.onWin(n, lines); };
     Slots.onEnd = function(n){ App.onEnd(n); };
-    Slots.onFree = function(n, awarded){ App.onFree(n, awarded); };
+    Slots.onFree = function(n, a){ App.onFree(n, a); };
+
+    Cluster.onWin = function(n, lines){ App.onClusterWin(n, lines); };
+    Cluster.onDone = function(n){ App.onClusterEnd(n); };
+    Cluster.onFree = function(n){ App.onClusterFree(n); };
+
     setInterval(function(){ App.tick(1); }, 1000);
     setInterval(function(){ App.chatTick(); }, 4200);
     requestAnimationFrame(this.loop);
@@ -1593,12 +2179,10 @@ const App = {
   },
 
   loop: function(ts){
-    const dt = App.last ? Math.min(0.05, (ts - App.last) / 1000) : 0.016;
+    const dt = App.last ? Math.min(0.05, (ts - App.last)/1000) : 0.016;
     App.last = ts;
-    if(App.screen === 'machine'){
-      Slots.update(dt);
-      Slots.draw();
-    }
+    if(App.screen === 'machine'){ Slots.update(dt); Slots.draw(); }
+    else if(App.screen === 'cluster'){ Cluster.update(dt); Cluster.draw(); }
     requestAnimationFrame(App.loop);
   },
 
@@ -1610,11 +2194,10 @@ const App = {
     if(this.screen === 'hall') this.renderJackpots();
     if(this.vipLeft > 0){
       this.vipLeft -= sec;
-      const h = Math.floor(this.vipLeft / 3600);
-      const m = Math.floor((this.vipLeft % 3600) / 60);
-      const s = this.vipLeft % 60;
+      const h = Math.floor(this.vipLeft/3600), m = Math.floor((this.vipLeft%3600)/60), s = this.vipLeft%60;
       const pad = function(v){ return v < 10 ? '٠' + ar(v) : ar(v); };
-      byId('vip-timer').textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+      const el = byId('vip-timer');
+      if(el) el.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
     }
   },
 
@@ -1622,20 +2205,17 @@ const App = {
     this.chatIdx = (this.chatIdx + 1) % CHAT_POOL.length;
     this.chatRows.push(CHAT_POOL[this.chatIdx]);
     if(this.chatRows.length > 3) this.chatRows.shift();
-    this.chatRows = [CHAT_POOL[0], CHAT_POOL[1], CHAT_POOL[2]];
-    this.chatIdx = 2;
     this.renderChat();
   },
 
-  /* ---------- رسم الصالة ---------- */
+  /* ---------- الصالة ---------- */
   renderOffers: function(){
-    const box = byId('offers');
     let html = '';
     for(let i=0;i<OFFERS.length;i++){
       html += '<button class="offer' + (i === 0 ? ' on' : '') + '" data-offer="' + i + '">' +
         '<i style="background:' + OFFERS[i].c + '"></i>' + OFFERS[i].t + '</button>';
     }
-    box.innerHTML = html;
+    byId('offers').innerHTML = html;
   },
 
   fitGrid: function(){
@@ -1659,22 +2239,17 @@ const App = {
     const cr = c.getBoundingClientRect();
     const cells = c.querySelectorAll('.cell');
     let hidden = 0;
-    for(let i=0;i<cells.length;i++){
-      if(cells[i].getBoundingClientRect().top > cr.bottom - 6) hidden++;
-    }
+    for(let i=0;i<cells.length;i++) if(cells[i].getBoundingClientRect().top > cr.bottom - 6) hidden++;
     const show = hidden > 0;
     const was = !more.classList.contains('hidden');
     if(show){
-      byId('more-t').textContent = hidden === 1 ? 'لعبة تحت'
-        : hidden === 2 ? 'لعبتين تحت'
-        : ar(hidden) + ' ألعاب تحت';
+      byId('more-t').textContent = hidden === 1 ? 'لعبة تحت' : hidden === 2 ? 'لعبتين تحت' : ar(hidden) + ' ألعاب تحت';
     }
     more.classList.toggle('hidden', !show);
     if(show !== was) this.fitGrid();
   },
 
   renderCards: function(){
-    const box = byId('cards');
     let html = '';
     for(let i=0;i<GAMES.length;i++){
       const g = GAMES[i];
@@ -1682,7 +2257,8 @@ const App = {
         '<span class="card">' +
           (g.hot ? '<span class="hot">HOT</span>' : '') +
           '<span class="art">' + Art.of(g.id) + '</span>' +
-          '<span class="meta"><b class="en">' + g.en + '</b><span class="ar">' + g.ar + '</span></span>' +
+          '<span class="meta"><b class="en">' + g.en + '</b><span class="ar">' + g.ar + '</span>' +
+          '<span class="sub">' + (g.engine === 'cluster' ? 'تجميع حر' : 'خطوط') + ' · من ' + arNum(g.bets[0]) + '</span></span>' +
         '</span>' +
         '</button>';
     }
@@ -1712,16 +2288,15 @@ const App = {
         '</svg>' +
       '</span>' +
       '<span class="meta"><b class="en">قريبًا</b><span class="ar">ألعاب جديدة</span></span></span></div>';
-    box.innerHTML = html;
+    byId('cards').innerHTML = html;
   },
 
   renderChat: function(){
-    const box = byId('chat');
     let html = '';
     for(let i=0;i<this.chatRows.length;i++){
       html += '<div class="chat-row"><b>' + this.chatRows[i][0] + ':</b><span>' + this.chatRows[i][1] + '</span></div>';
     }
-    box.innerHTML = html;
+    byId('chat').innerHTML = html;
   },
 
   renderJackpots: function(){
@@ -1734,91 +2309,119 @@ const App = {
   refresh: function(){
     byId('w-coins').textContent = arNum(Save.d.coins);
     byId('w-gems').textContent = arNum(Save.d.gems);
-    byId('m-coins').textContent = arNum(Save.d.coins);
     byId('top-level').textContent = 'لفل ' + ar(Save.d.level);
     this.renderJackpots();
-    if(this.screen === 'machine') this.syncControls();
+    if(this.screen === 'machine'){
+      byId('m-coins').textContent = arNum(Save.d.coins);
+      this.syncControls();
+    }
+    if(this.screen === 'cluster' && Cluster.cfg) Cluster.syncUI();
   },
 
   /* ---------- التنقّل ---------- */
   go: function(scr){
     byId('screen-hall').classList.toggle('hidden', scr !== 'hall');
     byId('screen-machine').classList.toggle('hidden', scr !== 'machine');
+    byId('screen-cluster').classList.toggle('hidden', scr !== 'cluster');
     this.screen = scr;
+    const self = this;
     if(scr === 'hall'){
       this.refresh();
       this.fitGrid();
-    } else {
+    } else if(scr === 'machine'){
       Slots.layout();
       this.syncControls();
-      const self = this;
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
-        if(self.screen === 'machine') Slots.layout();
+        if(self.screen === 'machine'){ Slots.layout(); Slots.draw(); }
+      }); });
+    } else {
+      Cluster.layout();
+      Cluster.draw();
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        if(self.screen === 'cluster'){ Cluster.layout(); Cluster.draw(); }
       }); });
     }
   },
 
   openMachine: function(id){
-    const g = GAMES.filter(function(x){ return x.id === id; })[0];
-    if(!g) return;
-    this.game = g;
-    byId('m-name').textContent = g.en;
-    byId('m-sub').textContent = g.ar;
-    byId('m-win-n').textContent = 'صفر';
-    byId('m-win').classList.remove('won');
-    byId('m-lines').innerHTML = '';
-    this.go('machine');
+    const cfg = machineById(id);
+    if(!cfg) return;
+    this.game = cfg;
+    this.cfg = cfg;
     Sfx.init(); Sfx.resume(); Sfx.click();
+    if(cfg.engine === 'cluster'){
+      byId('c-name').textContent = cfg.en;
+      byId('c-sub').textContent = cfg.ar;
+      Cluster.open(cfg);
+      this.go('cluster');
+    } else {
+      byId('m-name').textContent = cfg.en;
+      byId('m-sub').textContent = cfg.ar;
+      byId('m-win-n').textContent = 'صفر';
+      byId('m-win').classList.remove('won');
+      byId('m-lines').innerHTML = '';
+      this.buildBetChips(cfg);
+      Slots.open(cfg);
+      this.syncControls();
+      this.go('machine');
+    }
   },
 
-  renderPay: function(){
-    byId('m-pay-bet').textContent = ar(Slots.bet);
-    const syms = [7, 2, 3, 5, 8];
-    const box = byId('m-pay');
-    let html = '';
-    for(let i=0;i<syms.length;i++){
-      const val = PAY[syms[i]][4] * Slots.bet;
-      html += '<div class="pay-item"><canvas data-sym="' + syms[i] + '" width="52" height="52"></canvas><b>' + arNum(val) + '</b></div>';
+  buildBetChips: function(cfg){
+    const box = byId('bet-chips');
+    box.innerHTML = cfg.bets.map(function(v){
+      return '<button class="bet-chip" data-bet="' + v + '">' + arNum(v) + '</button>';
+    }).join('');
+    const chips = box.querySelectorAll('.bet-chip');
+    for(let i=0;i<chips.length;i++){
+      chips[i].addEventListener('click', function(){
+        if(Slots.state !== 'idle') return;
+        Slots.bet = Number(this.getAttribute('data-bet'));
+        App.syncControls(); Sfx.click();
+      });
     }
+  },
+
+  /* ---------- ماكينة الخطوط ---------- */
+  syncControls: function(){
+    if(!Slots.cfg) return;
+    const chips = document.querySelectorAll('.bet-chip');
+    for(let i=0;i<chips.length;i++) chips[i].classList.toggle('on', Number(chips[i].getAttribute('data-bet')) === Slots.bet);
+    byId('m-coins').textContent = arNum(Save.d.coins);
+    byId('m-bet-n').textContent = arNum(Slots.bet);
+    const c = Slots.cfg;
+    const top = [];
+    for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].pay) top.push(i);
+    top.sort(function(a,b){ return c.symbols[b].pay[c.symbols[b].pay.length-1] - c.symbols[a].pay[c.symbols[a].pay.length-1]; });
+    let html = '';
+    for(let i=0;i<Math.min(5, top.length); i++){
+      const s = top[i];
+      const v = Math.round(c.symbols[s].pay[c.symbols[s].pay.length-1] * (c.scale||1) * Slots.bet / c.lines.length);
+      html += '<div class="pay-item"><canvas data-sym="' + s + '" width="52" height="52"></canvas><b>' + arNum(v) + '</b></div>';
+    }
+    const box = byId('m-pay');
     box.innerHTML = html;
     const cvs = box.querySelectorAll('canvas');
     for(let i=0;i<cvs.length;i++){
-      const sym = Number(cvs[i].getAttribute('data-sym'));
+      const s = Number(cvs[i].getAttribute('data-sym'));
       const ctx = cvs[i].getContext('2d');
       const S = cvs[i].width;
-      ctx.clearRect(0, 0, S, S);
-      replay(ctx, symOps(S, sym));
+      ctx.clearRect(0,0,S,S);
+      Gl.draw(ctx, S*0.86, { shape:c.symbols[s].shape, m:c.symbols[s].m, d:c.symbols[s].d, a:c.symbols[s].a, t:c.symbols[s].t });
     }
-  },
-
-  syncControls: function(){
-    const chips = document.querySelectorAll('.bet-chip');
-    for(let i=0;i<chips.length;i++){
-      chips[i].classList.toggle('on', Number(chips[i].getAttribute('data-bet')) === Slots.bet);
-    }
-    this.renderPay();
+    byId('m-pay-max').textContent = arNum(Math.round(c.symbols[top[0]].pay[c.symbols[top[0]].pay.length-1] * (c.scale||1) * Slots.bet / c.lines.length));
     const free = Slots.freeSpins > 0;
     byId('m-free').classList.toggle('hidden', !free);
     if(free) byId('m-free-n').textContent = ar(Slots.freeSpins);
+    const btn = byId('spin'), label = byId('spin-label');
     const can = Slots.state === 'idle' && (free || Save.d.coins >= Slots.bet);
-    const btn = byId('spin');
-    const label = byId('spin-label');
-    if(free){
-      label.textContent = 'لفة مجانية';
-      btn.classList.remove('off');
-    } else if(Save.d.coins < Slots.bet){
-      label.textContent = 'هدية';
-      btn.classList.remove('off');
-    } else {
-      label.textContent = 'لف';
-      btn.classList.toggle('off', !can);
-    }
+    if(free){ label.textContent = 'لفة مجانية'; btn.classList.remove('off'); }
+    else if(Save.d.coins < Slots.bet){ label.textContent = 'هدية'; btn.classList.remove('off'); }
+    else { label.textContent = 'لف'; btn.classList.toggle('off', !can); }
   },
 
-  /* ---------- أحداث الماكينة ---------- */
   onWin: function(n, lines){
-    const el = byId('m-win-n');
-    el.textContent = arNum(n);
+    byId('m-win-n').textContent = arNum(n);
     byId('m-win').classList.add('won');
     this.renderWinLines(lines);
     Sfx.coin();
@@ -1827,22 +2430,22 @@ const App = {
   },
 
   renderWinLines: function(lines){
-    const box = byId('m-lines');
-    if(!lines || !lines.length){ box.innerHTML = ''; return; }
+    const c = Slots.cfg;
     let html = '';
-    for(let i=0;i<lines.length && i<3;i++){
+    const n = lines ? lines.length : 0;
+    for(let i=0;i<n && i<4;i++){
       const wl = lines[i];
       const col = LINE_COLORS[i % LINE_COLORS.length];
-      html += '<span class="wl"><i style="background:' + col + '"></i>' +
-        '<b>' + ar(wl.count) + '</b> ' + SYMBOLS[wl.sym].name +
-        '<em>' + ar(wl.pay) + '</em></span>';
+      html += '<span class="wl"><i style="background:' + col + '"></i><u>' + ar(i+1) + '</u>' +
+        '<b>' + ar(wl.count) + '</b> ' + c.symbols[wl.sym].name +
+        '<em>' + arNum(wl.pay) + '</em></span>';
     }
-    box.innerHTML = html;
+    if(n > 4) html += '<span class="wl more">+' + ar(n-4) + ' خط</span>';
+    byId('m-lines').innerHTML = html;
   },
 
   onEnd: function(n){
     this.refresh();
-    this.syncControls();
     if(n === 0){
       byId('m-win-n').textContent = 'صفر';
       byId('m-win').classList.remove('won');
@@ -1850,16 +2453,13 @@ const App = {
     }
     if(Slots.freeSpins > 0){
       setTimeout(function(){
-        if(App.screen === 'machine' && Slots.freeSpins > 0 && Slots.state === 'idle') Slots.spin();
-      }, 1100);
+        if(App.screen === 'machine' && Slots.freeSpins > 0 && Slots.state === 'idle') App.spin();
+      }, 900);
     }
   },
 
   onFree: function(n, awarded){
-    if(awarded){
-      this.toast('١٠ لفات مجانية!');
-      Sfx.special();
-    }
+    if(awarded){ this.toast('لفات مجانية!'); Sfx.special(); }
     this.syncControls();
   },
 
@@ -1867,9 +2467,9 @@ const App = {
     if(Slots.state !== 'idle') return;
     const free = Slots.freeSpins > 0;
     if(!free && Save.d.coins < Slots.bet){
-      Save.addCoins(200);
+      Save.addCoins(500);
       this.refresh();
-      this.toast('خد ٢٠٠ كوين عشان تكمل');
+      this.toast('خد ٥٠٠ كوين عشان تكمل');
       return;
     }
     if(!Slots.spin()) return;
@@ -1877,6 +2477,44 @@ const App = {
     this.syncControls();
     Sfx.init(); Sfx.resume();
     Sfx.tone(220, 0.06, 'triangle', 0.10, 0);
+  },
+
+  /* ---------- ماكينة التجميع الحر ---------- */
+  clusterSpin: function(){
+    if(Cluster.state !== 'idle') return;
+    if(Cluster.free === 0 && Save.d.coins < Cluster.bet){
+      Save.addCoins(500);
+      this.refresh();
+      this.toast('خد ٥٠٠ كوين عشان تكمل');
+      return;
+    }
+    if(!Cluster.spin()) return;
+    this.refresh();
+    Sfx.init(); Sfx.resume();
+    Sfx.tone(220, 0.06, 'triangle', 0.10, 0);
+  },
+
+  onClusterWin: function(n, lines){
+    Sfx.coin();
+    if(n >= Cluster.bet * 20) Sfx.win();
+    this.refresh();
+  },
+
+  onClusterEnd: function(n){
+    this.refresh();
+    if(Cluster.free > 0){
+      setTimeout(function(){
+        if(App.screen === 'cluster' && Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
+      }, 800);
+    }
+  },
+
+  onClusterFree: function(n){
+    this.toast('لفات مجانية: ' + ar(n));
+    Sfx.special();
+    setTimeout(function(){
+      if(App.screen === 'cluster' && Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
+    }, 900);
   },
 
   toast: function(msg){
@@ -1894,6 +2532,8 @@ const App = {
     byId('cards').addEventListener('click', function(e){
       const c = e.target.closest('[data-game]');
       if(c) self.openMachine(c.getAttribute('data-game'));
+      const vip = e.target.closest('#vip');
+      if(vip) self.toast('الوصول المبكر لسه مقفول');
     });
 
     byId('offers').addEventListener('click', function(e){
@@ -1901,9 +2541,7 @@ const App = {
       if(o) self.toast('العرض ده لسه مش جاهز');
     });
 
-    byId('vip-btn').addEventListener('click', function(){
-      self.toast('الوصول المبكر لسه مقفول');
-    });
+    byId('cards').addEventListener('scroll', function(){ self.syncMore(); });
 
     const railTabs = document.querySelectorAll('.rail-tab');
     for(let i=0;i<railTabs.length;i++){
@@ -1914,27 +2552,26 @@ const App = {
     }
 
     byId('m-back').addEventListener('click', function(){ self.go('hall'); });
-
-    const levels = [10, 25, 50, 100, 250];
-    const box = byId('bet-chips');
-    box.innerHTML = levels.map(function(v){
-      return '<button class="bet-chip" data-bet="'+v+'">'+ar(v)+'</button>';
-    }).join('');
-    const chips = box.querySelectorAll('.bet-chip');
-    for(let i=0;i<chips.length;i++){
-      chips[i].addEventListener('click', function(){
-        if(Slots.state !== 'idle') return;
-        Slots.bet = Number(this.getAttribute('data-bet'));
-        self.syncControls(); Sfx.click();
-      });
-    }
+    byId('c-back').addEventListener('click', function(){ self.go('hall'); });
 
     byId('spin').addEventListener('click', function(){ self.spin(); });
+    byId('c-spin').addEventListener('click', function(){ self.clusterSpin(); });
+    byId('c-minus').addEventListener('click', function(){ if(Cluster.state === 'idle'){ Cluster.setBet(-1); Sfx.click(); } });
+    byId('c-plus').addEventListener('click', function(){ if(Cluster.state === 'idle'){ Cluster.setBet(1); Sfx.click(); } });
+    byId('c-max').addEventListener('click', function(){ if(Cluster.state === 'idle'){ Cluster.maxBet(); Sfx.click(); } });
 
-    byId('cards').addEventListener('scroll', function(){ self.syncMore(); });
+    byId('pay-open').addEventListener('click', function(){
+      if(Slots.cfg) PaySheet.show(Slots.cfg, Slots.bet);
+    });
+    byId('c-pay').addEventListener('click', function(){
+      if(Cluster.cfg) PaySheet.show(Cluster.cfg, Cluster.bet);
+    });
+    byId('pay-x').addEventListener('click', function(){ PaySheet.hide(); });
+    byId('pay-sheet').addEventListener('click', function(e){ if(e.target === this) PaySheet.hide(); });
 
     window.addEventListener('resize', function(){
       if(self.screen === 'machine') Slots.layout();
+      else if(self.screen === 'cluster') Cluster.layout();
       else self.fitGrid();
     });
   },
@@ -1944,64 +2581,40 @@ const App = {
       state: function(){
         return {
           screen: App.screen, coins: Save.d.coins, gems: Save.d.gems,
-          bet: Slots.bet, win: Slots.win, free: Slots.freeSpins,
-          spinning: Slots.state, spins: Save.d.spins || 0,
-          grid: Slots.state === 'idle' ? Slots.grid() : null
+          game: App.cfg ? App.cfg.id : null,
+          bet: App.screen === 'cluster' ? Cluster.bet : Slots.bet,
+          win: App.screen === 'cluster' ? Cluster.spinWin : Slots.win,
+          free: App.screen === 'cluster' ? Cluster.free : Slots.freeSpins,
+          state: App.screen === 'cluster' ? Cluster.state : Slots.state
         };
       },
-      spin: function(){ App.spin(); },
       open: function(id){ App.openMachine(id); },
       go: function(s){ App.go(s); },
-      setBet: function(v){ Slots.bet = v; App.syncControls(); },
-      give: function(n){ Save.addCoins(n); App.refresh(); return Save.d.coins; },
-      spinN: function(n, cb){
-        let done = 0;
-        function once(){
-          if(Slots.state !== 'idle'){ setTimeout(once, 60); return; }
-          if(done >= n){ if(cb) cb(); return; }
-          done++;
-          App.spin();
-          setTimeout(once, 80);
+      spin: function(){ if(App.screen === 'cluster') App.clusterSpin(); else App.spin(); },
+      fast: function(n){
+        n = n || 1;
+        for(let i=0;i<n;i++){
+          if(App.screen === 'cluster'){
+            Cluster.spin();
+            let guard = 0;
+            while(Cluster.state !== 'idle' && guard++ < 200){
+              for(let r=0;r<Cluster.cfg.rows;r++) for(let k=0;k<Cluster.cfg.cols;k++) Cluster.off[r][k] = 0;
+              Cluster.update(0.02);
+            }
+            Cluster.free = 0;
+          } else {
+            Slots.spin();
+            for(let k=0;k<Slots.cfg.cols;k++) Slots.pos[k] = Slots.end[k];
+            for(let k=0;k<Slots.cfg.cols;k++) Slots.tt[k] = 1;
+            Slots.update(0.001);
+          }
         }
-        once();
       },
-      numCheck: function(){ return numeralCheck(); }
+      bet: function(v){ if(App.screen === 'cluster'){ Cluster.bet = v; Cluster.syncUI(); } else { Slots.bet = v; App.syncControls(); } },
+      give: function(n){ Save.addCoins(n); App.refresh(); }
     };
   }
 };
-
-/* ---------- أشكال الشعارات بـ clip-path ---------- */
-function shapeClip(kind){
-  switch(kind){
-    case 'dia':   return 'polygon(50% 0,100% 50%,50% 100%,0 50%)';
-    case 'sun':   return 'polygon(50% 0,61% 26%,85% 15%,74% 39%,100% 50%,74% 61%,85% 85%,61% 74%,50% 100%,39% 74%,15% 85%,26% 61%,0 50%,26% 39%,15% 15%,39% 26%)';
-    case 'bolt':  return 'polygon(58% 0,20% 56%,45% 56%,38% 100%,82% 40%,54% 40%)';
-    case 'pyr':   return 'polygon(50% 4%,96% 92%,4% 92%)';
-    case 'fish':  return 'polygon(2% 50%,26% 22%,62% 22%,96% 50%,62% 78%,26% 78%)';
-    case 'crown': return 'polygon(4% 82%,4% 26%,26% 46%,50% 12%,74% 46%,96% 26%,96% 82%)';
-    default:      return 'none';
-  }
-}
-
-/* ---------- فحص الأرقام ---------- */
-function numeralCheck(){
-  const out = [];
-  const walk = function(node){
-    if(node.nodeType === 3){
-      if(/[0-9]/.test(node.nodeValue)) out.push(node.nodeValue.trim());
-      return;
-    }
-    if(node.nodeType !== 1) return;
-    const attrs = node.attributes;
-    for(let i=0;i<attrs.length;i++){
-      if(attrs[i].name === 'style') continue;
-      if(/[0-9]/.test(attrs[i].value)) out.push(attrs[i].name + '=' + attrs[i].value.slice(0,40));
-    }
-    for(let i=0;i<node.childNodes.length;i++) walk(node.childNodes[i]);
-  };
-  walk(document.body);
-  return out;
-}
 
 App.init();
 </script>
