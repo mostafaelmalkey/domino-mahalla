@@ -149,6 +149,11 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .c--center{background:#0d0722;box-shadow:inset 0 0 0 2px rgba(255,214,138,.9),inset 0 0 16px rgba(0,0,0,.65);border-radius:6px;overflow:hidden}
 .c--center svg{display:block;width:100%;height:100%}
 .yard{position:relative;border-radius:10px;margin:1px;box-shadow:inset 0 0 0 2px rgba(255,214,138,.3),inset 0 0 18px rgba(0,0,0,.5)}
+/* the four seats inside a yard, so an empty yard still reads as a yard with places in it */
+.slot{position:relative;pointer-events:none}
+.slot::before{content:"";position:absolute;left:50%;top:50%;width:86%;height:86%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,rgba(5,2,14,.66),rgba(5,2,14,.34) 78%);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.65),0 0 0 1px var(--sc,rgba(255,214,138,.35)),0 0 6px -1px var(--sc,rgba(255,214,138,.35))}
 /* ---------- tokens ---------- */
 .tokens{position:absolute;inset:0;pointer-events:none}
 .tok{position:absolute;width:5.9%;height:5.9%;margin:-2.95% 0 0 -2.95%;border-radius:50%;
@@ -227,15 +232,19 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
   background:linear-gradient(180deg,rgba(76,55,163,.34),rgba(34,19,79,.55));
   border:1px solid rgba(255,214,138,.2);box-shadow:var(--bevel-deep)}
 .table-card[hidden]{display:none}
-.table-card__t{font-size:10px;font-weight:900;color:rgba(255,214,138,.8);padding:0 2px;flex:0 0 auto}
+.table-card__t{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:800;color:rgba(255,214,138,.58);padding:0 2px 2px;flex:0 0 auto}
+.table-card__t i{width:9px;height:9px;flex:0 0 9px}
+.table-card__t span:first-of-type{flex:1;min-width:0}
+.table-card__t .th-p{flex:0 0 44px;text-align:center}
+.table-card__t .th-c{flex:0 0 34px;text-align:end}
 #table-rows{display:flex;flex-direction:column;gap:2px}
 .trow{display:flex;align-items:center;gap:8px;min-height:24px}
 .trow__dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
 .trow__n{font-size:11px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trow__pips{display:flex;gap:3px;flex:0 0 auto}
+.trow__pips{display:flex;gap:3px;flex:0 0 44px;justify-content:center}
 .trow__pips i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,214,138,.45);display:block}
 .trow__pips i.on{background:var(--gold-400);border-color:var(--gold-900);box-shadow:0 0 5px rgba(255,196,60,.6)}
-.trow__c{font-size:9.5px;font-weight:800;color:rgba(248,241,228,.55);flex:0 0 auto;min-width:36px;text-align:end}
+.trow__c{font-size:9.5px;font-weight:800;color:rgba(248,241,228,.6);flex:0 0 34px;text-align:end}
 /* ---------- sheets ---------- */
 .scrim{position:absolute;inset:0;background:rgba(6,3,18,.72);z-index:40;display:flex;align-items:flex-end;
   backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fade .16s}
@@ -286,7 +295,7 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
   .table-card{padding:6px 8px;gap:2px}
   .table-card__t{font-size:9px}
   .trow{min-height:18px;gap:6px}
-  .trow__n{font-size:10px}.trow__c{font-size:9px;min-width:30px}
+  .trow__n{font-size:10px}.trow__c{font-size:9px}
   .trow__pips i{width:8px;height:8px}
   .seat{padding:5px 6px;min-height:28px}
   .seat__n{font-size:9px}.seat__p{font-size:10px}
@@ -392,7 +401,7 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 
     <div class="tray">
       <div class="moves" id="moves" hidden></div>
-      <div class="table-card" id="table-card"><div class="table-card__t">الطاولة</div><div id="table-rows"></div></div>
+      <div class="table-card" id="table-card"><div class="table-card__t"><i></i><span>اللاعب</span><span class="th-p">في البيت</span><span class="th-c">أكل</span></div><div id="table-rows"></div></div>
     </div>
 
     <div class="foot">
@@ -730,6 +739,15 @@ function buildBoard() {
     yard.style.border = "2px solid " + COL[i] + "77";
     yard.setAttribute("data-yard", i);
     frag.appendChild(yard);
+    for (k = 0; k < 4; k++) {
+      var sl = document.createElement("div");
+      sl.className = "c slot";
+      sl.style.gridColumn = (E.YARD[i][k][0] + 1);
+      sl.style.gridRow = (E.YARD[i][k][1] + 1);
+      sl.style.setProperty("--sc", hexA(COL[i], .45));
+      sl.setAttribute("data-slot", i + "_" + k);
+      frag.appendChild(sl);
+    }
   }
   /* the cross: 52 loop cells + 20 home-column cells */
   var seen = {};
@@ -871,7 +889,7 @@ function render() {
     tr += '<div class="trow"><span class="trow__dot" style="background:' + COL[q] + '"></span>' +
       '<span class="trow__n">' + SHORT[q] + (S.turn === q && !view.over ? " · بيلعب" : "") + '</span>' +
       '<span class="trow__pips">' + pips + '</span>' +
-      '<span class="trow__c">أكل ' + num(S.captures[q]) + '</span></div>';
+      '<span class="trow__c">' + num(S.captures[q]) + '</span></div>';
   }
   $("table-rows").innerHTML = tr;
 
