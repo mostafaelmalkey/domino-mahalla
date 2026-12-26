@@ -550,6 +550,69 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 .wl.tot{background:#2a1a0c;border-color:var(--gold-d)}
 .wl.tot em{color:var(--gold-l)}
+
+
+/* ---------- شريط الغضب ---------- */
+.c-rage{
+  flex:0 0 auto;position:relative;margin:6px 12px 0;height:20px;border-radius:10px;
+  background:var(--panel);border:1px solid #5a2a20;overflow:hidden;
+}
+.c-rage i{
+  position:absolute;inset:0 auto 0 0;display:block;width:0%;
+  background:linear-gradient(90deg,#7a1f0a,#FF6B2C,#FFD76A);
+  transition:width .3s ease;
+}
+.c-rage span{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:800;color:#fff3d0;text-shadow:0 1px 0 #000;
+}
+
+/* ---------- شاشة البونص ---------- */
+.bonus-sheet{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,2,8,.86);padding:14px;
+}
+.bonus-box{
+  width:100%;max-width:460px;max-height:92%;overflow-y:auto;
+  background:#0b2233;border:2px solid #2aa88f;border-radius:16px;
+  box-shadow:0 6px 0 #04121b;padding:12px;
+}
+.bonus-hd{display:flex;flex-direction:column;gap:2px;padding-bottom:8px;border-bottom:1px solid #1a4a5e}
+.bonus-hd b{font-size:.95rem;color:#4FE0C0}
+.bonus-hd span{font-size:.62rem;color:#8fb8c8}
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 0}
+.pk{
+  position:relative;aspect-ratio:1/1;border-radius:12px;
+  background:linear-gradient(180deg,#0d4a68,#08303f);border:1px solid #1d7a9c;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 3px 0 #04121b;
+}
+.pk:active{transform:translateY(2px);box-shadow:none}
+.pk-fish{width:64%;height:auto}
+.pk-v{font-size:.58rem;font-weight:800;color:#FFD35C;min-height:1em}
+.pk.got{background:#0f5a3a;border-color:#4FE0C0}
+.pk.boot{background:#3a2a12;border-color:#8a6a3a}
+.pk-foot{display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:#8fb8c8;padding-top:6px}
+.pk-foot b{font-size:1rem;color:#FFD35C;font-variant-numeric:tabular-nums}
+.wh-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0}
+.wh{width:100%;max-width:280px;height:auto}
+.wh-needle{display:none}
+.wh-btn{
+  padding:.7em 1.6em;border-radius:11px;font-size:.85rem;font-weight:900;
+  background:#F2C24A;color:#2a1b04;border:1px solid #c99a3c;box-shadow:0 4px 0 #8a6420;
+}
+.wh-btn:active{transform:translateY(3px);box-shadow:none}
+.wh-tot{font-size:.7rem;color:#8fb8c8}
+.wh-tot b{color:#FFD35C;font-size:1rem;font-variant-numeric:tabular-nums}
+.res{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 10px}
+.res-t{font-size:.8rem;color:#4FE0C0}
+.res-n{font-size:2.4rem;font-weight:900;color:#FFD35C;font-variant-numeric:tabular-nums}
+.res-s{font-size:.6rem;color:#8fb8c8}
+.res-btn{
+  margin-top:8px;padding:.7em 2em;border-radius:11px;font-size:.85rem;font-weight:900;
+  background:#4FE0C0;color:#062; border:1px solid #2aa88f;box-shadow:0 4px 0 #0d4a68;
+}
+.res-btn:active{transform:translateY(3px);box-shadow:none}
 </style>
 </head>
 <body>
@@ -663,6 +726,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div class="m-win" id="c-win">فوز <b id="c-win-n">صفر</b></div>
     <div class="m-lines" id="c-lines"></div>
 
+    <div class="c-rage hidden" id="c-rage"><i id="c-rage-fill"></i><span id="c-rage-txt">غضب ٠٪</span></div>
     <div class="c-ladder" id="c-ladder"></div>
     <div class="m-pay" id="c-paystrip"></div>
 
@@ -709,6 +773,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <button class="pay-x" id="info-x">إغلاق</button>
     </div>
     <div class="info-body" id="info-body"></div>
+  </div>
+</div>
+
+<!-- ================= شاشة البونص ================= -->
+<div class="bonus-sheet hidden" id="bonus-sheet">
+  <div class="bonus-box">
+    <div class="bonus-hd"><b id="bonus-title">بونص</b><span id="bonus-sub"></span></div>
+    <div id="bonus-body"></div>
   </div>
 </div>
 
@@ -817,6 +889,22 @@ const Save = {
   addCoins: function(n){ this.d.coins = Math.max(0, this.d.coins + n); this.flush(); },
   spend: function(n){ if(this.d.coins < n) return false; this.d.coins -= n; this.flush(); return true; }
 };
+
+/* ---------- الإجمالي: مصدر واحد للحقيقة ----------
+   الإجمالي المعروض بيتحسب من الشرايب المعروضة نفسها، مش من رقم بيتحسب
+   على جنب. لو حصل اختلاف: المجموع هو اللي بيكسب، وبيتصحح الرقم فورًا
+   وبيطلع تحذير في الكونسول. */
+function sumPays(lines){
+  let s = 0;
+  for(let i=0;i<lines.length;i++) s += lines[i].pay;
+  return s;
+}
+function winMismatch(where, shown, summed){
+  if(window.console && console.warn){
+    console.warn('[win] ' + where + ': الإجمالي المسجّل ' + shown +
+                 ' ≠ مجموع الشرايب ' + summed + ' — استخدمنا المجموع');
+  }
+}
 
 /* ===================================================================
    مكتبة الرموز — كلها مسطّحة، خطوط بس، من غير صور.
@@ -1179,10 +1267,11 @@ const MACHINES = {
   /* ---------- صاعقة زيوس : ٦×٥ تجميع حر ---------- */
   'olympus': {
     id:'olympus', en:'ZEUS BOLT', ar:'صاعقة زيوس', tag:'جديد', hot:true,
-    engine:'cluster', cols:6, rows:5, minMatch:10,
-    bets:[100,250,500,1000,2500], scale:0.97,
+    engine:'cluster', cols:6, rows:5, minMatch:8, diag:true,
+    bets:[100,250,500,1000,2500], scale:2.33,
     ladder:[1,2,3,5,8,12],
     free:{ trigger:4, spins:10, mult:3 },
+    bonus:{ type:'zeus', wilds:3, mults:[3,5,10], retrigger:3, retriggerChance:0.35 },
     colors:{ bg1:'#1B1035', bg2:'#2E1B5E', reel:'#3B2A6B', gold:'#F5C542', accent:'#8A5CF6', win:'#FFD76A', cell:'#2A1B52', line:'#4B3580' },
     symbols:[
       { key:'zeus',  name:'زيوس',  shape:'statue',  m:'#F5C542', d:'#7a5410', a:'#3fae6a', pay:[1.5,3,6,12], w:3 },
@@ -1200,10 +1289,11 @@ const MACHINES = {
   /* ---------- لهيب هاديس : ٦×٥ تجميع حر ---------- */
   'hades': {
     id:'hades', en:'HADES FIRE', ar:'لهيب هاديس',
-    engine:'cluster', cols:6, rows:5, minMatch:8,
-    bets:[100,250,500,1000,2500], scale:1.55,
+    engine:'cluster', cols:6, rows:5, minMatch:6, diag:true,
+    bets:[100,250,500,1000,2500], scale:0.96,
     ladder:[1,2,4,6,10],
     free:{ trigger:4, spins:12, mult:3 },
+    bonus:{ type:'hades', marks:3 },
     colors:{ bg1:'#14090B', bg2:'#3A0F12', reel:'#24100F', gold:'#E8B44A', accent:'#FF6B2C', win:'#FFD76A', cell:'#2A1010', line:'#5A2020' },
     symbols:[
       { key:'medal', name:'ميدالية', shape:'medallion', m:'#E8B44A', d:'#7a5410', a:'#FF6B2C', pay:[1.6,3.2,6.5,13], w:3 },
@@ -1216,18 +1306,18 @@ const MACHINES = {
       { key:'rho',   name:'ρ',       shape:'gem',       m:'#5f8fb8', d:'#26455e', a:'#b8dcf0', t:'ρ', pay:[0.12,0.25,0.5,1], w:24 },
       { key:'pound', name:'£',       shape:'plate',     m:'#8a7a6a', d:'#3a322a', t:'£', pay:[0.1,0.2,0.4,0.8], w:26 },
       { key:'phoenix',name:'فينيق',  shape:'phoenix',   m:'#FF6B2C', d:'#7a1f0a', a:'#FFD76A', w:4, wild:true },
-      { key:'hmask', name:'قناع',    shape:'mask',      m:'#8c2233', d:'#3a0a10', a:'#E8B44A', w:3, scatter:true }
+      { key:'hmask', name:'قناع',    shape:'mask',      m:'#8c2233', d:'#3a0a10', a:'#E8B44A', w:5, scatter:true }
     ]
   },
 
   /* ---------- غضب الإسبرطي : ٦×٥ تجميع حر ---------- */
   'kratos': {
     id:'kratos', en:'SPARTAN RAGE', ar:'غضب الإسبرطي',
-    engine:'cluster', cols:6, rows:5, minMatch:8,
-    bets:[100,250,500,1000,2500], scale:0.4,
+    engine:'cluster', cols:6, rows:5, minMatch:7, diag:true,
+    bets:[100,250,500,1000,2500], scale:5.81,
     ladder:[1,2,3,5,8],
-    rage:{ need:5, spins:3, mult:5 },
     free:{ trigger:4, spins:10, mult:3 },
+    bonus:{ type:'rage', need:100, gain:3, spins:3, mult:5 },
     colors:{ bg1:'#1A0E0E', bg2:'#4A1414', reel:'#2A1412', gold:'#C98B3A', accent:'#B01E1E', win:'#FFD76A', cell:'#2A1512', line:'#5a2a20' },
     symbols:[
       { key:'warrior',name:'محارب', shape:'warrior', m:'#C98B3A', d:'#6b3f12', a:'#B01E1E', pay:[1.5,3,6,12], w:3 },
@@ -1246,11 +1336,11 @@ const MACHINES = {
   /* ---------- عاصفة ست : ٦×٥ تجميع حر ---------- */
   'seth': {
     id:'seth', en:'STORM OF SET', ar:'عاصفة ست',
-    engine:'cluster', cols:6, rows:5, minMatch:8,
-    bets:[100,250,500,1000,2500], scale:0.41,
+    engine:'cluster', cols:6, rows:5, minMatch:9, diag:true,
+    bets:[100,250,500,1000,2500], scale:1.78,
     ladder:[1,2,3,5,8,12],
     free:{ trigger:4, spins:10, mult:3 },
-    storm:{ every:4 },
+    bonus:{ type:'storm', every:4 },
     colors:{ bg1:'#2A1A08', bg2:'#5A3A12', reel:'#3A2810', gold:'#D9A94E', accent:'#6B4FA8', win:'#FFE066', cell:'#3a2a12', line:'#6b4a20' },
     symbols:[
       { key:'set',   name:'ست',     shape:'statue',  m:'#D9A94E', d:'#6b4a12', a:'#6B4FA8', pay:[1.5,3,6,12], w:3 },
@@ -1270,8 +1360,9 @@ const MACHINES = {
   'bass': {
     id:'bass', en:'GOLDEN HOOK', ar:'السنارة الذهبية',
     engine:'lines', cols:5, rows:3, lines:LINES10,
-    bets:[100,250,500,1000,2500], scale:45,
+    bets:[100,250,500,1000,2500], scale:29.32,
     free:{ trigger:3, spins:10 },
+    bonus:{ type:'pick' },
     colors:{ bg1:'#0A3B5C', bg2:'#1E7FA8', reel:'#10506F', gold:'#FFD35C', accent:'#4FE0C0', win:'#FFE9A8', cell:'#0d4a68', line:'#1d7a9c' },
     symbols:[
       { key:'hook',  name:'سنارة', shape:'hook',      m:'#FFD35C', d:'#7a5410', a:'#4FE0C0', pay:[0.5,2,8], w:3 },
@@ -1281,7 +1372,7 @@ const MACHINES = {
       { key:'kk',    name:'K',     shape:'plate',     m:'#4a8fc0', d:'#1a3a5c', t:'K', pay:[0.2,0.6,2], w:12 },
       { key:'qq',    name:'Q',     shape:'plate',     m:'#5aa8a0', d:'#1a4a46', t:'Q', pay:[0.15,0.5,1.5], w:14 },
       { key:'jar',   name:'برطمان',shape:'jar',       m:'#8ab0c0', d:'#2a4a58', a:'#FFD35C', pay:[0.1,0.4,1.2], w:16 },
-      { key:'fisher',name:'الصياد',shape:'fisher',    m:'#FFD35C', d:'#7a5410', a:'#4FE0C0', w:4, wild:true },
+      { key:'fisher',name:'الصياد',shape:'fisher',    m:'#FFD35C', d:'#7a5410', a:'#4FE0C0', w:3, wild:true },
       { key:'boat',  name:'مركب',  shape:'boat',      m:'#FF7A59', d:'#7a2a14', a:'#FFD35C', w:3, scatter:true }
     ]
   },
@@ -1290,8 +1381,9 @@ const MACHINES = {
   'egypt': {
     id:'egypt', en:'NILE QUEEN', ar:'ملكة النيل',
     engine:'lines', cols:5, rows:3, lines:LINES10,
-    bets:[100,250,500,1000,2500], scale:104,
+    bets:[100,250,500,1000,2500], scale:44.25,
     free:{ trigger:3, spins:8 },
+    bonus:{ type:'wheel' },
     colors:{ bg1:'#3A2410', bg2:'#6B4A1E', reel:'#4A3014', gold:'#F2C24A', accent:'#1E4FA8', win:'#FFE9A8', cell:'#4a3416', line:'#7a5a24' },
     symbols:[
       { key:'pharaoh',name:'قناع',  shape:'mask',   m:'#F2C24A', d:'#7a5410', a:'#1E4FA8', pay:[0.6,2.5,10], w:3 },
@@ -1304,7 +1396,7 @@ const MACHINES = {
       { key:'aa2',    name:'A',     shape:'plate',  m:'#a87a2a', d:'#5a3a10', t:'A', pay:[0.15,0.5,1.5], w:14 },
       { key:'qq2',    name:'Q',     shape:'plate',  m:'#a87a2a', d:'#5a3a10', t:'Q', pay:[0.15,0.5,1.5], w:14 },
       { key:'jj',     name:'J',     shape:'plate',  m:'#a87a2a', d:'#5a3a10', t:'J', pay:[0.15,0.5,1.5], w:14 },
-      { key:'eye2',   name:'عين',   shape:'eye',    m:'#F2C24A', d:'#7a5410', a:'#1E4FA8', w:4, wild:true },
+      { key:'eye2',   name:'عين',   shape:'eye',    m:'#F2C24A', d:'#7a5410', a:'#1E4FA8', w:8, wild:true },
       { key:'scarab2',name:'جعران', shape:'scarab', m:'#1E4FA8', d:'#0e2a5c', a:'#F2C24A', w:3, scatter:true }
     ]
   }
@@ -1688,11 +1780,26 @@ const Slots = {
     if(sc >= c.free.trigger){
       this.scatters = sc;
       for(let r=0;r<c.cols;r++) for(let k=0;k<c.rows;k++) if(g[r][k] === scat) cells[r + ',' + k] = true;
+      const bt = c.bonus && c.bonus.type;
+      if(bt === 'pick'){
+        this.win = sumPays(lines); this.winLines = lines; this.winCells = cells;
+        if(this.win > 0){ Save.addCoins(this.win); if(this.win > (Save.d.best||0)) Save.d.best = this.win; Save.flush(); if(this.onWin) this.onWin(this.win, lines); }
+        Bonus.openPick({ bet:this.bet, scale:c.scale, onDone:function(){ if(App.screen === 'machine') App.syncControls(); } });
+        if(this.onEnd) this.onEnd(this.win);
+        return;
+      }
+      if(bt === 'wheel'){
+        this.win = sumPays(lines); this.winLines = lines; this.winCells = cells;
+        if(this.win > 0){ Save.addCoins(this.win); if(this.win > (Save.d.best||0)) Save.d.best = this.win; Save.flush(); if(this.onWin) this.onWin(this.win, lines); }
+        Bonus.openWheel({ bet:this.bet, scale:c.scale, onDone:function(){ if(App.screen === 'machine') App.syncControls(); } });
+        if(this.onEnd) this.onEnd(this.win);
+        return;
+      }
       this.freeSpins += c.free.spins;
       if(this.onFree) this.onFree(this.freeSpins, true);
     }
 
-    this.win = Math.round(total);
+    this.win = sumPays(lines);
     this.winLines = lines;
     this.winCells = cells;
     Save.d.spins = (Save.d.spins || 0) + 1;
@@ -1797,6 +1904,8 @@ const Slots = {
    محرك التجميع الحر: ٦ بكرات × ٥ صفوف، ٨ رموز أو أكتر في أي مكان،
    كاسكيد بمضاعف بيزيد. نفس المحرك بيشغّل ٤ ماكينات من الستة.
    =================================================================== */
+const MAX_CASCADE = 12;   // سقف الكاسكيد في اللفة الواحدة
+
 const Cluster = {
   cfg: null, cv: null, ctx: null,
   W: 0, H: 0, cw: 0, ch: 0, dpr: 1, pad: 6,
@@ -1812,6 +1921,9 @@ const Cluster = {
     this.free = 0; this.spinWin = 0; this.state = 'idle';
     this.mult = 1; this.rageLeft = 0; this.rageCount = 0;
     this.cascade = 0; this.lastLines = []; this.winSet = {}; this.timer = 0;
+    this.rage = 0; this.rageSpins = 0; this.spinCount = 0; this.multIdx = 0;
+    this.marks = {}; this.sticky = {}; this.struck = {}; this.stormNext = false;
+    this.rageFired = false;
     this.cv = byId('c-reels');
     this.ctx = this.cv.getContext('2d');
     byId('c-lines').innerHTML = '';
@@ -1887,60 +1999,106 @@ const Cluster = {
     this.cascade = 0;
     this.winSet = {};
     this.lastLines = [];
+    const c = this.cfg, b = c.bonus || {};
+    this.spinCount++;
+    this.stormNext = false;
+    if(b.type === 'storm' && this.spinCount % b.every === 0) this.stormNext = true;
+
+    // المضاعف: RAGE ← لفات مجانية ← عادي
+    if(this.rage >= (b.need || 999) && b.type === 'rage' && this.free === 0 && this.rageSpins === 0){
+      // الشريط بيتقفل على ١٠٠٪ طول لفات الغضب، وبعدها بس بيرجع صفر
+      this.rage = b.need; this.rageSpins = b.spins; this.rageFired = true;
+    }
+    if(this.rageSpins > 0){
+      this.rageSpins--;
+      this.mult = b.mult || 5;
+    } else if(this.free > 0){
+      this.mult = (b.type === 'zeus')
+        ? b.mults[Math.min(this.multIdx, b.mults.length - 1)]
+        : (c.free.mult || 1);
+    } else {
+      this.mult = 1;
+    }
     this.rageCount = 0;
-    this.mult = this.rageLeft > 0 ? this.cfg.rage.mult
-              : (this.free > 0 ? (this.cfg.free.mult || 1) : 1);
-    if(this.rageLeft > 0) this.rageLeft--;
+    this.struck = {};
     // شبكة جديدة بتنزل من فوق
-    const c = this.cfg;
     for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
       this.grid[r][k] = this.pick();
       this.off[r][k] = -(c.rows - r) * this.ch - 8;
     }
+    if(b.type === 'zeus' && this.free > 0) this.strikeWilds(b.wilds || 3);
+    if(this.stormNext) this.sandstorm();
     this.state = 'drop';
     this.syncUI();
     return true;
   },
 
   /* ---------- الحساب ---------- */
+  /* الإجمالي = مجموع الشرايب المعروضة. أي اختلاف بياخد المجموع. */
+  totalWin: function(){
+    const s = sumPays(this.lastLines);
+    if(s !== this.spinWin){
+      winMismatch('cluster', this.spinWin, s);
+      this.spinWin = s;
+    }
+    return s;
+  },
+
   payIndex: function(n){
     return n >= 15 ? 3 : n >= 12 ? 2 : n >= 10 ? 1 : 0;
   },
 
   evaluate: function(){
     const c = this.cfg, sy = c.symbols;
+    const rows = c.rows, cols = c.cols;
     let wild = -1, scat = -1;
     for(let i=0;i<sy.length;i++){ if(sy[i].wild) wild = i; if(sy[i].scatter) scat = i; }
-    const cells = [];
     const counts = new Array(sy.length).fill(0);
-    for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
-      const s = this.grid[r][k];
-      counts[s] = (counts[s] || 0) + 1;
-      cells.push([r,k]);
-    }
+    for(let r=0;r<rows;r++) for(let k=0;k<cols;k++) counts[this.grid[r][k]] = (counts[this.grid[r][k]] || 0) + 1;
     const wilds = wild >= 0 ? counts[wild] : 0;
+
+    /* التجمّع = خانات من نفس الرمز متلاصقة فوق/تحت/يمين/شمال (مش قطرية).
+       الوايلد بيدخل في التجمّع بدل الرمز، ومش بيكوّن تجمّع لوحده:
+       لازم يكون فيه رمز حقيقي واحد على الأقل. الخانات الفايزة هي التجمّع
+       نفسه، مش كل الرمز في الشبكة. والخانة بتتحسب في تجمّع واحد بس. */
     const wins = [];
-    const used = {};
-    // أفضل رمز بياخد الوايلد
-    let bestSym = -1, bestPay = 0;
-    for(let i=0;i<sy.length;i++){
-      if(i === wild || i === scat || !sy[i].pay) continue;
-      const n = counts[i] + wilds;
-      if(n >= c.minMatch){
-        const p = sy[i].pay[this.payIndex(n)] * (c.scale||1) * this.bet * this.mult;
-        if(p > bestPay){ bestPay = p; bestSym = i; }
-      }
-    }
-    if(bestSym >= 0){
-      const n = counts[bestSym] + wilds;
-      wins.push({ sym:bestSym, count:n, base:counts[bestSym], wild:wilds, pay:Math.round(bestPay) });
-      used[bestSym] = true;
-    }
-    // الباقي من غير وايلد
-    for(let i=0;i<sy.length;i++){
-      if(i === wild || i === scat || used[i] || !sy[i].pay) continue;
-      if(counts[i] >= c.minMatch){
-        wins.push({ sym:i, count:counts[i], base:counts[i], wild:0, pay:Math.round(sy[i].pay[this.payIndex(counts[i])] * (c.scale||1) * this.bet * this.mult) });
+    const taken = {};
+    for(let s=0;s<sy.length;s++){
+      if(s === wild || s === scat || !sy[s].pay) continue;
+      const seen = {};
+      for(let r0=0;r0<rows;r0++) for(let k0=0;k0<cols;k0++){
+        const seedKey = r0 + ',' + k0;
+        if(this.grid[r0][k0] !== s || seen[seedKey] || taken[seedKey]) continue;
+        seen[seedKey] = true;
+        const q = [[r0,k0]], cells = [];
+        while(q.length){
+          const p = q.pop(), pr = p[0], pk = p[1];
+          if(taken[pr + ',' + pk]) continue;
+          cells.push(p);
+          // الجيران: فوق/تحت/يمين/شمال + الأقطار (diag !== false)
+          const nb = (c.diag === false)
+            ? [[pr-1,pk],[pr+1,pk],[pr,pk-1],[pr,pk+1]]
+            : [[pr-1,pk],[pr+1,pk],[pr,pk-1],[pr,pk+1],[pr-1,pk-1],[pr-1,pk+1],[pr+1,pk-1],[pr+1,pk+1]];
+          for(let j=0;j<nb.length;j++){
+            const nr = nb[j][0], nk = nb[j][1];
+            if(nr < 0 || nr >= rows || nk < 0 || nk >= cols) continue;
+            const key = nr + ',' + nk;
+            if(seen[key] || taken[key]) continue;
+            const v = this.grid[nr][nk];
+            if(v !== s && v !== wild) continue;
+            seen[key] = true;
+            q.push([nr,nk]);
+          }
+        }
+        if(cells.length < c.minMatch) continue;
+        let real = 0;
+        for(let j=0;j<cells.length;j++) if(this.grid[cells[j][0]][cells[j][1]] === s) real++;
+        if(real < 1) continue;                        // وايلد لوحده مش تجمّع
+        const pay = sy[s].pay[this.payIndex(cells.length)] * (c.scale||1) * this.bet * this.mult;
+        if(!(pay > 0)) continue;
+        for(let j=0;j<cells.length;j++) taken[cells[j][0] + ',' + cells[j][1]] = true;
+        wins.push({ sym:s, count:cells.length, base:real, wild:cells.length-real,
+                    pay:Math.round(pay), cells:cells });
       }
     }
     // السكاتر
@@ -1949,20 +2107,56 @@ const Cluster = {
     return { wins:wins, bonus:bonus, wild:wild, scat:scat, scatters:scatters, wilds:wilds };
   },
 
-  winCellsOf: function(wins, wild){
-    const c = this.cfg, set = {};
+  winCellsOf: function(wins){
+    // الخانات الملوّنة = خانات التجمّعات الفايزة نفسها
+    const set = {};
     for(let w=0;w<wins.length;w++){
-      const sym = wins[w].sym;
-      for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
-        const s = this.grid[r][k];
-        if(s === sym) set[r+','+k] = true;
-      }
-    }
-    // الوايلد اللي شارك في الفوز
-    if(wild >= 0 && wins.length){
-      for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++) if(this.grid[r][k] === wild) set[r+','+k] = true;
+      const cs = wins[w].cells || [];
+      for(let j=0;j<cs.length;j++) set[cs[j][0] + ',' + cs[j][1]] = true;
     }
     return set;
+  },
+
+  /* ---------- بونص زيوس: صواعق بتحوّل خانات لوايلد ---------- */
+  strikeWilds: function(n){
+    const c = this.cfg;
+    let wild = -1;
+    for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].wild) wild = i;
+    if(wild < 0) return;
+    for(let i=0;i<n;i++){
+      const r = Math.floor(Math.random() * c.rows);
+      const k = Math.floor(Math.random() * c.cols);
+      if(this.sticky[r + ',' + k]) continue;
+      this.grid[r][k] = wild;
+      this.struck[r + ',' + k] = true;
+      this.off[r][k] = -this.ch;
+    }
+  },
+
+  /* ---------- عاصفة ست: إعادة خلط + كلاستر مضمون ---------- */
+  sandstorm: function(){
+    const c = this.cfg;
+    for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
+      this.grid[r][k] = this.pick();
+      this.off[r][k] = -this.ch * (1 + Math.random());
+    }
+    // كلاستر مضمون متوصّل: ١٠ خانات من نفس الرمز ملزوقين فوق/تحت/يمين/شمال
+    const paySyms = [];
+    for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].pay) paySyms.push(i);
+    const sym = paySyms[Math.floor(Math.random() * paySyms.length)];
+    const blob = {}, list = [];
+    let br = Math.floor(Math.random() * c.rows), bk = Math.floor(Math.random() * c.cols);
+    blob[br + ',' + bk] = true; list.push([br,bk]);
+    let guard = 0;
+    while(list.length < 10 && guard++ < 600){
+      const p = list[Math.floor(Math.random() * list.length)];
+      const nb = [[p[0]-1,p[1]],[p[0]+1,p[1]],[p[0],p[1]-1],[p[0],p[1]+1]];
+      const n = nb[Math.floor(Math.random() * 4)];
+      if(n[0] < 0 || n[0] >= c.rows || n[1] < 0 || n[1] >= c.cols) continue;
+      if(blob[n[0] + ',' + n[1]]) continue;
+      blob[n[0] + ',' + n[1]] = true; list.push(n);
+    }
+    for(let i=0;i<list.length;i++) this.grid[list[i][0]][list[i][1]] = sym;
   },
 
   /* ---------- الحالة ---------- */
@@ -1986,48 +2180,95 @@ const Cluster = {
   },
 
   afterDrop: function(){
+    // سقف الكاسكيد: بعد ١٢ كاسكيد اللفة تخلص مهما حصل
+    if(this.cascade >= MAX_CASCADE){ this.finishSpin(); return; }
     const res = this.evaluate();
     if(res.wins.length){
-      this.winSet = this.winCellsOf(res.wins, res.wild);
+      this.winSet = this.winCellsOf(res.wins);
       const add = res.wins.reduce(function(a,w){ return a + w.pay; }, 0);
-      this.spinWin += add;
-      if(this.spinWin > (Save.d.best || 0)){ Save.d.best = this.spinWin; }
       this.lastLines = this.lastLines.concat(res.wins);
+      // الإجمالي مصدره الشرايب نفسها، ونفس الرقم هو اللي بيتحاسب عليه الرصيد
+      this.spinWin = this.totalWin();
+      if(this.spinWin > (Save.d.best || 0)){ Save.d.best = this.spinWin; }
       Save.addCoins(add);
       Save.flush();
+      const b = this.cfg.bonus || {};
+      if(b.type === 'rage' && this.rageSpins === 0){
+        this.rage = Math.min(b.need, this.rage + b.gain);
+      }
       this.state = 'flash';
       this.timer = 0.55;
       this.syncUI();
       if(this.onWin) this.onWin(this.spinWin, this.lastLines);
       return;
     }
-    if(res.bonus && this.free === 0){
-      this.free = res.bonus.spins;
-      this.mult = res.bonus.mult || 1;
+    // إعادة تحفيز زيوس: عدد سكاتر أقل جوه اللفات المجانية
+    const bz = this.cfg.bonus || {};
+    const rNeed = bz.retrigger || this.cfg.free.trigger;
+    // إعادة التحفيز: ٣ سكاتر بفرصة، و٤+ مضمونة — عشان الترقية تيجي كل ٣-٥ جولات
+    const rChance = (res.scatters > rNeed) ? 1 : (bz.retriggerChance === undefined ? 1 : bz.retriggerChance);
+    if(this.free > 0 && bz.type === 'zeus' && res.scatters >= rNeed && Math.random() < rChance){
+      this.free += this.cfg.free.spins;
+      this.multIdx = Math.min(this.multIdx + 1, (bz.mults || [3]).length - 1);
       this.state = 'idle';
       this.syncUI();
-      if(this.onFree) this.onFree(this.free);
+      if(this.onFree) this.onFree(this.free, true);
       return;
     }
+    if(res.bonus){
+      const b = this.cfg.bonus || {};
+      if(this.free > 0 && b.type === 'zeus'){
+        // إعادة تحفيز: لفات زيادة والمضاعف بيطلع
+        this.free += res.bonus.spins;
+        this.multIdx = Math.min(this.multIdx + 1, (b.mults || [3]).length - 1);
+        this.state = 'idle';
+        this.syncUI();
+        if(this.onFree) this.onFree(this.free, true);
+        return;
+      }
+      if(this.free === 0){
+        this.free = res.bonus.spins;
+        this.mult = (b.type === 'zeus') ? b.mults[0] : (res.bonus.mult || 1);
+        this.multIdx = 0;
+        if(b.type === 'hades'){ this.marks = {}; this.sticky = {}; }
+        this.state = 'idle';
+        this.syncUI();
+        if(this.onFree) this.onFree(this.free);
+        return;
+      }
+    }
+    this.finishSpin();
+  },
+
+  finishSpin: function(){
     this.state = 'idle';
-    this.mult = 1;
+    const bb = this.cfg.bonus || {};
+    // الشريط بيرجع صفر بعد ما لفات الغضب تخلص، مش أول ما يتملى
+    if(bb.type === 'rage' && this.rageFired && this.rageSpins === 0){ this.rage = 0; this.rageFired = false; }
+    if(this.free > 0 && bb.type === 'zeus') this.mult = bb.mults[Math.min(this.multIdx, bb.mults.length-1)];
+    else if(this.free > 0) this.mult = this.cfg.free.mult || 1;
+    else this.mult = 1;
+    if(this.free === 0){ this.marks = {}; this.sticky = {}; this.multIdx = 0; }
     this.syncUI();
     if(this.onDone) this.onDone(this.spinWin);
   },
 
   clearWinners: function(){
-    const c = this.cfg;
+    const c = this.cfg, b = c.bonus || {};
     this.cascade++;
-    if(c.rage && this.cascade >= c.rage.need && this.rageLeft === 0){
-      this.rageLeft = c.rage.spins;
-      this.syncUI();
-    }
-    if(c.storm && this.cascade % c.storm.every === 0){
-      const row = Math.floor(Math.random() * c.rows);
-      for(let k=0;k<c.cols;k++) this.grid[row][k] = -1;
+    // لهيب هاديس: كل خانة فايزة بتاخد علامة نار، و٣ علامات = وايلد ثابت
+    if(b.type === 'hades' && this.free > 0){
+      const cap = b.stickyMax || 4;            // سقف الوايلد الثابت
+      for(const key in this.winSet){
+        if(this.sticky[key]) continue;
+        if(Object.keys(this.sticky).length >= cap) break;
+        this.marks[key] = Math.min(b.marks, (this.marks[key] || 0) + 1);
+        if(this.marks[key] >= b.marks) this.sticky[key] = true;
+      }
     }
     for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
-      if(this.winSet[r+','+k]) this.grid[r][k] = -1;
+      const key = r + ',' + k;
+      if(this.winSet[key] && !this.sticky[key]) this.grid[r][k] = -1;
     }
     this.winSet = {};
     // نزول + تعبئة
@@ -2050,6 +2291,16 @@ const Cluster = {
       for(let r=write;r>=0;r--){
         this.off[r][k] = -(n - i) * this.ch - 6;
         i++;
+      }
+    }
+    // الوايلد الثابت بيرجع مكانه
+    let wildIdx = -1;
+    for(let i2=0;i2<c.symbols.length;i2++) if(c.symbols[i2].wild) wildIdx = i2;
+    if(wildIdx >= 0){
+      for(const key in this.sticky){
+        const p = key.split(',');
+        this.grid[Number(p[0])][Number(p[1])] = wildIdx;
+        this.off[Number(p[0])][Number(p[1])] = 0;
       }
     }
     // مضاعف الكاسكيد
@@ -2092,6 +2343,31 @@ const Cluster = {
           Gl.rr(ctx, x+1.5, y+1.5, cw-3, ch-3, Math.min(cw,ch)*0.14);
           ctx.strokeStyle = c.colors.win; ctx.lineWidth = Math.max(2, cw*0.05); ctx.stroke();
         }
+        const key = r + ',' + k;
+        if(this.sticky[key]){
+          Gl.rr(ctx, x+1.5, y+1.5, cw-3, ch-3, Math.min(cw,ch)*0.14);
+          ctx.strokeStyle = '#FF6B2C'; ctx.lineWidth = Math.max(2, cw*0.055); ctx.stroke();
+        } else if(this.marks[key]){
+          const m = Math.min(3, this.marks[key]);
+          const u2 = Math.min(cw, ch) * 0.30;
+          ctx.save();
+          ctx.translate(x + cw - u2*1.05, y + ch - u2*1.05);
+          Gl.draw(ctx, u2, { shape:'flame', m:'#FF6B2C', d:'#7a1f0a', a:'#FFD76A' });
+          ctx.restore();
+          if(m > 1){
+            ctx.fillStyle = '#FFD76A';
+            ctx.font = '800 ' + Math.round(u2*0.62) + 'px system-ui,sans-serif';
+            ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+            ctx.fillText(ar(m), x + cw - 4, y + 3);
+          }
+        }
+        if(this.struck[key]){
+          const u3 = Math.min(cw, ch) * 0.26;
+          ctx.save();
+          ctx.translate(x + 4, y + 4);
+          Gl.draw(ctx, u3, { shape:'bolt', m:'#FFE066', d:'#7a5410' });
+          ctx.restore();
+        }
       }
     }
     // إطار
@@ -2109,13 +2385,28 @@ const Cluster = {
     const free = this.free > 0;
     byId('c-free').classList.toggle('hidden', !free);
     if(free) byId('c-free-n').textContent = ar(this.free);
-    byId('c-win-n').textContent = this.spinWin > 0 ? arNum(this.spinWin) : 'صفر';
-    byId('c-win').classList.toggle('won', this.spinWin > 0);
+    const total = this.totalWin();
+    byId('c-win-n').textContent = total > 0 ? arNum(total) : 'صفر';
+    byId('c-win').classList.toggle('won', total > 0);
+    const b = c.bonus || {};
+    const rageBox = byId('c-rage');
+    if(rageBox){
+      rageBox.classList.toggle('hidden', b.type !== 'rage');
+      if(b.type === 'rage'){
+        byId('c-rage-fill').style.width = Math.min(100, (this.rage / b.need) * 100) + '%';
+        byId('c-rage-txt').textContent = this.rageSpins > 0
+          ? 'غضب شغال x' + ar(b.mult) + ' · فاضل ' + ar(this.rageSpins)
+          : 'غضب ' + ar(Math.round(this.rage)) + '٪';
+      }
+    }
     const st = byId('c-status');
     if(this.state === 'idle'){
-      st.textContent = free ? 'لفات مجانية · فاضل ' + ar(this.free) : (this.rageLeft > 0 ? 'RAGE · مضاعف x' + ar(c.rage.mult) : 'دوس لف');
+      if(this.rageSpins > 0) st.textContent = 'RAGE · مضاعف x' + ar(b.mult) + ' · فاضل ' + ar(this.rageSpins);
+      else if(free) st.textContent = (b.type === 'zeus' ? 'لفات مجانية x' + ar(this.mult) + ' · فاضل ' + ar(this.free) : 'لفات مجانية · فاضل ' + ar(this.free));
+      else if(b.type === 'storm' && this.spinCount % b.every === b.every - 1) st.textContent = 'العاصفة جاية اللفة اللي بعدها';
+      else st.textContent = 'دوس لف';
     } else if(this.state === 'flash' || this.state === 'drop'){
-      st.textContent = 'كاسكيد ' + ar(this.cascade + 1) + ' · مضاعف x' + ar(this.mult);
+      st.textContent = (this.stormNext ? 'عاصفة! · ' : '') + 'كاسكيد ' + ar(this.cascade + 1) + ' · مضاعف x' + ar(this.mult);
     }
     // سلّم المضاعف
     const lad = c.ladder || [1];
@@ -2168,9 +2459,9 @@ const Cluster = {
       html += '<span class="wl"><span class="nm">+' + ar(rest.length) + ' كاسكيد</span>' +
               '<span class="mu">=</span><em>' + arNum(restSum) + '</em></span>';
     }
-    if(this.spinWin > 0){
+    if(total > 0){
       html += '<span class="wl tot"><span class="nm">الإجمالي</span>' +
-              '<span class="mu">=</span><em>' + arNum(this.spinWin) + '</em></span>';
+              '<span class="mu">=</span><em>' + arNum(total) + '</em></span>';
     }
     byId('c-lines').innerHTML = html;
   },
@@ -2188,6 +2479,208 @@ const Cluster = {
   maxBet: function(){
     this.bet = this.cfg.bets[this.cfg.bets.length-1];
     this.syncUI();
+  }
+};
+
+/* ===================================================================
+   بونصات الماكينات: صندوق السمك (اختيار) والعجلة (لفة).
+   كله SVG و CSS — مفيش صور ولا حروف رموز.
+   =================================================================== */
+const Bonus = {
+  open: false, kind: null, done: null, total: 0, bet: 100, scale: 1,
+  pickLeft: 0, bootAt: -1, picked: {}, wheelSpins: 0, spinning: false,
+
+  /* ---------- صندوق السمك ---------- */
+  openPick: function(opt){
+    this.open = true; this.kind = 'pick';
+    this.done = opt.onDone; this.bet = opt.bet; this.scale = opt.scale || 1;
+    this.total = 0; this.picked = {}; this.pickLeft = 6;
+    this.bootAt = 1 + Math.floor(Math.random() * 9);   // من ١ لـ٩ من ١٢
+    const box = byId('bonus-body');
+    byId('bonus-title').textContent = 'صندوق السمك';
+    byId('bonus-sub').textContent = '٦ اختيارات من ١٢ — كل سمكة تاخد اللي فيها، والجزمة لو طلعت بتخلّص الجولة';
+    let html = '<div class="pk-grid">';
+    for(let i=0;i<12;i++){
+      html += '<button class="pk" data-i="' + i + '">' +
+        '<svg viewBox="0 0 64 48" class="pk-fish" aria-hidden="true">' +
+          '<path d="M8 24 C16 10 40 10 50 24 C40 38 16 38 8 24 Z" fill="#4FE0C0" stroke="#0d4a68" stroke-width="2"/>' +
+          '<path d="M50 24 L62 14 L62 34 Z" fill="#2aa88f" stroke="#0d4a68" stroke-width="2"/>' +
+          '<circle cx="20" cy="21" r="2.6" fill="#0d4a68"/>' +
+        '</svg>' +
+        '<span class="pk-v"></span></button>';
+    }
+    html += '</div><div class="pk-foot"><span>مجموعك <b id="pk-total">صفر</b></span>' +
+            '<span>فاضل <b id="pk-left">' + ar(this.pickLeft) + '</b> اختيار</span></div>';
+    box.innerHTML = html;
+    byId('bonus-sheet').classList.remove('hidden');
+    byId('bonus-sheet').classList.add('pick-mode');
+    const self = this;
+    const tiles = box.querySelectorAll('.pk');
+    for(let i=0;i<tiles.length;i++){
+      tiles[i].addEventListener('click', function(){ self.tap(Number(this.getAttribute('data-i'))); });
+    }
+    Sfx.init(); Sfx.resume(); Sfx.special();
+  },
+
+  tap: function(i){
+    if(!this.open || this.kind !== 'pick' || this.picked[i] || this.pickLeft <= 0) return;
+    const el = document.querySelector('.pk[data-i="' + i + '"]');
+    this.picked[i] = true;
+    if(i === this.bootAt){
+      el.classList.add('boot');
+      el.innerHTML = '<svg viewBox="0 0 64 48" class="pk-fish" aria-hidden="true">' +
+        '<path d="M14 30 L14 14 L44 14 C52 14 56 20 56 26 L56 30 Z" fill="#8a6a3a" stroke="#3a2a12" stroke-width="2"/>' +
+        '<path d="M14 30 L56 30 L56 36 L20 36 Z" fill="#5a4422" stroke="#3a2a12" stroke-width="2"/>' +
+        '</svg><span class="pk-v">خلصت!</span>';
+      Sfx.tone(140, 0.3, 'sawtooth', 0.12, 0);
+      this.pickLeft = 0;
+      setTimeout(function(){ Bonus.finishPick(); }, 700);
+      return;
+    }
+    const mult = [0.4, 0.6, 1, 1.5, 2.5, 4][Math.floor(Math.random() * 6)];
+    const val = Math.max(1, Math.round(mult * this.bet * this.scale / 10));
+    this.total += val;
+    this.pickLeft--;
+    el.classList.add('got');
+    el.querySelector('.pk-v').textContent = arNum(val);
+    byId('pk-total').textContent = arNum(this.total);
+    byId('pk-left').textContent = ar(this.pickLeft);
+    // الكسب بيتقيد مع كل دوسة، والجامب فوق بيتحرك معاها
+    Save.addCoins(val);
+    App.refresh();   // الجامب فوق بيتحرك مع كل دوسة
+    Sfx.coin();
+    if(this.pickLeft <= 0) setTimeout(function(){ Bonus.finishPick(); }, 600);
+  },
+
+  finishPick: function(){
+    if(!this.open) return;
+    this.showResult(this.total, 'صندوق السمك', function(){ Bonus.close(); });
+  },
+
+  /* ---------- العجلة ---------- */
+  WHEEL: [
+    { t:'١٠٠', m:0.5 }, { t:'٢٥٠', m:1.2 }, { t:'لفة تانية', extra:true },
+    { t:'٥٠٠', m:2.5 }, { t:'١٠٠', m:0.5 }, { t:'جاكبوت', m:10 },
+    { t:'١٠٠٠', m:5 }, { t:'٢٥٠', m:1.2 }
+  ],
+
+  openWheel: function(opt){
+    this.open = true; this.kind = 'wheel';
+    this.done = opt.onDone; this.bet = opt.bet; this.scale = opt.scale || 1;
+    this.total = 0; this.wheelSpins = 0; this.spinning = false;
+    byId('bonus-title').textContent = 'عجلة النيل';
+    byId('bonus-sub').textContent = 'دوس على العجلة ولفها';
+    const N = this.WHEEL.length, R = 110, cx = 120, cy = 120;
+    const cols = ['#F2C24A','#1E4FA8','#E8C88A','#c9922a','#3fae6a','#a8503a','#c9922a','#1E4FA8'];
+    let paths = '';
+    for(let i=0;i<N;i++){
+      const a0 = (i / N) * Math.PI * 2 - Math.PI/2;
+      const a1 = ((i+1) / N) * Math.PI * 2 - Math.PI/2;
+      const x0 = cx + Math.cos(a0)*R, y0 = cy + Math.sin(a0)*R;
+      const x1 = cx + Math.cos(a1)*R, y1 = cy + Math.sin(a1)*R;
+      paths += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(1) + ' ' + y0.toFixed(1) +
+        ' A' + R + ' ' + R + ' 0 0 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Z" fill="' + cols[i] + '" stroke="#3a2410" stroke-width="1.5"/>';
+      const am = (a0 + a1) / 2;
+      const tx = cx + Math.cos(am) * (R*0.66), ty = cy + Math.sin(am) * (R*0.66);
+      paths += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" fill="#1a1206" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="middle" transform="rotate(' + (am*180/Math.PI + 90).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')">' + this.WHEEL[i].t + '</text>';
+    }
+    byId('bonus-body').innerHTML =
+      '<div class="wh-wrap">' +
+        '<div class="wh-needle"></div>' +
+        '<svg class="wh" id="wh-svg" viewBox="0 0 240 240" aria-hidden="true">' +
+          '<circle cx="120" cy="120" r="116" fill="#2a1a0c" stroke="#F2C24A" stroke-width="4"/>' +
+          '<g id="wh-rot">' + paths + '</g>' +
+          '<circle cx="120" cy="120" r="16" fill="#F2C24A" stroke="#7a5410" stroke-width="3"/>' +
+          '<path d="M120 4 L132 26 L108 26 Z" fill="#FFD35C" stroke="#7a5410" stroke-width="2"/>' +
+        '</svg>' +
+        '<button class="wh-btn" id="wh-spin">لف العجلة</button>' +
+        '<div class="wh-tot">مجموعك <b id="wh-total">صفر</b></div>' +
+      '</div>';
+    byId('bonus-sheet').classList.remove('hidden');
+    byId('bonus-sheet').classList.remove('pick-mode');
+    const self = this;
+    byId('wh-spin').addEventListener('click', function(){ self.spinWheel(); });
+    Sfx.init(); Sfx.resume(); Sfx.special();
+  },
+
+  spinWheel: function(){
+    if(!this.open || this.kind !== 'wheel' || this.spinning) return;
+    if(this.wheelSpins >= 3){ this.finishWheel(); return; }
+    this.spinning = true; this.wheelSpins++;
+    const N = this.WHEEL.length;
+    const idx = Math.floor(Math.random() * N);
+    const seg = 360 / N;
+    const turns = 4 + this.wheelSpins;
+    const target = 360 * turns + (360 - idx * seg - seg/2);
+    const rot = byId('wh-rot');
+    rot.style.transition = 'transform 2.4s cubic-bezier(.15,.85,.12,1)';
+    rot.style.transformOrigin = '120px 120px';
+    rot.style.transform = 'rotate(' + target + 'deg)';
+    Sfx.tone(300, 1.8, 'triangle', 0.06, 0, 900);
+    const self = this;
+    setTimeout(function(){
+      self.spinning = false;
+      const w = self.WHEEL[idx];
+      if(w.extra){
+        if(self.wheelSpins >= 3){
+          const v2 = Math.max(1, Math.round(0.8 * self.bet * self.scale / 10));
+          self.total += v2;
+          byId('wh-total').textContent = arNum(self.total);
+          Save.addCoins(v2);
+          App.refresh();   // الجامب فوق بيتحرك مع كل دوسة
+          byId('bonus-sub').textContent = 'لفة إضافية · ' + arNum(v2);
+          Sfx.coin();
+          setTimeout(function(){ self.finishWheel(); }, 700);
+          return;
+        }
+        byId('bonus-sub').textContent = 'لفة إضافية!';
+        Sfx.coin();
+        return;
+      }
+      const val = Math.max(1, Math.round(w.m * self.bet * self.scale / 10));
+      self.total += val;
+      byId('wh-total').textContent = arNum(self.total);
+      Save.addCoins(val);
+      App.refresh();   // الجامب فوق بيتحرك مع كل دوسة
+      byId('bonus-sub').textContent = w.t === 'جاكبوت' ? 'جاكبوت!' : 'طلع ' + arNum(val) + ' كوين';
+      Sfx.coin();
+      if(self.wheelSpins >= 3){
+        setTimeout(function(){ self.finishWheel(); }, 700);
+      }
+    }, 2500);
+  },
+
+  finishWheel: function(){
+    if(!this.open) return;
+    this.showResult(this.total, 'عجلة النيل', function(){ Bonus.close(); });
+  },
+
+  /* ---------- شاشة النتيجة ---------- */
+  showResult: function(amount, title, cb){
+    const box = byId('bonus-body');
+    box.innerHTML = '<div class="res">' +
+      '<div class="res-t">' + title + '</div>' +
+      '<div class="res-n">' + arNum(amount) + '</div>' +
+      '<div class="res-s">كوينز جوه اللعبة</div>' +
+      '<button class="res-btn" id="res-ok">استلم</button></div>';
+    byId('bonus-sub').textContent = '';
+    const self = this;
+    byId('res-ok').addEventListener('click', function(){
+      // الكسب اتقيد مع كل دوسة/لفة، فالاستلام بيقفل الشاشة بس
+      Save.flush();
+      Sfx.special();
+      cb();
+    });
+    Sfx.win();
+  },
+
+  close: function(){
+    this.open = false;
+    byId('bonus-sheet').classList.add('hidden');
+    byId('bonus-body').innerHTML = '';
+    const d = this.done; this.done = null;
+    App.refresh();
+    if(d) d();
   }
 };
 
@@ -2260,8 +2753,9 @@ const PaySheet = {
     for(let i=0;i<sy.length;i++) if(sy[i].pay) order.push(i);
     order.sort(function(a,b){ return payOf(b, lines ? 5 : 15) - payOf(a, lines ? 5 : 15); });
 
-    const heads = lines ? ['٣','٤','٥'] : ['٨','١٠','١٢','١٥+'];
-    const counts = lines ? [3,4,5] : [8,10,12,15];
+    const mm = c.minMatch || 8;
+    const heads = lines ? ['٣','٤','٥'] : [ar(mm),'١٠','١٢','١٥+'];
+    const counts = lines ? [3,4,5] : [mm,10,12,15];
 
     let html = '<div class="pr head"><span></span><span class="pr-n">الرمز</span>' +
       heads.map(function(h){ return '<b>' + h + '</b>'; }).join('') + '</div>';
@@ -2698,9 +3192,12 @@ const App = {
       html += '<span class="wl"><span class="nm">+' + ar(rest.length) + ' خط</span>' +
               '<span class="mu">=</span><em>' + arNum(restSum) + '</em></span>';
     }
-    if(Slots.win > 0){
+    // الإجمالي = مجموع الشرايب المعروضة نفسها، وأي اختلاف بياخد المجموع
+    const tot = sumPays(all);
+    if(tot !== Slots.win){ winMismatch('lines', Slots.win, tot); Slots.win = tot; }
+    if(tot > 0){
       html += '<span class="wl tot"><span class="nm">الإجمالي</span>' +
-              '<span class="mu">=</span><em>' + arNum(Slots.win) + '</em></span>';
+              '<span class="mu">=</span><em>' + arNum(tot) + '</em></span>';
     }
     byId('m-lines').innerHTML = html;
   },
