@@ -90,47 +90,63 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .node.current::after{content:"";position:absolute;inset:-4px;border-radius:14px;border:1px solid var(--gold);opacity:.5}
 
 /* ---------- HUD ---------- */
-#screen-play{padding:calc(var(--safe-t) + 8px) 10px calc(var(--safe-b) + 8px)}
-#hud{display:flex;flex-direction:column;gap:8px;padding:2px 2px 8px}
+#screen-m3{
+  justify-content:flex-start;
+  padding:calc(var(--safe-t) + 10px) 10px calc(var(--safe-b) + 10px);
+}
+#screen-m3 .gap{flex:1 1 auto;min-height:16px}
+#hud{display:flex;flex-direction:column;gap:10px;flex:0 0 auto;padding:2px 2px 0}
 .hud-row1{display:flex;align-items:center;gap:8px}
-.hud-row2{display:flex;align-items:stretch;gap:8px}
 .icon-btn{
-  width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:grid;place-items:center;
+  width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;
   background:var(--panel-2);border:1px solid var(--line);
   box-shadow:0 2px 0 var(--shadow);
 }
 .icon-btn:active{transform:translateY(2px);box-shadow:none}
-.icon-btn svg{width:18px;height:18px;color:var(--gold)}
+.icon-btn svg{width:19px;height:19px;color:var(--gold)}
 .lvl-chip{
-  display:flex;align-items:baseline;gap:.4em;padding:.3em .7em;border-radius:10px;
+  display:flex;align-items:baseline;gap:.45em;padding:.36em .8em;border-radius:10px;
   background:var(--panel);border:1px solid var(--line);
 }
-.lvl-chip .lbl{font-size:.66rem;color:var(--dim)}
-.lvl-chip b{font-size:1rem;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.lvl-chip .lbl{font-size:.68rem;color:var(--dim)}
+.lvl-chip b{font-size:1.05rem;color:var(--gold-l);font-variant-numeric:tabular-nums}
 .hud-row1 .wallet{margin-inline-start:auto}
-.goal-card{
-  flex:1;display:flex;align-items:center;gap:8px;min-width:0;
-  padding:7px 9px;border-radius:12px;
-  background:var(--panel);border:1px solid var(--line);
+
+.hud-chips{display:flex;gap:10px}
+.chip{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:12px 8px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
 }
-.goal-ico{width:30px;height:30px;flex:0 0 30px;border-radius:7px;overflow:hidden;background:#0b2318;border:1px solid #245b41;display:grid;place-items:center}
+.chip span{font-size:.7rem;color:var(--dim)}
+.chip b{font-size:1.72rem;line-height:1.1;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.chip.low{border-color:var(--danger)}
+.chip.low b{color:#ff8a6b}
+
+.goal-row{display:flex;align-items:center;gap:9px}
+.goal-ico{width:32px;height:32px;flex:0 0 32px;border-radius:8px;overflow:hidden;
+  background:#0b2318;border:1px solid #245b41;display:grid;place-items:center}
 .goal-ico canvas{width:100%;height:100%;display:block}
-.goal-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.goal-txt>span{font-size:.74rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:6px;border-radius:3px;background:#0d0818;border:1px solid #2a1f3d;overflow:hidden}
-.bar>i{display:block;height:100%;width:0%;background:var(--gold);transition:width .28s ease-out}
-.moves-card,.score-card{
-  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:6px 10px;border-radius:12px;min-width:58px;
-  background:var(--panel);border:1px solid var(--line);
+.goal-bar{position:relative;flex:1;height:32px;border-radius:8px;background:#120c1e;
+  border:1px solid var(--line);overflow:hidden}
+.goal-bar>i{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0%;
+  background:var(--gold);transition:width .3s ease-out}
+.goal-bar>span{position:absolute;inset:0;display:grid;place-items:center;
+  font-size:.8rem;font-weight:800;color:#fff8e6;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+
+#boosters{display:flex;gap:9px;flex:0 0 auto;padding:0 2px}
+.boost-card{
+  flex:1;min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border-radius:12px;background:var(--panel-2);border:1px solid var(--gold-d);
+  box-shadow:0 3px 0 var(--shadow);
 }
-.moves-card .lbl,.score-card .lbl{font-size:.62rem;color:var(--dim)}
-.moves-card b,.score-card b{font-size:1.1rem;line-height:1.15;color:var(--gold-l);font-variant-numeric:tabular-nums}
-.moves-card.low{border-color:var(--danger)}
-.moves-card.low b{color:#ff8a6b}
+.boost-card:active{transform:translateY(2px);box-shadow:none}
+.boost-card b{font-size:.88rem;color:var(--gold-l)}
+.boost-card span{font-size:.68rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.boost-card.off{background:var(--panel);border-color:var(--line)}
+.boost-card.off b{color:#6f6386}
 
 /* ---------- الطاولة ---------- */
-#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#stage{flex:0 0 auto;display:flex;align-items:center;justify-content:center;position:relative;margin-top:20px}
 #board-wrap{position:relative;line-height:0}
 #board{display:block;border-radius:14px;touch-action:none}
 #board-wrap.shake{animation:shake .3s steps(4) 1}
@@ -162,7 +178,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   60%{opacity:1;transform:translate(-50%,-50%) scale(1)}
   100%{opacity:0;transform:translate(-50%,-85%) scale(1)}
 }
-#dock{display:flex;gap:8px;justify-content:center;padding:10px 0 2px}
+#dock{display:flex;gap:9px;justify-content:center;flex:0 0 auto}
 .dock-btn{
   display:inline-flex;align-items:center;gap:6px;padding:.5em 1em;border-radius:10px;
   font-size:.8rem;font-weight:700;color:var(--ink);
@@ -211,6 +227,21 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   white-space:nowrap;box-shadow:0 3px 0 var(--shadow);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-height:660px){
+  #hud{gap:7px}
+  .hud-chips{gap:8px}
+  .chip{padding:6px 6px}
+  .chip b{font-size:1.28rem}
+  .goal-bar{height:27px}
+  .goal-ico{width:27px;height:27px;flex:0 0 27px}
+  .goal-bar>span{font-size:.74rem}
+  .boost-card{min-height:54px}
+  .boost-card b{font-size:.8rem}
+  .icon-btn{width:34px;height:34px;flex:0 0 34px}
+  .lvl-chip{padding:.28em .65em}
+  .lvl-chip b{font-size:.95rem}
+}
 
 /* ============ الرئيسية + الألعاب الصغيرة (flat) ============ */
 .hub-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:calc(var(--safe-t) + 14px) 14px 12px}
@@ -381,13 +412,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         <div class="lvl-chip"><span class="lbl">المستوى</span><b id="hud-level">١</b></div>
         <div class="wallet small"><span class="coin-ico"></span><span id="hud-coins">٠</span></div>
       </div>
-      <div class="hud-row2">
-        <div class="goal-card">
-          <div class="goal-ico" id="goal-ico"></div>
-          <div class="goal-txt"><span id="goal-label">—</span><div class="bar"><i id="goal-bar"></i></div></div>
-        </div>
-        <div class="moves-card" id="moves-card"><span class="lbl">الحركات</span><b id="hud-moves">٠</b></div>
-        <div class="score-card"><span class="lbl">النقط</span><b id="hud-score">٠</b></div>
+      <div class="hud-chips">
+        <div class="chip"><span>النقط</span><b id="hud-score">٠</b></div>
+        <div class="chip" id="moves-chip"><span>الحركات</span><b id="hud-moves">٠</b></div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-ico" id="goal-ico"></div>
+        <div class="goal-bar"><i id="goal-bar"></i><span id="goal-label">—</span></div>
       </div>
     </header>
     <main id="stage">
@@ -397,11 +428,20 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         <div id="combo" class="combo"></div>
       </div>
     </main>
-    <footer id="dock">
-      <button class="dock-btn" id="btn-sound"><svg><use href="#i-sound"/></svg><span>الصوت</span></button>
-      <button class="dock-btn" id="btn-hint"><svg><use href="#i-bulb"/></svg><span>تلميح</span></button>
-      <button class="dock-btn" id="btn-extra"><span id="extra-label">+٥ حركات</span></button>
+    <div class="gap"></div>
+    <footer id="boosters">
+      <button class="boost-card" id="boost-moves">
+        <b>+٥ حركات</b><span id="boost-moves-count">٠</span>
+      </button>
+      <button class="boost-card" id="boost-hint">
+        <b>تلميح</b><span>مجاني</span>
+      </button>
     </footer>
+    <div class="gap"></div>
+    <div id="dock">
+      <button class="dock-btn" id="btn-sound"><svg><use href="#i-sound"/></svg><span>الصوت</span></button>
+      <button class="dock-btn" id="btn-shop"><span>المتجر</span></button>
+    </div>
   </section>
 
   <!-- ============ ترتيب الكور ============ -->
@@ -1609,38 +1649,40 @@ function initRender(){
 }
 
 function resizeBoard(){
-  const stage = byId('stage');
-  const rect = stage.getBoundingClientRect();
-  let W = Math.floor(rect.width - 8);
-  let H = Math.floor(rect.height - 8);
-  if(W < 200) W = window.innerWidth - 16;
-  if(H < 200) H = Math.floor(Math.min(window.innerHeight * 0.66, 620));
-  W = Math.max(232, W);
-  H = Math.max(232, H);
-  let cell = Math.floor((Math.min(W, H) - 28) / COLS);
-  cell = Math.max(26, cell);
-  const gw = cell * COLS;
-  // الطاولة على قد الشبكة + حرف صغير، مش خلفية صفحة
-  W = gw + 28;
-  H = gw + 28;
-  const ox = 14;
-  const oy = 14;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const hud = byId('hud');
+  const boost = byId('boosters');
+  const dock = byId('dock');
+  const hudH = hud ? hud.offsetHeight : 170;
+  const boostH = boost ? boost.offsetHeight : 64;
+  const dockH = dock ? dock.offsetHeight : 44;
 
+  const screenPad = 20;   // حشو الشاشة فوق وتحت
+  const minGaps = 52;     // ٢٠ تحت الهيدر + فراغين × ١٦
+  const availH = window.innerHeight - hudH - boostH - dockH - screenPad - minGaps;
+  const availW = Math.min(window.innerWidth, 600) - 20;
+
+  const side = Math.min(availW, Math.max(availH, 190));
+  let cell = Math.floor((side - 28) / COLS);
+  cell = Math.max(22, Math.min(cell, 62));
+
+  const gw = cell * COLS;
+  const W = gw + 28;
+  const H = gw + 28;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   if(W === View.S && H === View.H && cell === View.cell && dpr === View.dpr) return;
 
   View.S = W;
   View.H = H;
   View.cell = cell;
   View.dpr = dpr;
-  View.ox = ox;
-  View.oy = oy;
+  View.ox = 14;
+  View.oy = 14;
   View.cv.style.width = W + 'px';
   View.cv.style.height = H + 'px';
   View.cv.width = Math.round(W * dpr);
   View.cv.height = Math.round(H * dpr);
   clearTileOps();
-  View.felt = buildFelt(W, H, cell, ox, oy);
+  View.felt = buildFelt(W, H, cell, View.ox, View.oy);
   View.ringSel = buildRing(cell, C.goldL, Math.max(2, cell * 0.055));
   View.ringHint = buildRing(cell, C.hint, Math.max(2, cell * 0.045));
 }
@@ -1784,20 +1826,22 @@ const SortGame = {
   layout: function(){
     const host = this.cv.parentElement;
     const rect = host.getBoundingClientRect();
-    let W = Math.max(272, Math.floor(rect.width - 6));
-    let H = Math.floor(rect.height - 6);
-    if(H < 240) H = 320;
+    const W = Math.max(272, Math.min(Math.floor(rect.width - 6), 560));
+    const H = Math.max(280, Math.floor(rect.height - 6));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const n = 6;
-    const gap = Math.max(5, W * 0.02);
-    const side = 6;
-    const tubeW = (W - side * 2 - gap * (n - 1)) / n;
-    const ballR = tubeW * 0.44;
+    const perRow = 3, rows = 2, rowGap = 16, pad = 14;
+    const availH = H - pad * 2 - rowGap;
+    const byH = availH / (rows * 8.58);
+    const byW = (W - pad * 2) / (perRow * 2.35 + (perRow - 1) * 0.55);
+    const ballR = Math.max(11, Math.min(byH, byW));
+
     const spacing = ballR * 1.92;
     const tubeH = spacing * 4 + ballR * 0.9;
-    H = Math.round(tubeH + 28);
-    const top = 14;
+    const tubeW = ballR * 2.35;
+    const gap = ballR * 0.55;
+    const totalW = perRow * tubeW + (perRow - 1) * gap;
+    const totalH = rows * tubeH + rowGap;
 
     this.W = W; this.H = H; this.dpr = dpr;
     this.cv.style.width = W + 'px';
@@ -1807,19 +1851,25 @@ const SortGame = {
 
     this.g = {
       gap: gap, tubeW: tubeW, ballR: ballR, spacing: spacing, tubeH: tubeH,
-      top: top, left: side
+      rowGap: rowGap, perRow: perRow,
+      left: Math.round((W - totalW) / 2),
+      top: Math.round((H - totalH) / 2)
     };
     this.table = buildTable(W, H);
   },
 
   tubeX: function(i){
     const g = this.g;
-    return g.left + i * (g.tubeW + g.gap);
+    return g.left + (i % g.perRow) * (g.tubeW + g.gap);
+  },
+  tubeTop: function(i){
+    const g = this.g;
+    return g.top + Math.floor(i / g.perRow) * (g.tubeH + g.rowGap);
   },
   tubeCX: function(i){ return this.tubeX(i) + this.g.tubeW / 2; },
-  ballCY: function(k){ // k = 0 من تحت
+  ballCY: function(k, i){
     const g = this.g;
-    return g.top + g.tubeH - g.ballR * 0.95 - k * g.spacing;
+    return this.tubeTop(i) + g.tubeH - g.ballR * 0.95 - k * g.spacing;
   },
 
   start: function(){
@@ -1841,7 +1891,6 @@ const SortGame = {
         return;
       }
     }
-    // خطة بديلة: توزيع عشوائي
     const CAP = 4, COLOURS = 5;
     const balls = [];
     for(let c=0;c<COLOURS;c++) for(let k=0;k<CAP;k++) balls.push({ c:c, pop:0 });
@@ -1854,7 +1903,6 @@ const SortGame = {
     this.tubes = tubes;
   },
 
-  // نبدأ محلول ونلعب حركات قانونية عشوائية — أي حالة نوصلها بتبقى قابلة للحل بالعكس
   walkFromSolved: function(){
     const CAP = 4, COLOURS = 5;
     const order = [0,1,2,3,4];
@@ -1988,7 +2036,7 @@ const SortGame = {
   },
 
   refreshHud: function(){
-    byId('sort-moves').textContent = ar(this.moves);
+    byId('sort-moves').textContent = this.moves === 0 ? 'صفر' : ar(this.moves);
     byId('sort-coins').textContent = ar(Save.d.coins);
     byId('sort-sub').textContent = this.sel < 0 ? 'اضغط أنبوبة وبعدين التانية' : 'اختار الأنبوبة اللي هتصب فيها';
   },
@@ -1999,7 +2047,9 @@ const SortGame = {
     for(let i=0;i<6;i++){
       const x0 = this.tubeX(i) - g.gap * 0.4;
       const x1 = this.tubeX(i) + g.tubeW + g.gap * 0.4;
-      if(cx >= x0 && cx <= x1) { this.tap(i); return; }
+      const y0 = this.tubeTop(i) - g.ballR * 2.2;
+      const y1 = this.tubeTop(i) + g.tubeH + g.ballR * 0.4;
+      if(cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1){ this.tap(i); return; }
     }
   },
 
@@ -2027,8 +2077,9 @@ const SortGame = {
       const x = this.tubeX(i);
       const t = this.tubes[i];
       const isSel = (i === this.sel);
+      const ty = this.tubeTop(i);
       const p = new Path2D();
-      tubePath(p, x, g.top, g.tubeW, g.tubeH, g.tubeW * 0.42);
+      tubePath(p, x, ty, g.tubeW, g.tubeH, g.tubeW * 0.42);
       ctx.fillStyle = '#08170f';
       ctx.fill(p);
       ctx.strokeStyle = isSel ? C.gold : '#2f6b4f';
@@ -2040,7 +2091,7 @@ const SortGame = {
         const ball = t[k];
         const lifted = (k >= t.length - lift);
         const cx = this.tubeCX(i);
-        let cy = this.ballCY(k);
+        let cy = this.ballCY(k, i);
         if(lifted) cy -= g.ballR * 1.5;
         let r = g.ballR;
         if(ball.pop > 0) r = g.ballR * (0.7 + 0.3 * (1 - ball.pop));
@@ -2581,18 +2632,18 @@ const App = {
     if(!e) return;
     const lv = e.level;
     byId('hud-moves').textContent = ar(Math.max(0, e.moves));
-    byId('hud-score').textContent = ar(e.score);
+    byId('hud-score').textContent = e.score === 0 ? 'صفر' : ar(e.score);
     byId('goal-bar').style.width = (e.progress() * 100).toFixed(1) + '%';
-    byId('moves-card').classList.toggle('low', e.moves <= 3);
+    byId('moves-chip').classList.toggle('low', e.moves <= 3);
     if(lv.goal.kind === 'clear'){
-      byId('goal-label').textContent = 'اجمع ' + ar(Math.min(e.goalCount, lv.goal.n)) +
-        ' من ' + ar(lv.goal.n) + ' ' + SYMBOLS[lv.goal.sym].name;
+      byId('goal-label').textContent = SYMBOLS[lv.goal.sym].name + ' ' +
+        ar(Math.min(e.goalCount, lv.goal.n)) + ' من ' + ar(lv.goal.n);
     } else {
       byId('goal-label').textContent = ar(e.score) + ' من ' + ar(lv.goal.target) + ' نقطة';
     }
-    const ex = byId('extra-label');
-    ex.textContent = Save.d.boosters.moves > 0
-      ? '+٥ حركات (' + ar(Save.d.boosters.moves) + ')' : 'المتجر';
+    const n = Save.d.boosters.moves;
+    byId('boost-moves-count').textContent = n > 0 ? ar(n) + ' معاك' : 'مش معاك';
+    byId('boost-moves').classList.toggle('off', n <= 0);
     this.refreshWallet();
   },
 
@@ -2710,13 +2761,14 @@ const App = {
     // أزرار اللعب
     byId('btn-sound').addEventListener('click', function(){ self.toggleSound(this); });
     byId('pop-sound').addEventListener('click', function(){ self.toggleSound(this); });
-    byId('btn-hint').addEventListener('click', function(){
+    byId('boost-hint').addEventListener('click', function(){
       if(!M3.engine || M3.engine.phase !== 'idle') return;
       M3.engine.hint = M3.engine.findHint();
       M3.engine.hintT = 0;
       Sfx.click();
     });
-    byId('btn-extra').addEventListener('click', function(){ self.useBooster(); });
+    byId('boost-moves').addEventListener('click', function(){ self.useBooster(); });
+    byId('btn-shop').addEventListener('click', function(){ self.go('hub'); });
     byId('hud-level').addEventListener('click', function(){ self.levelPicker(); });
 
     byId('sort-undo').addEventListener('click', function(){ SortGame.undo(); });
