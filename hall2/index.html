@@ -7,7 +7,7 @@
 <title>صالة المكافآت</title>
 <style>/* ============ صالة المكافآت — flat, CSS only, صفر صور ============ */
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#08050f}
+html,body{margin:0;padding:0;min-height:100%;overflow-x:hidden;overflow-y:auto;background:#08050f}
 html{font-size:16px}
 body{
   font-family:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
@@ -35,14 +35,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .coin::after{content:"";position:absolute;inset:26%;border-radius:50%;border:1px solid #8a6420}
 
 #app{
-  position:fixed;inset:0;max-width:600px;margin:0 auto;overflow:hidden;
+  position:relative;min-height:100vh;min-height:100dvh;max-width:600px;margin:0 auto;overflow:visible;
   background:radial-gradient(130% 85% at 50% -10%,#20143a 0%,#140c24 38%,#0a0614 68%,#050309 100%);
 }
 #app::after{
   content:"";position:absolute;inset:0;z-index:40;pointer-events:none;
   background:radial-gradient(145% 105% at 50% 42%,rgba(0,0,0,0) 38%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.74) 100%);
 }
-.screen{position:absolute;inset:0;display:flex;flex-direction:column}
+.screen{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
 /* ---------- الشريط العلوي ---------- */
 .topbar{
@@ -251,7 +251,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 /* ---------- لوحة جدول المكاسب ---------- */
 .pay-sheet{
-  position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end;
+  position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;
   background:rgba(4,2,8,.78);
 }
 .pay-box{
@@ -613,6 +613,100 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   background:#4FE0C0;color:#062; border:1px solid #2aa88f;box-shadow:0 4px 0 #0d4a68;
 }
 .res-btn:active{transform:translateY(3px);box-shadow:none}
+
+/* ===================================================================
+   طبقة الجرافيك: خلفية حيّة، زجاج، دهب، وارتفاع للعناصر
+   =================================================================== */
+#screen-machine, #screen-cluster{ background:#07040c; overflow:hidden }
+#screen-machine::before, #screen-cluster::before{
+  content:''; position:absolute; inset:-8%; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(120% 70% at 50% -8%, var(--acc-1, rgba(138,92,246,.34)) 0%, rgba(0,0,0,0) 62%),
+    radial-gradient(85% 55% at 12% 102%, var(--acc-2, rgba(245,197,66,.20)) 0%, rgba(0,0,0,0) 70%),
+    radial-gradient(70% 45% at 88% 12%, var(--acc-2, rgba(245,197,66,.12)) 0%, rgba(0,0,0,0) 70%),
+    radial-gradient(120% 120% at 50% 50%, rgba(0,0,0,0) 30%, rgba(0,0,0,.82) 100%);
+  animation: breathe 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes breathe{
+  0%,100%{ opacity:.72; transform:scale(1) }
+  50%    { opacity:1;   transform:scale(1.05) }
+}
+#screen-machine > *, #screen-cluster > *{ position:relative; z-index:1 }
+.m-pay, .c-ladder, .c-betrow, .c-btns, .pay-btn, .bet-btn, .mult-badge, .w-chip, .m-bets{
+  backdrop-filter: blur(9px) saturate(1.15);
+  -webkit-backdrop-filter: blur(9px) saturate(1.15);
+}
+.m-pay{
+  background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02) 45%, rgba(0,0,0,.30));
+  border-top:1px solid rgba(255,255,255,.16);
+  box-shadow: 0 -8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.16);
+  border-radius:14px 14px 0 0; margin:0 6px;
+}
+.pay-btn, .bet-btn, .mult-badge, .w-chip{
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 42%, rgba(0,0,0,.34));
+  border:1px solid rgba(255,255,255,.13);
+  border-top-color: rgba(255,255,255,.34);
+  box-shadow: 0 5px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.22);
+  transition: transform .16s cubic-bezier(.2,1.6,.4,1), box-shadow .16s ease, filter .16s ease;
+}
+.pay-btn:active, .bet-btn:active{
+  transform: translateY(3px) scale(.97);
+  box-shadow: 0 1px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.bet-val, .m-win{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.22));
+  border-radius:12px; border:1px solid rgba(255,255,255,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 12px rgba(0,0,0,.35);
+  padding:4px 10px;
+}
+.m-win b, .c-ladder b.on, .bet-val b, .w-chip b, #c-win-n, #m-win-n{
+  background: linear-gradient(180deg,#FFF6CE 0%,#FFD75E 42%,#E0A21A 62%,#FFF0B8 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(255,200,80,.35));
+  font-variant-numeric: tabular-nums;
+}
+.c-ladder b.on{
+  border-color: rgba(255,215,94,.55);
+  box-shadow: 0 0 10px rgba(255,200,80,.35), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.spin-btn{
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%),
+    linear-gradient(180deg,#FFE49A 0%,#F2C24A 38%,#C9922A 72%,#8A6420 100%);
+  border:1px solid #7a5410;
+  box-shadow: 0 8px 0 #5a3c08, 0 14px 26px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.65);
+  color:#2a1b04; font-weight:900;
+  transition: transform .13s cubic-bezier(.2,1.8,.4,1), box-shadow .13s ease, filter .2s ease;
+}
+.spin-btn:active{ transform: translateY(6px) scale(.985); box-shadow: 0 2px 0 #5a3c08, 0 4px 10px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.5) }
+.spin-btn.off{ filter: grayscale(.55) brightness(.75) }
+.spin-btn:not(.off){ animation: spinGlow 2.6s ease-in-out infinite }
+@keyframes spinGlow{
+  0%,100%{ box-shadow: 0 8px 0 #5a3c08, 0 14px 26px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.65), 0 0 0 rgba(255,200,80,0) }
+  50%    { box-shadow: 0 8px 0 #5a3c08, 0 14px 26px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.65), 0 0 22px rgba(255,200,80,.55) }
+}
+.pop{ animation: pop .34s cubic-bezier(.2,1.7,.4,1) }
+@keyframes pop{ 0%{transform:scale(1)} 45%{transform:scale(1.14)} 100%{transform:scale(1)} }
+.flash{ position:absolute; inset:0; pointer-events:none; z-index:60;
+  background: radial-gradient(60% 45% at 50% 45%, rgba(255,235,170,.75), rgba(255,200,80,0) 70%);
+  animation: flashOut .55s ease-out forwards }
+@keyframes flashOut{ 0%{opacity:0} 18%{opacity:1} 100%{opacity:0} }
+
+/* ===================================================================
+   تكبير النص: الشبكة والأزرار تنكمش وتفضل في المتناول
+   =================================================================== */
+.c-stage{ min-height:0 }
+.c-stage canvas{ max-width:100% }
+.m-controls{ position:sticky; bottom:0; z-index:5; padding-bottom:calc(6px + var(--safe-b)) }
+.spin-btn{ width:100%; max-width:420px; margin:0 auto; min-height:clamp(44px, 7vh, 64px); font-size:clamp(.85rem, 3.6vw, 1.05rem) }
+.m-top{ position:sticky; top:0; z-index:6 }
+.mult-badge, .w-chip{ font-size:clamp(.6rem, 2.6vw, .8rem) }
+.c-ladder b{ font-size:clamp(.52rem, 2.2vw, .7rem) }
+.pay-btn, .bet-btn{ font-size:clamp(.55rem, 2.4vw, .72rem) }
+.m-win{ font-size:clamp(.7rem, 3vw, .9rem) }
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -637,7 +731,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       </div>
       <div class="wallets">
         <span class="w-chip"><svg class="i"><use href="#i-gem"/></svg><b id="w-gems">٠</b></span>
-        <span class="w-chip gold"><span class="coin"></span><b id="w-coins">٠</b></span>
+        <span class="w-chip gold"><span class="coin"></span><b id="w-coins" aria-label="الرصيد">٠</b></span>
         <button class="w-plus" id="w-plus" aria-label="المزيد من الكوينز">+</button>
       </div>
     </header>
@@ -681,9 +775,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   <!-- ================= ماكينة الخطوط ================= -->
   <section id="screen-machine" class="screen hidden">
     <header class="m-top">
-      <button class="icon-btn" id="m-back"><svg class="i"><use href="#i-back"/></svg></button>
+      <button class="icon-btn" id="m-back" aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button>
       <div class="m-title"><b id="m-name">NILE QUEEN</b><small id="m-sub">ملكة النيل</small></div>
-      <span class="w-chip gold"><span class="coin"></span><b id="m-coins">٠</b></span>
+      <span class="w-chip gold"><span class="coin"></span><b id="m-coins" aria-label="الرصيد">٠</b></span>
     </header>
 
     <div class="m-stage">
@@ -705,17 +799,17 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     </div>
 
     <footer class="m-controls">
-      <button class="spin-btn" id="spin"><svg class="i"><use href="#i-spin"/></svg><span id="spin-label">لف</span></button>
+      <button class="spin-btn" id="spin" aria-label="لف"><svg class="i"><use href="#i-spin"/></svg><span id="spin-label">لف</span></button>
     </footer>
   </section>
 
   <!-- ================= ماكينة التجميع الحر ٦×٥ ================= -->
   <section id="screen-cluster" class="screen hidden">
     <header class="m-top">
-      <button class="icon-btn" id="c-back"><svg class="i"><use href="#i-back"/></svg></button>
+      <button class="icon-btn" id="c-back" aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button>
       <div class="m-title"><b id="c-name">ZEUS BOLT</b><small id="c-sub">صاعقة زيوس</small></div>
       <span class="mult-badge" id="c-mult">x١</span>
-      <span class="w-chip gold"><span class="coin"></span><b id="c-coins">٠</b></span>
+      <span class="w-chip gold"><span class="coin"></span><b id="c-coins" aria-label="الرصيد">٠</b></span>
     </header>
 
     <div class="c-stage">
@@ -731,18 +825,18 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div class="m-pay" id="c-paystrip"></div>
 
     <div class="c-betrow">
-      <button class="bet-btn" id="c-minus" aria-label="أقل">−</button>
+      <button class="bet-btn" id="c-minus" aria-label="أقل رهان">−</button>
       <div class="bet-val"><span>الرهان الكلي</span><b id="c-bet">١٠٠</b></div>
-      <button class="bet-btn" id="c-plus" aria-label="أكتر">+</button>
+      <button class="bet-btn" id="c-plus" aria-label="أكتر رهان">+</button>
     </div>
     <div class="c-btns">
-      <button class="pay-btn wide" id="c-max">أقصى رهان</button>
-      <button class="pay-btn wide" id="c-pay">جدول المكاسب</button>
+      <button class="pay-btn wide" id="c-max" aria-label="أقصى رهان">أقصى رهان</button>
+      <button class="pay-btn wide" id="c-pay" aria-label="جدول المكاسب">جدول المكاسب</button>
     </div>
     <div class="c-status" id="c-status">دوس لف</div>
 
     <footer class="m-controls">
-      <button class="spin-btn" id="c-spin"><svg class="i"><use href="#i-spin"/></svg><span>لف</span></button>
+      <button class="spin-btn" id="c-spin" aria-label="لف"><svg class="i"><use href="#i-spin"/></svg><span>لف</span></button>
     </footer>
   </section>
 
@@ -785,6 +879,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 </div>
 
 <div id="toast" class="toast"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <script>/* ===================================================================
    أدوات عامة: أرقام عربية-هندية، صوت، تخزين
    =================================================================== */
@@ -795,6 +890,12 @@ function ar(n){
 }
 function byId(id){ return document.getElementById(id); }
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+/* لون hex لـ rgba بشفافية */
+function hexA(hex, a){
+  const h = (hex || '#888').replace('#','');
+  const s = h.length === 3 ? h[0]+h[0]+h[1]+h[1]+h[2]+h[2] : h;
+  return 'rgba(' + parseInt(s.slice(0,2),16) + ',' + parseInt(s.slice(2,4),16) + ',' + parseInt(s.slice(4,6),16) + ',' + a + ')';
+}
 
 /* ---------- صوت (WebAudio، مفيش ملفات) ---------- */
 const Sfx = {
@@ -907,8 +1008,9 @@ function winMismatch(where, shown, summed){
 }
 
 /* ===================================================================
-   مكتبة الرموز — كلها مسطّحة، خطوط بس، من غير صور.
-   كل رمز: fill مسطح + خط شعرة غامق. الرمز بيتنده بالشكل واللون.
+   مكتبة الرموز — كلها كود، مفيش صور.
+   كل رمز بيترسم مرة واحدة في سبريت مخزّن، والسبريت فيه:
+   ظل خارجي، تدرج معدني، إضاءة من فوق، شريط لمعان، ضوء حافة، وظل داخلي من تحت.
    =================================================================== */
 const Gl = (function(){
   function rr(c,x,y,w,h,r){
@@ -928,8 +1030,41 @@ const Gl = (function(){
     for(let i=1;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]);
     if(close !== false) c.closePath();
   }
-  function F(c,col){ c.fillStyle = col; c.fill(); }
-  function S(c,col,w){ c.strokeStyle = col; c.lineWidth = w; c.lineJoin='round'; c.lineCap='round'; c.stroke(); }
+  /* ---------- خامة الرمز ---------- */
+  let U = 100, FLAT = false;
+  function hex2rgb(h){
+    h = (h || '#888').replace('#','');
+    if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  function shade(col, k){
+    const c = hex2rgb(col);
+    const t = k > 0 ? 255 : 0, a = Math.abs(k);
+    return 'rgb(' + Math.round(c[0] + (t-c[0])*a) + ',' + Math.round(c[1] + (t-c[1])*a) + ',' + Math.round(c[2] + (t-c[2])*a) + ')';
+  }
+  function F(c,col){
+    if(FLAT){ c.fillStyle = '#000'; c.fill(); return; }
+    const g = c.createLinearGradient(0, 0, 0, U);
+    g.addColorStop(0,    shade(col, 0.40));
+    g.addColorStop(0.40, col);
+    g.addColorStop(0.78, shade(col, -0.20));
+    g.addColorStop(1,    shade(col, -0.46));
+    c.fillStyle = g;
+    c.fill();
+  }
+  function S(c,col,w){
+    if(FLAT) return;
+    c.strokeStyle = shade(col, -0.10);
+    c.lineWidth = w; c.lineJoin = 'round'; c.lineCap = 'round';
+    c.stroke();
+    c.save();
+    const o = Math.max(0.4, w*0.30);
+    c.translate(-o, -o);
+    c.strokeStyle = 'rgba(255,255,255,.30)';
+    c.lineWidth = Math.max(0.35, w*0.42);
+    c.stroke();
+    c.restore();
+  }
 
   /* ---------- رموز حروف وجواهر ---------- */
   function gem(c,u,o){
@@ -1233,17 +1368,214 @@ const Gl = (function(){
     storm:storm, coin:coin, ankh:ankh, djed:djed, feather:feather, water:water
   };
 
+  /* ---------- سبريت مخزّن لكل شكل/لون/حجم ---------- */
+  const SCACHE = new Map();
+  function sprite(u, o){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const key = [o.shape, o.m, o.d, o.a, o.t, Math.round(u*2), dpr].join('|');
+    let hit = SCACHE.get(key);
+    if(hit) return hit;
+    if(SCACHE.size > 260) SCACHE.clear();
+    const fn = MAP[o.shape] || plate;
+    const pad = Math.max(2, u*0.12);
+    const size = u + pad*2;
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(size*dpr); cv.height = Math.round(size*dpr);
+    const c = cv.getContext('2d');
+    c.scale(dpr, dpr);
+    U = u;
+    c.save();
+    c.translate(pad, pad);
+    c.shadowColor = 'rgba(0,0,0,.62)';
+    c.shadowBlur = u*0.14;
+    c.shadowOffsetY = u*0.06;
+    FLAT = true; fn(c, u, o); FLAT = false;
+    c.restore();
+    c.save();
+    c.translate(pad, pad);
+    fn(c, u, o);
+    c.restore();
+    c.globalCompositeOperation = 'source-atop';
+    let g = c.createLinearGradient(0, pad + u*0.02, 0, pad + u*0.95);
+    g.addColorStop(0,   'rgba(255,255,255,.34)');
+    g.addColorStop(0.32,'rgba(255,255,255,.06)');
+    g.addColorStop(1,   'rgba(0,0,0,.34)');
+    c.fillStyle = g; c.fillRect(0,0,size,size);
+    let g2 = c.createLinearGradient(pad + u*0.02, pad + u*0.08, pad + u*0.92, pad + u*0.72);
+    g2.addColorStop(0,   'rgba(255,255,255,0)');
+    g2.addColorStop(0.40,'rgba(255,255,255,.30)');
+    g2.addColorStop(0.50,'rgba(255,255,255,.46)');
+    g2.addColorStop(0.60,'rgba(255,255,255,.26)');
+    g2.addColorStop(1,   'rgba(255,255,255,0)');
+    c.fillStyle = g2; c.fillRect(0,0,size,size);
+    let g3 = c.createRadialGradient(pad + u*0.26, pad + u*0.16, u*0.01, pad + u*0.34, pad + u*0.30, u*0.95);
+    g3.addColorStop(0,   'rgba(255,255,255,.62)');
+    g3.addColorStop(0.28,'rgba(255,255,255,.10)');
+    g3.addColorStop(1,   'rgba(0,0,0,0)');
+    c.fillStyle = g3; c.fillRect(0,0,size,size);
+    let g4 = c.createLinearGradient(0, pad + u*0.50, 0, pad + u);
+    g4.addColorStop(0,'rgba(0,0,0,0)');
+    g4.addColorStop(1,'rgba(0,0,0,.44)');
+    c.fillStyle = g4; c.fillRect(0,0,size,size);
+    c.globalCompositeOperation = 'source-over';
+    hit = { cv: cv, pad: pad, size: size };
+    SCACHE.set(key, hit);
+    return hit;
+  }
+
   return {
     has: function(k){ return !!MAP[k]; },
     draw: function(c, u, o){
-      const fn = MAP[o.shape] || plate;
-      c.save();
-      fn(c, u, o);
-      c.restore();
+      if(!o || !o.shape || u < 6) return;
+      const sp = sprite(u, o);
+      c.drawImage(sp.cv, -sp.pad, -sp.pad, sp.size, sp.size);
     },
-    rr: rr, circ: circ, poly: poly, F: F, S: S, txt: txt
+    blurDraw: function(c, u, o, dy, alpha){
+      if(!o || !o.shape || u < 6) return;
+      const sp = sprite(u, o);
+      c.globalAlpha = alpha;
+      c.drawImage(sp.cv, -sp.pad, -sp.pad + (dy || 0), sp.size, sp.size);
+      c.globalAlpha = 1;
+    },
+    rr: rr, circ: circ, poly: poly, F: F, S: S, txt: txt, shade: shade
   };
 })();
+
+/* ===================================================================
+   مؤثرات الحركة: جزيئات، اهتزاز، عدّاد، لمعة. كله كود — مفيش صور.
+   =================================================================== */
+const FX = {
+  parts: [],
+  shakeT: 0, shakeMag: 0,
+  maxParts: 260,
+
+  reset: function(){ this.parts.length = 0; this.shakeT = 0; this.shakeMag = 0; },
+
+  /* انفجار جزيئات في نقطة */
+  burst: function(x, y, color, n, power){
+    n = n || 10; power = power || 150;
+    for(let i=0;i<n && this.parts.length < this.maxParts;i++){
+      const a = Math.random() * Math.PI * 2;
+      const sp = power * (0.35 + Math.random() * 0.85);
+      this.parts.push({
+        x: x, y: y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - power*0.35,
+        g: 620, life: 0.45 + Math.random()*0.5, t: 0,
+        size: 2 + Math.random()*3.4, color: color, kind: 'spark'
+      });
+    }
+  },
+
+  /* عملات بتطير من نقطة الفوز للجامب فوق */
+  coins: function(x, y, tx, ty, n, color){
+    n = n || 7;
+    for(let i=0;i<n && this.parts.length < this.maxParts;i++){
+      const a = -Math.PI/2 + (Math.random()-0.5)*1.5;
+      this.parts.push({
+        x: x + (Math.random()-0.5)*18, y: y + (Math.random()-0.5)*18,
+        vx: Math.cos(a)*120*(0.5+Math.random()), vy: Math.sin(a)*220*(0.6+Math.random()),
+        g: 240, life: 0.75 + Math.random()*0.45, t: 0,
+        size: 3 + Math.random()*2.6, color: color || '#FFD35C', kind: 'coin',
+        tx: tx, ty: ty, homing: false
+      });
+    }
+  },
+
+  shake: function(mag, dur){
+    this.shakeMag = Math.max(this.shakeMag, mag);
+    this.shakeT = Math.max(this.shakeT, dur || 0.35);
+  },
+
+  /* اهتزاز الشاشة — بيرجع إزاحة للرسم */
+  offset: function(dt){
+    if(this.shakeT <= 0){ this.shakeMag = 0; return { x: 0, y: 0 }; }
+    this.shakeT -= dt;
+    const k = Math.max(0, this.shakeT) * this.shakeMag;
+    return { x: (Math.random()-0.5) * k * 2, y: (Math.random()-0.5) * k * 2 };
+  },
+
+  step: function(dt){
+    const ps = this.parts;
+    for(let i=ps.length-1;i>=0;i--){
+      const p = ps[i];
+      p.t += dt;
+      if(p.t >= p.life){ ps.splice(i,1); continue; }
+      if(p.kind === 'coin' && p.t > 0.12){
+        // بعد أول لحظة، العملة تبدأ تنجذب للجامب
+        p.homing = true;
+        const dx = p.tx - p.x, dy = p.ty - p.y;
+        const d = Math.max(1, Math.hypot(dx, dy));
+        const pull = 1500 * dt;
+        p.vx += (dx/d) * pull;
+        p.vy += (dy/d) * pull;
+      }
+      if(!p.homing){ p.vy += p.g * dt; }
+      p.vx *= 0.99; p.vy *= 0.99;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+    }
+  },
+
+  draw: function(ctx){
+    const ps = this.parts;
+    for(let i=0;i<ps.length;i++){
+      const p = ps[i];
+      const k = 1 - p.t / p.life;
+      ctx.globalAlpha = Math.max(0, Math.min(1, k * 1.25));
+      if(p.kind === 'coin'){
+        const r = p.size * (0.85 + 0.25*Math.sin(p.t*22));
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.beginPath(); ctx.arc(p.x - r*0.3, p.y - r*0.3, r*0.34, 0, Math.PI*2); ctx.fill();
+      } else {
+        ctx.fillStyle = p.color;
+        const s = p.size * (0.5 + k*0.8);
+        ctx.fillRect(p.x - s/2, p.y - s/2, s, s);
+      }
+    }
+    ctx.globalAlpha = 1;
+  },
+
+  /* عدّاد رقم بيتحرك بدل ما الرقم يظهر مرة واحدة */
+  countTo: function(el, to, dur){
+    if(!el) return;
+    const from = el.__cv || 0;
+    el.__cv = to;
+    const t0 = performance.now();
+    const fmt = function(v){ return arNum(Math.round(v)); };
+    const step = function(){
+      const p = Math.min(1, (performance.now() - t0) / (dur || 520));
+      const e = 1 - Math.pow(1-p, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if(p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },
+
+  pop: function(el){
+    if(!el) return;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+};
+
+/* ---------- أصوات إضافية للحركة ---------- */
+Sfx.tick = function(pitch){
+  this.tone(760 + (pitch||0) * 40, 0.028, 'square', 0.035, 0);
+};
+Sfx.land = function(){
+  this.tone(150, 0.10, 'sine', 0.16, 0, 92);
+  this.tone(320, 0.05, 'triangle', 0.05, 0);
+};
+Sfx.rise = function(){
+  this.tone(220, 0.85, 'sawtooth', 0.05, 0, 900);
+  this.tone(440, 0.85, 'sine', 0.04, 0.05, 1200);
+};
+Sfx.big = function(){
+  const notes = [523, 659, 784, 1046, 1318];
+  for(let i=0;i<notes.length;i++) this.tone(notes[i], 0.3, 'triangle', 0.16, i*0.075);
+  this.tone(130, 0.5, 'sine', 0.2, 0, 65);
+};
 
 /* ===================================================================
    إعدادات الست ماكينات — كل ماكينة = بيانات، والمحرك واحد.
@@ -1923,8 +2255,10 @@ const Cluster = {
     this.cascade = 0; this.lastLines = []; this.winSet = {}; this.timer = 0;
     this.rage = 0; this.rageSpins = 0; this.spinCount = 0; this.multIdx = 0;
     this.marks = {}; this.sticky = {}; this.struck = {}; this.stormNext = false;
-    this.rageFired = false;
+    this.rageFired = false; this.bounce = {}; this.colBlur = null; this.amb = null;
     this.cv = byId('c-reels');
+    this.screenEl = byId('screen-cluster');
+    this._counting = false;
     this.ctx = this.cv.getContext('2d');
     byId('c-lines').innerHTML = '';
     byId('c-win-n').textContent = 'صفر';
@@ -2028,8 +2362,37 @@ const Cluster = {
     }
     if(b.type === 'zeus' && this.free > 0) this.strikeWilds(b.wilds || 3);
     if(this.stormNext) this.sandstorm();
-    this.state = 'drop';
+    // ---- إعداد لفة البكرات ----
+    for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++) this.off[r][k] = 0;
+    let scatIdx = -1;
+    for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].scatter) scatIdx = i;
+    let scatters = 0;
+    if(scatIdx >= 0) for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++) if(this.grid[r][k] === scatIdx) scatters++;
+    const anticip = scatters >= (c.free.trigger - 1) && c.free.trigger > 1;
+    this.colPos = []; this.colDur = []; this.colBlur = []; this.colLand = [];
+    for(let k=0;k<c.cols;k++){
+      this.colDist0 = this.colDist0 || [];
+      this.colDist0[k] = 4.5 + Math.random()*3 + k*0.9;
+      this.colPos[k] = this.colDist0[k];
+      this.colDur[k] = 0.50 + k*0.085;
+      this.colBlur[k] = 1;
+      this.colLand[k] = 0;
+    }
+    this.anticip = anticip;
+    if(anticip){ this.colDur[c.cols-1] = Math.max(this.colDur[c.cols-1], 1.45); Sfx.rise(); }
+    this.spinT = 0;
+    this.state = 'spin';
     this.syncUI();
+    return true;
+  },
+
+  /* إيقاف يدوي: دوسة على الشبكة توقف البكرات بسرعة */
+  stopNow: function(){
+    if(this.state !== 'spin') return false;
+    for(let k=0;k<this.cfg.cols;k++){
+      if(!this.colLand[k]) this.colDur[k] = Math.min(this.colDur[k], this.spinT + 0.10 + k*0.02);
+    }
+    Sfx.click();
     return true;
   },
 
@@ -2163,13 +2526,53 @@ const Cluster = {
   update: function(dt){
     const c = this.cfg;
     if(!c) return;
+    // مؤثرات: اهتزاز الشاشة + جزيئات + جزيئات الجو
+    this.shakeOff = FX.offset(dt);
+    FX.step(dt);
+    this.ambTick(dt);
+    if(this.bounce){
+      for(const bk in this.bounce){
+        this.bounce[bk] -= dt * 4.4;
+        if(this.bounce[bk] <= 0) delete this.bounce[bk];
+      }
+    }
     // حركة النزول
     let moving = false;
     for(let r=0;r<c.rows;r++) for(let k=0;k<c.cols;k++){
       if(this.off[r][k] < 0){
+        const before = this.off[r][k];
         this.off[r][k] = Math.min(0, this.off[r][k] + dt * 2600);
+        if(before < 0 && this.off[r][k] === 0){
+          if(!this.bounce) this.bounce = {};
+          this.bounce[r + ',' + k] = 1;
+          if(!this._landT || performance.now() - this._landT > 55){ this._landT = performance.now(); Sfx.tick(2); }
+        }
         moving = true;
       }
+    }
+    if(this.state === 'spin'){
+      this.spinT += dt;
+      let all = true;
+      for(let k=0;k<c.cols;k++){
+        const p = Math.min(1, this.spinT / this.colDur[k]);
+        if(p < 1) all = false;
+        const e = 1 - Math.pow(1-p, 3);
+        this.colPos[k] = (1 - e) * this.colDist0[k];
+        this.colBlur[k] = (1-p) * (1-p);
+        if(p >= 1 && !this.colLand[k]){
+          this.colLand[k] = 1;
+          Sfx.land();
+          FX.shake(1.8, 0.10);
+          if(!this.bounce) this.bounce = {};
+          for(let r=0;r<c.rows;r++) this.bounce[r + ',' + k] = 0.7;
+        }
+      }
+      if(all){
+        for(let k=0;k<c.cols;k++){ this.colPos[k] = 0; this.colBlur[k] = 0; }
+        this.state = 'drop';
+        this.afterDrop();
+      }
+      return;
     }
     if(this.state === 'drop' && !moving){
       this.afterDrop();
@@ -2199,8 +2602,37 @@ const Cluster = {
         this.rage = Math.min(b.need, this.rage + b.gain);
       }
       this.state = 'flash';
-      this.timer = 0.55;
+      this.timer = 0.62;
       this.syncUI();
+      // مؤثرات الفوز: نبضة، انفجار، عملات طايرة للجامب، اهتزاز
+      Sfx.match(this.cascade);
+      const big = this.spinWin >= this.bet * 8;
+      FX.shake(big ? 7 : 2.4, big ? 0.45 : 0.20);
+      if(big && Sfx.big) Sfx.big();
+      const chipEl = byId('c-coins');
+      let tx = this.W * 0.5, ty = -20;
+      if(chipEl && this.cv){
+        const cr = this.cv.getBoundingClientRect(), hr = chipEl.getBoundingClientRect();
+        if(cr.width && cr.height){
+          tx = (hr.left + hr.width/2 - cr.left) * (this.W / cr.width);
+          ty = (hr.top + hr.height/2 - cr.top) * (this.H / cr.height);
+        }
+      }
+      let i = 0;
+      for(const key in this.winSet){
+        if(i++ > 10) break;
+        const pr = key.split(',');
+        const cx = this.pad + (+pr[1])*this.cw + this.cw/2;
+        const cy = this.pad + (+pr[0])*this.ch + this.ch/2 + this.off[+pr[0]][+pr[1]];
+        FX.burst(cx, cy, this.cfg.colors.win, 5, 130);
+        FX.coins(cx, cy, tx, ty, 2, this.cfg.colors.gold);
+      }
+      if(big && this.screenEl){
+        const f = document.createElement('div');
+        f.className = 'flash';
+        this.screenEl.appendChild(f);
+        setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); }, 620);
+      }
       if(this.onWin) this.onWin(this.spinWin, this.lastLines);
       return;
     }
@@ -2313,68 +2745,283 @@ const Cluster = {
   },
 
   /* ---------- الرسم ---------- */
+  rgba: function(hex, a){
+    const h = (hex || '#888').replace('#','');
+    const s = h.length === 3 ? h[0]+h[0]+h[1]+h[1]+h[2]+h[2] : h;
+    return 'rgba(' + parseInt(s.slice(0,2),16) + ',' + parseInt(s.slice(2,4),16) + ',' + parseInt(s.slice(4,6),16) + ',' + a + ')';
+  },
+
+  /* جزيئات الجو حسب الماكينة: شرر، رمل، فقاعات، شرارات */
+  ambInit: function(){
+    const id = this.cfg.id;
+    const kind = (id === 'hades' || id === 'kratos') ? 'ember'
+               : (id === 'seth') ? 'sand'
+               : (id === 'bass') ? 'bubble'
+               : (id === 'egypt') ? 'mote' : 'spark';
+    this.amb = [];
+    const n = kind === 'sand' ? 34 : 26;
+    for(let i=0;i<n;i++) this.amb.push(this.ambNew(kind, true));
+    this.ambKind = kind;
+  },
+  ambNew: function(kind, anywhere){
+    const W = this.W || 300, H = this.H || 300;
+    const p = { kind: kind, x: Math.random()*W, y: Math.random()*H,
+                r: 0.8 + Math.random()*2.2, v: 0, a: 0.15 + Math.random()*0.45, ph: Math.random()*6.28 };
+    if(kind === 'ember'){ p.v = -(10 + Math.random()*26); p.drift = (Math.random()-0.5)*10; }
+    else if(kind === 'sand'){ p.v = 0; p.drift = 30 + Math.random()*70; p.y = Math.random()*H; p.x = Math.random()*W; }
+    else if(kind === 'bubble'){ p.v = -(8 + Math.random()*22); p.drift = (Math.random()-0.5)*8; }
+    else if(kind === 'mote'){ p.v = -(4 + Math.random()*12); p.drift = (Math.random()-0.5)*14; }
+    else { p.v = -(14 + Math.random()*30); p.drift = (Math.random()-0.5)*20; }
+    if(!anywhere){ p.y = H + 6; p.x = Math.random()*W; }
+    return p;
+  },
+  ambTick: function(dt){
+    if(!this.amb || !this.amb.length) this.ambInit();
+    const W = this.W, H = this.H;
+    for(let i=0;i<this.amb.length;i++){
+      const p = this.amb[i];
+      p.y += p.v * dt;
+      p.x += (p.drift || 0) * dt;
+      if(p.kind === 'sand'){ if(p.x > W + 10){ p.x = -10; p.y = Math.random()*H; } }
+      else if(p.y < -8 || p.y > H + 8 || p.x < -10 || p.x > W + 10){
+        const np = this.ambNew(p.kind, false); this.amb[i] = np;
+      }
+    }
+  },
+  ambDraw: function(ctx){
+    if(!this.amb) return;
+    const col = this.cfg.colors.accent;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for(let i=0;i<this.amb.length;i++){
+      const p = this.amb[i];
+      const tw = 0.55 + 0.45*Math.sin(performance.now()/700 + p.ph);
+      ctx.globalAlpha = p.a * tw;
+      if(p.kind === 'sand'){
+        ctx.strokeStyle = this.rgba(this.cfg.colors.gold, 0.8);
+        ctx.lineWidth = p.r*0.7;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 9, p.y + 2); ctx.stroke();
+      } else {
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r*3.2);
+        g.addColorStop(0, this.rgba(p.kind === 'bubble' ? '#bff6ff' : col, 0.95));
+        g.addColorStop(1, this.rgba(col, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r*3.2, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.restore();
+  },
+
+  /* رسم رمز واحد في مكانه، مع بلور حركة لو البكرة سريعة */
+  symArt: function(ctx, x, y, s, blur){
+    const c = this.cfg, cw = this.cw, ch = this.ch;
+    if(s < 0) return;
+    const sy2 = c.symbols[s];
+    const u = Math.min(cw, ch) * 0.86;
+    ctx.save();
+    ctx.translate(x + (cw-u)/2, y + (ch-u)/2);
+    if(blur && blur > 0.10){
+      const bl = Math.min(4, 1 + blur*5);
+      for(let b=1;b<=3;b++) Gl.blurDraw(ctx, u, sy2, -b*bl*2.4, b === 1 ? 0.42 : 0.18);
+      Gl.draw(ctx, u, sy2);
+    } else {
+      Gl.draw(ctx, u, sy2);
+    }
+    ctx.restore();
+  },
+
+  /* رسم خانة واحدة: جسم الخانة + الرمز + علامات الفوز */
+  cellArt: function(ctx, x, y, s, o){
+    const c = this.cfg, cw = this.cw, ch = this.ch;
+    const rad = Math.min(cw, ch)*0.16;
+    const t = performance.now()/1000;
+    const bounce = o.bounce || 0, pulse = o.pulse || 0;
+    let sx = 1, sy = 1;
+    if(bounce > 0){ sy = 1 - 0.18*bounce; sx = 1 + 0.18*bounce; }
+    if(pulse > 0){ sx *= 1 + 0.055*pulse; sy *= 1 + 0.055*pulse; }
+    ctx.save();
+    ctx.translate(x + cw/2, y + ch/2);
+    ctx.scale(sx, sy);
+    ctx.translate(-(x + cw/2), -(y + ch/2));
+    const cg = ctx.createLinearGradient(0, y+2, 0, y+ch-2);
+    cg.addColorStop(0, this.rgba(c.colors.cell, 1));
+    cg.addColorStop(0.45, this.rgba(c.colors.cell, 0.88));
+    cg.addColorStop(1, 'rgba(0,0,0,.45)');
+    Gl.rr(ctx, x+2, y+2, cw-4, ch-4, rad);
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.save();
+    Gl.rr(ctx, x+2, y+2, cw-4, ch-4, rad); ctx.clip();
+    const hg = ctx.createLinearGradient(0, y+2, 0, y+ch*0.55);
+    hg.addColorStop(0, 'rgba(255,255,255,.14)');
+    hg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hg; ctx.fillRect(x+2, y+2, cw-4, ch);
+    ctx.restore();
+    Gl.rr(ctx, x+2, y+2, cw-4, ch-4, rad);
+    ctx.strokeStyle = this.rgba(c.colors.line, 0.9); ctx.lineWidth = 1; ctx.stroke();
+    Gl.rr(ctx, x+3, y+3, cw-6, ch-6, rad*0.9);
+    ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.lineWidth = 1; ctx.stroke();
+
+    if(s >= 0) this.symArt(ctx, x, y, s, o.blur || 0);
+    if(o.win){
+      const gl = 0.45 + 0.55*Math.sin(t*11);
+      Gl.rr(ctx, x+2, y+2, cw-4, ch-4, rad);
+      ctx.strokeStyle = this.rgba(c.colors.win, 0.55 + 0.45*gl);
+      ctx.lineWidth = Math.max(2, cw*0.055); ctx.stroke();
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const wg = ctx.createRadialGradient(x+cw/2, y+ch/2, 0, x+cw/2, y+ch/2, cw*0.85);
+      wg.addColorStop(0, this.rgba(c.colors.win, 0.24*gl));
+      wg.addColorStop(1, this.rgba(c.colors.win, 0));
+      ctx.fillStyle = wg; ctx.fillRect(x-cw*0.35, y-ch*0.35, cw*1.7, ch*1.7);
+      ctx.restore();
+    }
+    if(o.sticky){
+      Gl.rr(ctx, x+2, y+2, cw-4, ch-4, rad);
+      ctx.strokeStyle = '#FF6B2C'; ctx.lineWidth = Math.max(2, cw*0.055); ctx.stroke();
+    } else if(o.marks){
+      const m = Math.min(3, o.marks);
+      const u2 = Math.min(cw, ch) * 0.32;
+      ctx.save();
+      ctx.translate(x + cw - u2*1.15, y + ch - u2*1.15);
+      Gl.draw(ctx, u2, { shape:'flame', m:'#FF6B2C', d:'#7a1f0a', a:'#FFD76A' });
+      ctx.restore();
+      if(m > 1){
+        ctx.fillStyle = '#FFD76A';
+        ctx.font = '800 ' + Math.round(u2*0.66) + 'px system-ui,sans-serif';
+        ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+        ctx.fillText(ar(m), x + cw - 4, y + 3);
+      }
+    }
+    if(o.struck){
+      const u3 = Math.min(cw, ch) * 0.28;
+      ctx.save();
+      ctx.translate(x + 4, y + 4);
+      Gl.draw(ctx, u3, { shape:'bolt', m:'#FFE066', d:'#7a5410' });
+      ctx.restore();
+    }
+    ctx.restore();
+  },
+
   draw: function(){
     const ctx = this.ctx, c = this.cfg;
     if(!ctx || !c) return;
     const W = this.W, H = this.H, cw = this.cw, ch = this.ch;
     ctx.setTransform(this.dpr,0,0,this.dpr,0,0);
     ctx.clearRect(0,0,W,H);
-    // خلفية البكرات
+    const t = performance.now()/1000;
+
+    // ١) خلفية: تدرج + وهج بيتنفس + أشعة
     const g = ctx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0, c.colors.bg1);
-    g.addColorStop(1, c.colors.bg2);
-    ctx.fillStyle = g;
-    Gl.rr(ctx, 0, 0, W, H, 12); ctx.fill();
-    // شبكة الخلايا
-    for(let r=0;r<c.rows;r++){
+    g.addColorStop(0, c.colors.bg1); g.addColorStop(1, c.colors.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    const pulse = 0.5 + 0.5*Math.sin(t*0.9);
+    const rg = ctx.createRadialGradient(W*0.5, H*0.42, 0, W*0.5, H*0.42, Math.max(W,H)*0.8);
+    rg.addColorStop(0, this.rgba(c.colors.accent, 0.20 + 0.10*pulse));
+    rg.addColorStop(0.5, this.rgba(c.colors.accent, 0.05));
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0,0,W,H);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for(let i=0;i<3;i++){
+      ctx.save();
+      ctx.translate(W*0.5, -H*0.25);
+      ctx.rotate(-0.30 + Math.sin(t*0.18 + i*1.7)*0.10 + i*0.16);
+      const lg = ctx.createLinearGradient(0,0,0,H*1.7);
+      lg.addColorStop(0, 'rgba(255,255,255,.05)');
+      lg.addColorStop(0.6, 'rgba(255,255,255,.012)');
+      lg.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath();
+      ctx.moveTo(-W*0.05, 0); ctx.lineTo(W*0.05, 0);
+      ctx.lineTo(W*0.26, H*1.7); ctx.lineTo(-W*0.26, H*1.7);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    // جزيئات الجو
+    this.ambDraw(ctx);
+    // تعتيم أطراف
+    const vg = ctx.createRadialGradient(W*0.5, H*0.5, Math.min(W,H)*0.30, W*0.5, H*0.5, Math.max(W,H)*0.80);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.60)');
+    ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+
+    // ٢) حفرة الشبكة (بانل غائر) قبل الخانات
+    Gl.rr(ctx, 0, 0, W, H, 14);
+    const well = ctx.createLinearGradient(0,0,0,H);
+    well.addColorStop(0,'rgba(0,0,0,.55)'); well.addColorStop(0.5,'rgba(0,0,0,.32)'); well.addColorStop(1,'rgba(0,0,0,.55)');
+    ctx.fillStyle = well; ctx.fill();
+
+    // ٣) الخانات + الرموز
+    const tnow = performance.now()/1000;
+    if(this.state === 'spin'){
+      // لفة البكرات: كل عمود بينزلق ويقف بخبطة
       for(let k=0;k<c.cols;k++){
-        const x = this.pad + k*cw, y = this.pad + r*ch + this.off[r][k];
-        if(y + ch < -4 || y > H + 4) continue;
-        const s = this.grid[r][k];
-        if(s < 0) continue;
-        Gl.rr(ctx, x+1.5, y+1.5, cw-3, ch-3, Math.min(cw,ch)*0.14);
-        ctx.fillStyle = c.colors.cell; ctx.fill();
-        ctx.strokeStyle = c.colors.line; ctx.lineWidth = 1; ctx.stroke();
-        const sy = c.symbols[s];
-        const u = Math.min(cw, ch) * 0.84;
+        // بكرة متصلة: بانل العمود وراه، والرموز بتتحرك فوقه
+        const xk = this.pad + k*cw;
+        const rad0 = Math.min(cw, ch)*0.16;
+        Gl.rr(ctx, xk+1.5, this.pad+1.5, cw-3, H - this.pad*2 - 3, rad0);
+        const pg = ctx.createLinearGradient(0, this.pad, 0, H - this.pad);
+        pg.addColorStop(0, 'rgba(0,0,0,.55)');
+        pg.addColorStop(0.5, this.rgba(c.colors.cell, 0.95));
+        pg.addColorStop(1, 'rgba(0,0,0,.55)');
+        ctx.fillStyle = pg; ctx.fill();
+        ctx.strokeStyle = this.rgba(c.colors.line, 0.75); ctx.lineWidth = 1; ctx.stroke();
+
+        const off = this.colPos[k] || 0;
+        const base = Math.floor(off), frac = off - base;
+        const blur = this.colBlur[k] || 0;
         ctx.save();
-        ctx.translate(x + (cw-u)/2, y + (ch-u)/2);
-        Gl.draw(ctx, u, { shape:sy.shape, m:sy.m, d:sy.d, a:sy.a, t:sy.t });
+        Gl.rr(ctx, xk+1.5, this.pad+1.5, cw-3, H - this.pad*2 - 3, rad0);
+        ctx.clip();
+        for(let j=-1;j<=c.rows;j++){
+          const idx = ((j - base) % c.rows + c.rows) % c.rows;
+          const y = this.pad + j*ch + frac*ch;
+          this.symArt(ctx, xk, y, this.grid[idx][k], blur);
+        }
         ctx.restore();
-        if(this.winSet[r+','+k]){
-          Gl.rr(ctx, x+1.5, y+1.5, cw-3, ch-3, Math.min(cw,ch)*0.14);
-          ctx.strokeStyle = c.colors.win; ctx.lineWidth = Math.max(2, cw*0.05); ctx.stroke();
-        }
-        const key = r + ',' + k;
-        if(this.sticky[key]){
-          Gl.rr(ctx, x+1.5, y+1.5, cw-3, ch-3, Math.min(cw,ch)*0.14);
-          ctx.strokeStyle = '#FF6B2C'; ctx.lineWidth = Math.max(2, cw*0.055); ctx.stroke();
-        } else if(this.marks[key]){
-          const m = Math.min(3, this.marks[key]);
-          const u2 = Math.min(cw, ch) * 0.30;
-          ctx.save();
-          ctx.translate(x + cw - u2*1.05, y + ch - u2*1.05);
-          Gl.draw(ctx, u2, { shape:'flame', m:'#FF6B2C', d:'#7a1f0a', a:'#FFD76A' });
-          ctx.restore();
-          if(m > 1){
-            ctx.fillStyle = '#FFD76A';
-            ctx.font = '800 ' + Math.round(u2*0.62) + 'px system-ui,sans-serif';
-            ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-            ctx.fillText(ar(m), x + cw - 4, y + 3);
-          }
-        }
-        if(this.struck[key]){
-          const u3 = Math.min(cw, ch) * 0.26;
-          ctx.save();
-          ctx.translate(x + 4, y + 4);
-          Gl.draw(ctx, u3, { shape:'bolt', m:'#FFE066', d:'#7a5410' });
-          ctx.restore();
+      }
+    } else {
+      const shake = this.shakeOff || {x:0,y:0};
+      for(let r=0;r<c.rows;r++){
+        for(let k=0;k<c.cols;k++){
+          const x = this.pad + k*cw + shake.x, y = this.pad + r*ch + this.off[r][k] + shake.y;
+          if(y + ch < -4 || y > H + 4) continue;
+          const key = r + ',' + k;
+          this.cellArt(ctx, x, y, this.grid[r][k], {
+            key: key,
+            win: !!this.winSet[key],
+            sticky: !!this.sticky[key],
+            marks: this.marks[key] || 0,
+            struck: !!this.struck[key],
+            bounce: this.bounce[key] || 0,
+            pulse: this.winSet[key] ? (0.5 + 0.5*Math.sin(tnow*11)) : 0
+          });
         }
       }
     }
-    // إطار
-    Gl.rr(ctx, 1, 1, W-2, H-2, 12);
-    ctx.strokeStyle = c.colors.gold; ctx.lineWidth = 2; ctx.stroke();
+
+    // ٤) جزيئات المؤثرات فوق الخانات
+    FX.draw(ctx);
+
+    // ٥) لمعان معدني بيمر على الشبكة
+    ctx.save();
+    Gl.rr(ctx, 0, 0, W, H, 14); ctx.clip();
+    ctx.globalCompositeOperation = 'lighter';
+    const sweep = ((t*0.16) % 1.6) - 0.3;
+    const sg = ctx.createLinearGradient(W*(sweep-0.25), 0, W*(sweep+0.25), H);
+    sg.addColorStop(0,'rgba(255,255,255,0)');
+    sg.addColorStop(0.5,'rgba(255,255,255,.055)');
+    sg.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle = sg; ctx.fillRect(0,0,W,H);
+    ctx.restore();
+
+    // ٦) الإطار الذهبي
+    Gl.rr(ctx, 1, 1, W-2, H-2, 14);
+    const fg = ctx.createLinearGradient(0,0,0,H);
+    fg.addColorStop(0, this.rgba(c.colors.gold, 0.95));
+    fg.addColorStop(0.5, this.rgba(c.colors.gold, 0.55));
+    fg.addColorStop(1, this.rgba(c.colors.gold, 0.95));
+    ctx.strokeStyle = fg; ctx.lineWidth = 2.4; ctx.stroke();
   },
 
   /* ---------- الواجهة ---------- */
@@ -2388,7 +3035,7 @@ const Cluster = {
     byId('c-free').classList.toggle('hidden', !free);
     if(free) byId('c-free-n').textContent = ar(this.free);
     const total = this.totalWin();
-    byId('c-win-n').textContent = total > 0 ? arNum(total) : 'صفر';
+    if(!this._counting) byId('c-win-n').textContent = total > 0 ? arNum(total) : 'صفر';
     byId('c-win').classList.toggle('won', total > 0);
     const b = c.bonus || {};
     const rageBox = byId('c-rage');
@@ -2503,7 +3150,7 @@ const Bonus = {
     byId('bonus-sub').textContent = '٦ اختيارات من ١٢ — كل سمكة تاخد اللي فيها، والجزمة لو طلعت بتخلّص الجولة';
     let html = '<div class="pk-grid">';
     for(let i=0;i<12;i++){
-      html += '<button class="pk" data-i="' + i + '">' +
+      html += '<button class="pk" data-i="' + i + '" aria-label="سمكة ' + ar(i+1) + '">' +
         '<svg viewBox="0 0 64 48" class="pk-fish" aria-hidden="true">' +
           '<path d="M8 24 C16 10 40 10 50 24 C40 38 16 38 8 24 Z" fill="#4FE0C0" stroke="#0d4a68" stroke-width="2"/>' +
           '<path d="M50 24 L62 14 L62 34 Z" fill="#2aa88f" stroke="#0d4a68" stroke-width="2"/>' +
@@ -2516,6 +3163,7 @@ const Bonus = {
     box.innerHTML = html;
     byId('bonus-sheet').classList.remove('hidden');
     byId('bonus-sheet').classList.add('pick-mode');
+    if(window.App && App.say) App.say('صندوق السمك: ستة اختيارات من ١٢');
     const self = this;
     const tiles = box.querySelectorAll('.pk');
     for(let i=0;i<tiles.length;i++){
@@ -2545,6 +3193,7 @@ const Bonus = {
     this.pickLeft--;
     el.classList.add('got');
     el.querySelector('.pk-v').textContent = arNum(val);
+    el.setAttribute('aria-label', 'سمكة ' + ar(i+1) + ': ' + arNum(val) + ' كوين');
     byId('pk-total').textContent = arNum(this.total);
     byId('pk-left').textContent = ar(this.pickLeft);
     // الكسب بيتقيد مع كل دوسة، والجامب فوق بيتحرك معاها
@@ -3086,6 +3735,12 @@ const App = {
     this.game = cfg;
     this.cfg = cfg;
     Sfx.init(); Sfx.resume(); Sfx.click();
+    // ألوان الماكينة للخلفية الحيّة
+    const scrEl = byId(cfg.engine === 'cluster' ? 'screen-cluster' : 'screen-machine');
+    if(scrEl && cfg.colors){
+      scrEl.style.setProperty('--acc-1', hexA(cfg.colors.accent, 0.42));
+      scrEl.style.setProperty('--acc-2', hexA(cfg.colors.gold, 0.22));
+    }
     if(cfg.engine === 'cluster'){
       byId('c-name').textContent = cfg.en;
       byId('c-sub').textContent = cfg.ar;
@@ -3206,6 +3861,7 @@ const App = {
 
   onEnd: function(n){
     this.refresh();
+    if(n > 0) this.say('كسبت ' + arNum(n) + ' كوين');
     if(n === 0){
       byId('m-win-n').textContent = 'صفر';
       byId('m-win').classList.remove('won');
@@ -3267,23 +3923,34 @@ const App = {
   onClusterWin: function(n, lines){
     Sfx.coin();
     if(n >= Cluster.bet * 20) Sfx.win();
+    const el = byId('c-win-n');
+    if(el){
+      Cluster._counting = true;
+      FX.countTo(el, n, 620);
+      FX.pop(byId('c-win'));
+      setTimeout(function(){ Cluster._counting = false; }, 700);
+    }
     this.refresh();
   },
 
   onClusterEnd: function(n){
     this.refresh();
+    if(n > 0) this.say('كسبت ' + arNum(n) + ' كوين');
     if(Cluster.free > 0){
       const id = Cluster.cfg.id;
       this.clearTimers();
       this._freeTimer = setTimeout(function(){
         App._freeTimer = null;
-        if(App.screen === 'cluster' && Cluster.cfg && Cluster.cfg.id === id &&
-           Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
+        if(App.screen !== 'cluster' || !Cluster.cfg || Cluster.cfg.id !== id || Cluster.free <= 0) return;
+        // لو لسه بيتحرك، استنى شوية كمان بدل ما اللفات المجانية تقف
+        if(Cluster.state !== 'idle'){ App.onClusterEnd(n); return; }
+        App.clusterSpin();
       }, 800);
     }
   },
 
   onClusterFree: function(n){
+    this.say('لفات مجانية: ' + ar(n));
     Sfx.special();
     const badge = byId('c-free');
     badge.classList.remove('pulse');
@@ -3293,9 +3960,18 @@ const App = {
     this.clearTimers();
     this._freeTimer = setTimeout(function(){
       App._freeTimer = null;
-      if(App.screen === 'cluster' && Cluster.cfg && Cluster.cfg.id === id &&
-         Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
+      if(App.screen !== 'cluster' || !Cluster.cfg || Cluster.cfg.id !== id || Cluster.free <= 0) return;
+      if(Cluster.state !== 'idle'){ App.onClusterEnd(0); return; }
+      App.clusterSpin();
     }, 900);
+  },
+
+  /* إعلان لقارئ الشاشة — بس لما يكون فيه كسب فعلاً */
+  say: function(msg){
+    const el = byId('live');
+    if(!el) return;
+    el.textContent = '';
+    setTimeout(function(){ el.textContent = msg; }, 30);
   },
 
   toast: function(msg){
@@ -3330,6 +4006,7 @@ const App = {
 
     byId('spin').addEventListener('click', function(){ self.spin(); });
     byId('c-spin').addEventListener('click', function(){ self.clusterSpin(); });
+    byId('c-reels').addEventListener('pointerdown', function(){ if(Cluster.state === 'spin') Cluster.stopNow(); });
     byId('c-minus').addEventListener('click', function(){ if(Cluster.state === 'idle'){ Cluster.setBet(-1); Sfx.click(); } });
     byId('c-plus').addEventListener('click', function(){ if(Cluster.state === 'idle'){ Cluster.setBet(1); Sfx.click(); } });
     byId('c-max').addEventListener('click', function(){ if(Cluster.state === 'idle'){ Cluster.maxBet(); Sfx.click(); } });
