@@ -2187,8 +2187,10 @@ const Cluster = {
       this.winSet = this.winCellsOf(res.wins);
       const add = res.wins.reduce(function(a,w){ return a + w.pay; }, 0);
       this.lastLines = this.lastLines.concat(res.wins);
-      // الإجمالي مصدره الشرايب نفسها، ونفس الرقم هو اللي بيتحاسب عليه الرصيد
-      this.spinWin = this.totalWin();
+      // الإجمالي = مجموع الشرايب بعد ما الكاسكيد الجديد اتضاف.
+      // مفيش مقارنة هنا: المقارنة في totalWin بتحصل قبل الإضافة، فبتطلع
+      // فرق دايمًا (فرق = مكسب الكاسكيد الجديد). التصحيح والتحذير في syncUI.
+      this.spinWin = sumPays(this.lastLines);
       if(this.spinWin > (Save.d.best || 0)){ Save.d.best = this.spinWin; }
       Save.addCoins(add);
       Save.flush();
