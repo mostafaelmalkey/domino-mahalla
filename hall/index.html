@@ -370,6 +370,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   white-space:nowrap;box-shadow:0 3px 0 var(--shadow);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* في الصالة التوست في نص الشاشة، وفي الماكينات تحت الهيدر */
+body.hall-view .toast{top:50%;transform:translate(-50%,-40%)}
+body.hall-view .toast.show{transform:translate(-50%,-50%)}
 .wl s{text-decoration:none;color:#8a7ab0;font-size:.56rem}
 .wl u.ln{
   text-decoration:none;font-weight:800;color:#160e24;background:#cfc2e2;
@@ -495,6 +498,50 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,184,75,0)}
 }
 .m-free.pulse{animation:freePulse .9s ease-out 2}
+
+/* ---------- شريط البونص اليومي ---------- */
+.w-plus{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#2e7d32;border:1px solid #4caf50;color:#eaffea;
+  font-size:1.05rem;font-weight:900;line-height:1;
+  box-shadow:0 2px 0 #14360f;
+}
+.w-plus:active{transform:translateY(2px);box-shadow:none}
+.bonus-bar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;
+  margin:8px 12px;padding:9px 12px;border-radius:11px;
+  background:linear-gradient(180deg,#2a1a0c 0%,#1b1206 100%);
+  border:1px solid var(--gold-d);
+  box-shadow:0 3px 0 var(--shadow);
+  text-align:start;
+}
+.bonus-bar:active{transform:translateY(2px);box-shadow:none}
+.bonus-bar.ready{
+  background:linear-gradient(180deg,#3a2410 0%,#22150a 100%);
+  border-color:var(--gold);
+}
+.bb-i{font-size:1.25rem;color:var(--gold)}
+.bb-txt{flex:1;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.bb-txt b{font-size:.82rem;color:var(--gold-l)}
+.bb-txt small{font-size:.6rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.bb-go{
+  flex:0 0 auto;padding:.42em .85em;border-radius:8px;font-size:.7rem;font-weight:800;
+  background:var(--gold);color:#2a1b04;border:1px solid #c99a3c;
+}
+.bonus-bar:not(.ready) .bb-go{background:var(--panel-2);color:#6f6386;border-color:var(--line)}
+
+/* ---------- لوحة المعلومات ---------- */
+.info-body{padding:6px 0 4px}
+.stat{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid #1c1330;font-size:.78rem;color:#cfc2e2;
+}
+.stat b{color:var(--gold-l);font-weight:800;font-variant-numeric:tabular-nums}
+.stat-note{font-size:.62rem;line-height:1.7;color:var(--dim);padding-top:10px}
+.vip-line{font-size:.78rem;color:#e6dcc8;padding:8px 0}
+.vip-bar{height:10px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
+.vip-bar i{display:block;height:100%;background:var(--gold);border-radius:5px}
 </style>
 </head>
 <body>
@@ -520,15 +567,20 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="wallets">
         <span class="w-chip"><svg class="i"><use href="#i-gem"/></svg><b id="w-gems">٠</b></span>
         <span class="w-chip gold"><span class="coin"></span><b id="w-coins">٠</b></span>
+        <button class="w-plus" id="w-plus" aria-label="المزيد من الكوينز">+</button>
       </div>
     </header>
 
-    <div class="offers" id="offers"></div>
+    <button class="bonus-bar" id="bonus-bar">
+      <svg class="i bb-i"><use href="#i-gift"/></svg>
+      <span class="bb-txt"><b id="bb-title">المزيد من الكوينز</b><small id="bb-sub">بونص يومي ٥٬٠٠٠ كوين</small></span>
+      <span class="bb-go" id="bb-go">استلم</span>
+    </button>
 
     <div class="hall-body">
       <div class="rail">
         <button class="rail-tab on"><svg class="i rt-i"><use href="#i-gift"/></svg><span>ألعاب<br>المكافآت</span></button>
-        <button class="rail-tab"><svg class="i rt-i"><use href="#i-grid"/></svg><span>ألعاب<br>مصغرة</span></button>
+        <button class="rail-tab" id="rail-cups"><svg class="i rt-i"><use href="#i-star"/></svg><span>الكؤوس<br>والإحصائيات</span></button>
       </div>
       <div class="hall-main">
         <div class="cards" id="cards"></div>
@@ -640,6 +692,18 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   </div>
 </div>
 
+<!-- ================= لوحة معلومات ================= -->
+<div class="pay-sheet hidden" id="info-sheet">
+  <div class="pay-box">
+    <div class="pay-hd">
+      <b id="info-title">عنوان</b>
+      <span id="info-sub"></span>
+      <button class="pay-x" id="info-x">إغلاق</button>
+    </div>
+    <div class="info-body" id="info-body"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast"></div>
 <script>/* ===================================================================
    أدوات عامة: أرقام عربية-هندية، صوت، تخزين
@@ -715,19 +779,20 @@ const Sfx = {
 /* ---------- تخزين محلي ---------- */
 const SAVE_KEY = 'rewards_hall_v1';
 const Save = {
-  d: { coins: 1500, gems: 120, level: 7, xp: 0, best: 0, spins: 0, daily: { bonus: '', gift: '' } },
+  d: { coins: 25000, gems: 120, level: 7, xp: 0, best: 0, spins: 0, lastBonus: 0, daily: { bonus: '', gift: '' } },
   load: function(){
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if(raw){
         const parsed = JSON.parse(raw);
         if(parsed && typeof parsed === 'object'){
-          this.d.coins = typeof parsed.coins === 'number' ? parsed.coins : 1500;
+          this.d.coins = typeof parsed.coins === 'number' ? parsed.coins : 25000;
           this.d.gems = typeof parsed.gems === 'number' ? parsed.gems : 120;
           this.d.level = parsed.level || 7;
           this.d.xp = parsed.xp || 0;
           this.d.best = parsed.best || 0;
           this.d.spins = parsed.spins || 0;
+          this.d.lastBonus = parsed.lastBonus || 0;
           this.d.daily = parsed.daily || { bonus: '', gift: '' };
         }
       }
@@ -2106,15 +2171,13 @@ const Cluster = {
    =================================================================== */
 const GAMES = MACHINE_LIST.map(function(id){ return MACHINES[id]; });
 
-const OFFERS = [
-  { t:'مونوبولي', c:'#c9922a' },
-  { t:'الحظ', c:'#3fb0c8' },
-  { t:'جمال', c:'#e0568f' },
-  { t:'الكنوز', c:'#e8b84b' },
-  { t:'الكنز الغامض', c:'#9d6be0' },
-  { t:'عروض', c:'#e0563f' },
-  { t:'هدايا', c:'#7cc94b' }
-];
+/* بونص الكوينز — مفيش فلوس حقيقية، كلها كوينز جوه اللعبة */
+const BONUS = {
+  amount: 5000,
+  period: 24 * 60 * 60 * 1000,
+  rescue: 500,
+  minBet: 100
+};
 
 const CHAT_POOL = [
   ['أحمد_٢٣', 'جبت ٤٠٠ على صاعقة زيوس والله'],
@@ -2216,7 +2279,7 @@ const App = {
 
   init: function(){
     Save.load();
-    this.renderOffers();
+    document.body.classList.add('hall-view');
     this.renderCards();
     this.refresh();
     this.chatRows = [CHAT_POOL[0], CHAT_POOL[1], CHAT_POOL[2]];
@@ -2252,7 +2315,7 @@ const App = {
     this.jp.mega += 3 * sec;
     this.jp.mini += 1 * sec;
     this.jp.fast += 0.4 * sec;
-    if(this.screen === 'hall') this.renderJackpots();
+    if(this.screen === 'hall'){ this.renderJackpots(); this.renderBonusBar(); }
     if(this.vipLeft > 0){
       this.vipLeft -= sec;
       const h = Math.floor(this.vipLeft/3600), m = Math.floor((this.vipLeft%3600)/60), s = this.vipLeft%60;
@@ -2270,13 +2333,84 @@ const App = {
   },
 
   /* ---------- الصالة ---------- */
-  renderOffers: function(){
-    let html = '';
-    for(let i=0;i<OFFERS.length;i++){
-      html += '<button class="offer' + (i === 0 ? ' on' : '') + '" data-offer="' + i + '">' +
-        '<i style="background:' + OFFERS[i].c + '"></i>' + OFFERS[i].t + '</button>';
+  /* ---------- بونص الكوينز ---------- */
+  bonusState: function(){
+    const coins = Save.d.coins;
+    if(coins < BONUS.minBet) return { mode:'rescue', left:0 };
+    const since = Date.now() - (Save.d.lastBonus || 0);
+    if(since >= BONUS.period) return { mode:'ready', left:0 };
+    return { mode:'wait', left:BONUS.period - since };
+  },
+
+  renderBonusBar: function(){
+    const st = this.bonusState();
+    const bar = byId('bonus-bar'), title = byId('bb-title'), sub = byId('bb-sub'), go = byId('bb-go');
+    if(!bar) return;
+    bar.classList.toggle('ready', st.mode !== 'wait');
+    if(st.mode === 'rescue'){
+      title.textContent = 'رصيدك خلص';
+      sub.textContent = 'خد ' + arNum(BONUS.rescue) + ' كوين وكمّل لعب';
+      go.textContent = 'استلم';
+    } else if(st.mode === 'ready'){
+      title.textContent = 'المزيد من الكوينز';
+      sub.textContent = 'بونص يومي ' + arNum(BONUS.amount) + ' كوين';
+      go.textContent = 'استلم';
+    } else {
+      title.textContent = 'البونص اليومي';
+      const t = Math.floor(st.left / 1000);
+      const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = t % 60;
+      const pad = function(v){ return v < 10 ? '٠' + ar(v) : ar(v); };
+      sub.textContent = 'استلمته · البونص الجاي بعد ' + pad(h) + ':' + pad(m) + ':' + pad(sec);
+      go.textContent = 'بعدين';
     }
-    byId('offers').innerHTML = html;
+  },
+
+  claimBonus: function(){
+    const st = this.bonusState();
+    if(st.mode === 'wait'){ this.toast('البونص لسه مش جاهز'); return; }
+    if(st.mode === 'rescue'){
+      Save.addCoins(BONUS.rescue);
+      this.toast('خد ' + arNum(BONUS.rescue) + ' كوين');
+    } else {
+      Save.addCoins(BONUS.amount);
+      Save.d.lastBonus = Date.now();
+      Save.flush();
+      this.toast('تم · ' + arNum(BONUS.amount) + ' كوين');
+      Sfx.special();
+    }
+    this.refresh();
+  },
+
+  showInfo: function(title, sub, html){
+    byId('info-title').textContent = title;
+    byId('info-sub').textContent = sub || '';
+    byId('info-body').innerHTML = html;
+    byId('info-sheet').classList.remove('hidden');
+    Sfx.click();
+  },
+
+  hideInfo: function(){
+    byId('info-sheet').classList.add('hidden');
+  },
+
+  showStats: function(){
+    const lvl = Save.d.level || 1;
+    this.showInfo('الكؤوس والإحصائيات', 'كل حاجة جوه اللعبة', 
+      '<div class="stat"><span>اللفات</span><b>' + arNum(Save.d.spins || 0) + '</b></div>' +
+      '<div class="stat"><span>أعلى فوز</span><b>' + arNum(Save.d.best || 0) + '</b></div>' +
+      '<div class="stat"><span>الرصيد</span><b>' + arNum(Save.d.coins) + '</b></div>' +
+      '<div class="stat"><span>اللفل</span><b>' + ar(lvl) + '</b></div>' +
+      '<div class="stat-note">الكوينز دي جوه اللعبة بس — مفيش كاش أوت ولا فلوس حقيقية.</div>');
+  },
+
+  showVip: function(){
+    const lvl = Save.d.level || 1;
+    const need = 10;
+    const pct = Math.min(100, Math.round(lvl / need * 100));
+    this.showInfo('تجربة ملكية', 'VIP ٣',
+      '<div class="vip-line">بتفتح على لفل ' + ar(need) + ' — إنت لفل ' + ar(lvl) + '</div>' +
+      '<div class="vip-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="stat-note">لما توصل: لفة افتتاحية أكبر، وبونص يومي مضاعف.</div>');
   },
 
   fitGrid: function(){
@@ -2368,6 +2502,7 @@ const App = {
   },
 
   refresh: function(){
+    this.renderBonusBar();
     byId('w-coins').textContent = arNum(Save.d.coins);
     byId('w-gems').textContent = arNum(Save.d.gems);
     byId('top-level').textContent = 'لفل ' + ar(Save.d.level);
@@ -2386,6 +2521,7 @@ const App = {
     byId('screen-machine').classList.toggle('hidden', scr !== 'machine');
     byId('screen-cluster').classList.toggle('hidden', scr !== 'cluster');
     this.screen = scr;
+    document.body.classList.toggle('hall-view', scr === 'hall');
     const self = this;
     if(scr === 'hall'){
       this.refresh();
@@ -2626,23 +2762,16 @@ const App = {
       const c = e.target.closest('[data-game]');
       if(c) self.openMachine(c.getAttribute('data-game'));
       const vip = e.target.closest('#vip');
-      if(vip) self.toast('الوصول المبكر لسه مقفول');
+      if(vip) self.showVip();
     });
 
-    byId('offers').addEventListener('click', function(e){
-      const o = e.target.closest('[data-offer]');
-      if(o) self.toast('العرض ده لسه مش جاهز');
-    });
+    byId('bonus-bar').addEventListener('click', function(){ self.claimBonus(); });
+    byId('w-plus').addEventListener('click', function(){ self.claimBonus(); });
+    byId('rail-cups').addEventListener('click', function(){ self.showStats(); });
+    byId('info-x').addEventListener('click', function(){ self.hideInfo(); });
+    byId('info-sheet').addEventListener('click', function(e){ if(e.target === this) self.hideInfo(); });
 
     byId('cards').addEventListener('scroll', function(){ self.syncMore(); });
-
-    const railTabs = document.querySelectorAll('.rail-tab');
-    for(let i=0;i<railTabs.length;i++){
-      railTabs[i].addEventListener('click', function(){
-        if(this.classList.contains('on')) return;
-        self.toast('قسم الألعاب المصغرة لسه مش مبني');
-      });
-    }
 
     byId('m-back').addEventListener('click', function(){ self.go('hall'); });
     byId('c-back').addEventListener('click', function(){ self.go('hall'); });
