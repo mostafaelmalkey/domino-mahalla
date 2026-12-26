@@ -441,6 +441,16 @@ body{
   transform:scale(1.5);animation:ghostpulse 2.2s ease-in-out infinite}
 @keyframes ghostpulse{0%,100%{opacity:.6}50%{opacity:.78}}
 
+/* --- narrow phones: the top bar has to fit 360 without wrapping the chips --- */
+@media (max-width:380px){
+  .topbar{gap:4px}
+  .topbar .meta #chipMode{display:none}
+  .topbar .meta span{font-size:10px;padding:3px 6px}
+  .topbar .score .num{padding:1px 10px 3px;column-gap:9px}
+  .topbar .score .us,.topbar .score .them{font-size:24px}
+  .topbar .score{gap:4px}
+}
+
 /* --- landscape: board left, controls right, never overlapping the felt --- */
 .side{display:contents}
 @media (orientation:landscape) and (max-height:600px){
