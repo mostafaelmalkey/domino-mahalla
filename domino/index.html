@@ -272,8 +272,12 @@ body{
 /* ===== domino table, built to TABLE-SPEC (390 reference, cqw units) ===== */
 .app{container-type:inline-size}
 
-/* --- table block 366x450, rail 14, felt 338x422 --- */
-.tablewrap{position:relative;flex:none;width:93.85cqw;height:98.7cqw;margin:12.6cqw auto 0}
+/* --- table block 366x450, rail 14, felt 338x422 ---
+   the height is an UPPER BOUND, not a fixed size: the board is the only flexible
+   item in the column, so when the top bar + status + hand + controls need more
+   room than the screen has, flex shrinks the board and the felt keeps whatever
+   is left. Never raise a cap to fix an overflow - let the felt give. */
+.tablewrap{position:relative;flex:0 1 auto;width:93.85cqw;height:98.7cqw;min-height:112px;margin:12.6cqw auto 0}
 .rail{position:absolute;inset:0;border-radius:6.67cqw;
   background:linear-gradient(180deg,#a9722c,#8a5a1f 18%,#5a3410 55%,#33190a);
   box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 1.5px 0 rgba(255,214,138,.55);
@@ -330,7 +334,7 @@ body{
 .chip2 .fan i{width:1.6cqw;height:3.1cqw}
 
 /* --- my plate inside the tray --- */
-.mebar{display:flex;justify-content:center;padding:0 0 .6cqw;position:relative;z-index:8}
+.mebar{display:flex;justify-content:center;padding:0 0 .6cqw;position:relative;z-index:8;flex:0 0 auto}
 .mebar .plate{height:8.4cqw;opacity:1;gap:1.6cqw;padding:0 2.2cqw;max-width:92cqw;
   background:linear-gradient(180deg,rgba(76,55,163,.45),rgba(26,15,63,.6))}
 .mebar .plate .pav{width:6.6cqw;height:6.6cqw}
@@ -342,7 +346,7 @@ body{
 .handwrap{flex:none;width:93.85cqw;margin:0 auto;padding:1.2cqw 1.8cqw .8cqw;border-radius:4.1cqw 4.1cqw 0 0;
   background:radial-gradient(100% 120% at 50% 0%,#1c5f4e,#12463a 60%,#0c332b);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 -6px 18px rgba(0,0,0,.35)}
-.hand{display:flex;justify-content:center;align-items:flex-end;gap:var(--hg,4px);flex-wrap:nowrap;max-width:100%}
+.hand{display:flex;justify-content:center;align-items:flex-end;gap:var(--hg,4px);flex-wrap:nowrap;max-width:100%;min-height:0}
 .hand .tile{width:var(--hw,13.33cqw);height:var(--hh,26.67cqw);flex:none}
 .hand .tile.sel{transform:translateY(-3.1cqw)}
 .hand .tile:not(.dead):not(.sel){box-shadow:0 0 0 .5cqw #ffd479,0 3px 6px rgba(0,0,0,.45) !important}
@@ -428,7 +432,7 @@ body{
 
 /* short phones: the table gives up height so nothing falls off the screen */
 @media (orientation:portrait) and (max-height:700px){
-  .tablewrap{height:68cqw;margin-top:10cqw}
+  .tablewrap{height:68cqw;margin-top:10cqw;min-height:104px}
   .felt{padding:8cqw 2cqw 6cqw 3cqw}
   .status{min-height:4.6cqw !important;font-size:14px !important;margin-bottom:.8cqw;max-height:28px}
   .mebar .plate{height:8cqw}
@@ -464,7 +468,7 @@ body{
     padding:calc(6px + env(safe-area-inset-top)) 12px calc(6px + env(safe-area-inset-bottom))}
   .topbar{flex:0 0 100%;order:0}
   .tablewrap{order:1;flex:0 0 auto;container-type:inline-size;
-    width:calc((100dvh - 74px) * 0.93);height:calc(100dvh - 74px);margin:0}
+    width:calc((100dvh - 84px) * 0.93);height:calc(100dvh - 84px);margin:0;min-height:0}
   .side{display:flex;order:2;flex:1 1 0;min-width:0;flex-direction:column;
     justify-content:flex-start;gap:0;height:calc(100dvh - 84px);overflow:hidden}
   .oppnote{padding:0 6px;margin:0}
@@ -1196,6 +1200,10 @@ function render(){
   }
   arText($('table'));
 }
+// Arabic-Indic numerals: the DOM sweep below only sees text nodes inside the table
+// and the sheets. Anything drawn OUTSIDE the DOM - canvas (the share card), share
+// strings, export text, clipboard text - must call ar() itself at the source.
+// Three defects have come from this gap already; do not add a fourth.
 function arText(root){
   if(!root) return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[];
@@ -1249,12 +1257,18 @@ function renderSeats(){
     const top=$('seatTop'); if(top){ top.innerHTML=plateHTML(G.players[a],a,turnOf(a),false); __seatEls[a]=top; }
   }
   const me=$('seatMe');
-  if(me&&G.players[0]){
-    const p=G.players[0], turn=turnOf(0);
-    me.innerHTML='<div class="plate'+(turn?' turn':'')+'" data-seat="0">'+
-      '<div class="pav">'+avatarSVG('إ',0)+'<span class="ring"></span></div>'+
-      '<div class="col"><b class="nm">'+(G.players.filter(q=>q.human).length>1?p.name:'إنت')+'</b>'+
-      '<span class="ct">'+ar(p.hand.length)+' حجر · '+ar(G.scores[0])+' : '+ar(G.target)+'</span></div></div>';
+  // the plate under the table is the player who is playing RIGHT NOW: in local
+  // pass-and-play the hand bar already follows activeHuman(), so the plate and its
+  // count have to follow the same seat in the same tick, or the count lies.
+  const meSeat=(activeHuman()!=null)?activeHuman():humanSeat();
+  if(me&&G.players[meSeat]){
+    const p=G.players[meSeat], turn=turnOf(meSeat);
+    const local=G.players.filter(q=>q.human).length>1;
+    const initial=local?(p.name||'?').trim().charAt(0):'إ';
+    me.innerHTML='<div class="plate'+(turn?' turn':'')+'" data-seat="'+meSeat+'">'+
+      '<div class="pav">'+avatarSVG(initial,meSeat)+'<span class="ring"></span></div>'+
+      '<div class="col"><b class="nm">'+(local?p.name:'إنت')+'</b>'+
+      '<span class="ct">'+ar(p.hand.length)+' حجر · '+ar(G.scores[p.team])+' : '+ar(G.target)+'</span></div></div>';
   }
 }
 
@@ -1719,14 +1733,16 @@ function shareCard(){
   x.fillStyle='#f8f1e4';x.font='bold 150px Cairo, system-ui, sans-serif';
   x.fillText(ar(G.scores[0])+' – '+ar(G.scores[1]),450,470);
   x.font='32px Cairo, system-ui, sans-serif';x.fillStyle='#9fb0b6';
-  x.fillText(G.round+' جولة',450,530);
+  x.fillText(ar(G.round)+' جولة',450,530);
   // tiles row
-  const tiles=[42,25,33,11];
+  // tile ids are a*7+b with a<=b, so only those exist (42 is not a tile: it
+  // used to throw here and kill the whole share). Keep a guard anyway.
+  const tiles=[0,25,33,48];
   let tx=450-(tiles.length*90)/2;
   tiles.forEach(id=>{
+    const t=T[id]; if(!t) return;
     x.fillStyle='#f8f1e4';x.fillRect(tx,620,78,150);
     x.fillStyle='#16232a';
-    const t=T[id];
     drawPips(x,tx+8,628,62,66,t.a); drawPips(x,tx+8,700,62,66,t.b);
     x.fillStyle='#c8b898';x.fillRect(tx,693,78,3);
     tx+=90;
