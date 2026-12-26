@@ -1242,6 +1242,8 @@ const TIMING = {
   countUp: 620,         // مدة عدّاد الفوز (ms)
   winFrames: 110        // كام فريم نفضل نرسم بعد آخر حركة
 };
+/* عتبات شرائح مكسب الكلاستر: [صغيرة، متوسطة، كبيرة] */
+let PAY_TIERS = [10, 12, 15];
 function reelDur(i, n){ return TIMING.spinTotal - (n - 1 - i) * TIMING.reelStagger; }
 
 /* ===================================================================
@@ -2615,8 +2617,8 @@ const MACHINES = {
     engine:'cluster', cols:6, rows:5, minMatch:8, diag:true,
     bets:[100,250,500,1000,2500], scale:2.33,
     ladder:[1,2,3,5,8,12],
-    free:{ trigger:4, spins:10, mult:3 },
-    bonus:{ type:'zeus', wilds:3, mults:[3,5,10], retrigger:3, retriggerChance:0.35 },
+    free:{ trigger:4, spins:11, mult:3 },
+    bonus:{ type:'zeus', wilds:3, mults:[3,6,10], retrigger:3, retriggerChance:0.35 },
     hint:'كل كسب بيملّي شريط الغضب · لما يكمل بتاخد ٣ لفات ×٥',
     colors:{ bg1:'#1B1035', bg2:'#2E1B5E', reel:'#3B2A6B', gold:'#F5C542', accent:'#8A5CF6', win:'#FFD76A', cell:'#2A1B52', line:'#4B3580' },
     symbols:[
@@ -2753,7 +2755,6 @@ const SYM_IMG = {};
 const MACHINE_BG = {};
 function loadArt(){
   if(typeof Image === 'undefined') return;
-  for(const k in SYM_IMG) delete SYM_IMG[k];
   function trim(im){
     try{
       const cv = document.createElement('canvas');
@@ -2777,6 +2778,7 @@ function loadArt(){
   function load(map, prefix){
     for(const k in map){
       const key = prefix + k;
+      if(SYM_IMG[key]) continue;
       const im = new Image();
       im.decoding = 'async';
       im.onload = function(){ trim(im); };
@@ -2790,7 +2792,7 @@ function loadArt(){
   if(typeof HADES_ART !== 'undefined') load(HADES_ART, 'hd:');
   if(typeof SPARTAN_ART !== 'undefined') load(SPARTAN_ART, 'sp:');
   if(typeof STORM_ART !== 'undefined') load(STORM_ART, 'st:');
-  function bg(uri, id){ const im = new Image(); im.src = uri; im.onload = function(){ MACHINE_BG[id] = im; }; }
+  function bg(uri, id){ if(MACHINE_BG[id]) return; const im = new Image(); im.src = uri; im.onload = function(){ MACHINE_BG[id] = im; }; }
   if(typeof ZEUS_BG !== 'undefined') bg(ZEUS_BG, 'olympus');
   if(typeof EGYPT_BG !== 'undefined') bg(EGYPT_BG, 'egypt');
   if(typeof BASS_BG !== 'undefined') bg(BASS_BG, 'bass');
@@ -3512,7 +3514,9 @@ const Cluster = {
   },
 
   payIndex: function(n){
-    return n >= 15 ? 3 : n >= 12 ? 2 : n >= 10 ? 1 : 0;
+    // العتبات بتتحكم في الـRTP من غير ما تغيّر الأرقام المعروضة (الشريط بياخد أعلى شريحة)
+    const t = (typeof PAY_TIERS !== 'undefined') ? PAY_TIERS : [9, 11, 13];
+    return n >= t[2] ? 3 : n >= t[1] ? 2 : n >= t[0] ? 1 : 0;
   },
 
   evaluate: function(){
@@ -4956,7 +4960,7 @@ const App = {
       else if(im.complete){ done(); }
       else { im.addEventListener('load', done); im.addEventListener('error', done); }
     }
-    setTimeout(function(){ self.artReady = true; }, 3000);
+    setTimeout(function(){ self.artReady = true; }, 1500);
   },
 
   loop: function(ts){
@@ -5343,10 +5347,27 @@ const App = {
     }
   },
 
+  /* صور كل ماكينة في ملف لوحدها — بتيجي أول ما اللاعب يدخل الماكينة */
+  needArt: function(id){
+    const files = { egypt:'art-egypt.js', bass:'art-bass.js', hades:'art-hades.js', kratos:'art-kratos.js', seth:'art-seth.js' };
+    const src = files[id];
+    if(!src) return;
+    if(!this._artFiles) this._artFiles = {};
+    if(this._artFiles[id]) return;
+    this._artFiles[id] = true;
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = function(){ try{ App.applyArt(); }catch(e){} };
+    s.onerror = function(){ App._artFiles[id] = false; };
+    document.head.appendChild(s);
+  },
+
   openMachine: function(id){
     this.clearTimers();
     const cfg = machineById(id);
     if(!cfg) return;
+    this.needArt(id);
     this.game = cfg;
     this.cfg = cfg;
     Sfx.init(); Sfx.resume(); Sfx.click();
@@ -5647,7 +5668,7 @@ const App = {
   spin: function(){
     // قفل: أي دوسة تانية قبل ما اللفة تخلص بتترمي
     if(this._spinLock) return;
-    if(!this.artReady || !this.artReadyFor(Slots.cfg && Slots.cfg.id)){
+    if(!this.artReadyFor(Slots.cfg && Slots.cfg.id)){
       this._spinLock = true;
       setTimeout(function(){ App._spinLock = false; if(App.screen === 'machine' && Slots.state === 'idle') App.spin(); }, 120);
       return;
@@ -5675,7 +5696,7 @@ const App = {
   /* ---------- ماكينة التجميع الحر ---------- */
   clusterSpin: function(){
     if(this._spinLock) return;
-    if(!this.artReady || !this.artReadyFor(Cluster.cfg && Cluster.cfg.id)){
+    if(!this.artReadyFor(Cluster.cfg && Cluster.cfg.id)){
       this._spinLock = true;
       setTimeout(function(){ App._spinLock = false; if(App.screen === 'cluster' && Cluster.state === 'idle') App.clusterSpin(); }, 120);
       return;
@@ -5918,8 +5939,8 @@ App.init();
   function go(){
     if(started) return;
     started = true;
-    // الأول: أصول الواجهة + رموز أول ماكينة، وبعدين باقي الماكينات في الخلفية
-    grab('art.js', function(){ grab('art2.js', null); });
+    // أصول الواجهة + رموز زيوس بس. صور كل ماكينة تانية بتيجي أول ما اللاعب يدخلها
+    grab('art.js', null);
   }
   if(document.readyState === 'complete') setTimeout(go, 0);
   else window.addEventListener('load', function(){ setTimeout(go, 0); });
