@@ -361,14 +361,22 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .spin-btn .i{font-size:1.05em}
 .spin-btn.off{background:var(--panel-2);color:#6f6386;border-color:var(--line);box-shadow:0 3px 0 var(--shadow)}
 
+/* التوست فوق خالص، تحت الهيدر — مش فوق أزرار اللعب */
 .toast{
-  position:fixed;left:50%;bottom:calc(var(--safe-b) + 90px);transform:translate(-50%,8px);
-  z-index:60;padding:.55em 1.1em;border-radius:9px;font-size:.82rem;font-weight:700;
+  position:fixed;left:50%;top:calc(var(--safe-t) + 62px);transform:translate(-50%,-8px);
+  z-index:70;padding:.55em 1.1em;border-radius:9px;font-size:.82rem;font-weight:700;
   background:var(--panel-2);border:1px solid var(--gold-d);color:var(--gold-l);
   opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
   white-space:nowrap;box-shadow:0 3px 0 var(--shadow);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.wl s{text-decoration:none;color:#8a7ab0;font-size:.56rem}
+.wl u.ln{
+  text-decoration:none;font-weight:800;color:#160e24;background:#cfc2e2;
+  border-radius:4px;padding:0 3px;font-size:.56rem;line-height:1.5;
+}
+.wl .nm{color:#fff3d0;font-weight:800}
+.wl .mu{color:#8a7ab0}
 
 @media (max-height:660px){
   .brand h1{font-size:.95rem}
@@ -480,6 +488,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .pay-btn.wide{flex:1;padding:.62em 0;font-size:.66rem}
 #screen-cluster .m-pay{padding-top:8px}
 #screen-cluster .c-stage{flex:1 1 auto;padding:8px 6px}
+
+@keyframes freePulse{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,184,75,.55)}
+  40%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(232,184,75,0)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,184,75,0)}
+}
+.m-free.pulse{animation:freePulse .9s ease-out 2}
 </style>
 </head>
 <body>
@@ -1539,10 +1554,10 @@ const Slots = {
         for(let r=0;r<c.cols;r++) if(g[r][line[r]] !== wild) allWild = false;
         if(!allWild) base = null;
       }
-      let count = 0;
+      let count = 0, wc = 0;
       for(let r=0;r<c.cols;r++){
         const s = g[r][line[r]];
-        if(s === wild){ count++; continue; }
+        if(s === wild){ count++; wc++; continue; }
         if(base === null){ base = s; count++; continue; }
         if(s === base) count++; else break;
       }
@@ -1552,7 +1567,7 @@ const Slots = {
         const pay = this.linePay(base, count);
         if(pay > 0){
           total += pay;
-          lines.push({ li:li, sym:base, count:count, pay:pay });
+          lines.push({ li:li, sym:base, count:count, base:count - wc, wild:wc, pay:pay });
           for(let r=0;r<count;r++) cells[r + ',' + line[r]] = true;
         }
       }
@@ -1802,14 +1817,14 @@ const Cluster = {
     }
     if(bestSym >= 0){
       const n = counts[bestSym] + wilds;
-      wins.push({ sym:bestSym, count:n, pay:Math.round(bestPay) });
+      wins.push({ sym:bestSym, count:n, base:counts[bestSym], wild:wilds, pay:Math.round(bestPay) });
       used[bestSym] = true;
     }
     // الباقي من غير وايلد
     for(let i=0;i<sy.length;i++){
       if(i === wild || i === scat || used[i] || !sy[i].pay) continue;
       if(counts[i] >= c.minMatch){
-        wins.push({ sym:i, count:counts[i], pay:Math.round(sy[i].pay[this.payIndex(counts[i])] * (c.scale||1) * this.bet * this.mult) });
+        wins.push({ sym:i, count:counts[i], base:counts[i], wild:0, pay:Math.round(sy[i].pay[this.payIndex(counts[i])] * (c.scale||1) * this.bet * this.mult) });
       }
     }
     // السكاتر
@@ -2015,11 +2030,16 @@ const Cluster = {
     const btn = byId('c-spin');
     btn.classList.toggle('off', !this.canSpin());
     let html = '';
+    let wildName = 'وايلد';
+    for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].wild) wildName = c.symbols[i].name;
     for(let i=0;i<this.lastLines.length && i<4;i++){
       const w = this.lastLines[i];
       const col = LINE_COLORS[i % LINE_COLORS.length];
-      html += '<span class="wl"><i style="background:' + col + '"></i><b>' + ar(w.count) + '</b> ' +
-              c.symbols[w.sym].name + '<em>' + arNum(w.pay) + '</em></span>';
+      html += '<span class="wl"><i style="background:' + col + '"></i>' +
+        '<span class="nm">' + c.symbols[w.sym].name + '</span>' +
+        '<span class="mu">×</span><u>' + ar(w.base) + '</u>' +
+        (w.wild > 0 ? '<s>+' + ar(w.wild) + ' ' + wildName + '</s>' : '') +
+        '<span class="mu">=</span><em>' + arNum(w.pay) + '</em></span>';
     }
     byId('c-lines').innerHTML = html;
   },
@@ -2436,9 +2456,14 @@ const App = {
     for(let i=0;i<n && i<4;i++){
       const wl = lines[i];
       const col = LINE_COLORS[i % LINE_COLORS.length];
-      html += '<span class="wl"><i style="background:' + col + '"></i><u>' + ar(i+1) + '</u>' +
-        '<b>' + ar(wl.count) + '</b> ' + c.symbols[wl.sym].name +
-        '<em>' + arNum(wl.pay) + '</em></span>';
+      let wn = 'وايلد';
+      for(let k=0;k<c.symbols.length;k++) if(c.symbols[k].wild) wn = c.symbols[k].name;
+      html += '<span class="wl"><i style="background:' + col + '"></i>' +
+        '<u class="ln">' + ar(wl.li + 1) + '</u>' +
+        '<span class="nm">' + c.symbols[wl.sym].name + '</span>' +
+        '<span class="mu">×</span><u>' + ar(wl.base) + '</u>' +
+        (wl.wild > 0 ? '<s>+' + ar(wl.wild) + ' ' + wn + '</s>' : '') +
+        '<span class="mu">=</span><em>' + arNum(wl.pay) + '</em></span>';
     }
     if(n > 4) html += '<span class="wl more">+' + ar(n-4) + ' خط</span>';
     byId('m-lines').innerHTML = html;
@@ -2459,7 +2484,13 @@ const App = {
   },
 
   onFree: function(n, awarded){
-    if(awarded){ this.toast('لفات مجانية!'); Sfx.special(); }
+    if(awarded){
+      Sfx.special();
+      const badge = byId('m-free');
+      badge.classList.remove('pulse');
+      void badge.offsetWidth;
+      badge.classList.add('pulse');
+    }
     this.syncControls();
   },
 
@@ -2510,8 +2541,11 @@ const App = {
   },
 
   onClusterFree: function(n){
-    this.toast('لفات مجانية: ' + ar(n));
     Sfx.special();
+    const badge = byId('c-free');
+    badge.classList.remove('pulse');
+    void badge.offsetWidth;
+    badge.classList.add('pulse');
     setTimeout(function(){
       if(App.screen === 'cluster' && Cluster.free > 0 && Cluster.state === 'idle') App.clusterSpin();
     }, 900);
