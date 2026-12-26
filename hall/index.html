@@ -315,8 +315,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 }
 .wl i{width:8px;height:8px;border-radius:50%;display:block;flex:0 0 auto}
 .wl u{
-  text-decoration:none;font-weight:800;color:#160e24;background:#cfc2e2;
-  border-radius:4px;padding:0 3px;font-size:.56rem;line-height:1.5;
+  text-decoration:none;font-weight:800;color:#fff3d0;
+  font-size:.66rem;line-height:1.4;font-variant-numeric:tabular-nums;
 }
 .wl.more{color:var(--dim)}
 .wl b{color:#fff3d0;font-weight:800;font-variant-numeric:tabular-nums}
@@ -547,6 +547,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .vip-line{font-size:.78rem;color:#e6dcc8;padding:8px 0}
 .vip-bar{height:10px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);overflow:hidden}
 .vip-bar i{display:block;height:100%;background:var(--gold);border-radius:5px}
+
+.wl.tot{background:#2a1a0c;border-color:var(--gold-d)}
+.wl.tot em{color:var(--gold-l)}
 </style>
 </head>
 <body>
@@ -2143,17 +2146,31 @@ const Cluster = {
     }
     const btn = byId('c-spin');
     btn.classList.toggle('off', !this.canSpin());
+    // شرايب المكسب: كل سطر بمجموعه، وفي الآخر الإجمالي — المجموع لازم يساوي رقم الفوز
     let html = '';
     let wildName = 'وايلد';
     for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].wild) wildName = c.symbols[i].name;
-    for(let i=0;i<this.lastLines.length && i<4;i++){
-      const w = this.lastLines[i];
+    const all = this.lastLines;
+    const MAXCHIP = 6;
+    const shown = all.length > MAXCHIP ? all.slice(0, MAXCHIP) : all;
+    for(let i=0;i<shown.length;i++){
+      const w = shown[i];
       const col = LINE_COLORS[i % LINE_COLORS.length];
       html += '<span class="wl"><i style="background:' + col + '"></i>' +
         '<span class="nm">' + c.symbols[w.sym].name + '</span>' +
         '<span class="mu">×</span><u>' + ar(w.base) + '</u>' +
         (w.wild > 0 ? '<s>+' + ar(w.wild) + ' ' + wildName + '</s>' : '') +
         '<span class="mu">=</span><em>' + arNum(w.pay) + '</em></span>';
+    }
+    if(all.length > MAXCHIP){
+      const rest = all.slice(MAXCHIP);
+      const restSum = rest.reduce(function(a2,l){ return a2 + l.pay; }, 0);
+      html += '<span class="wl"><span class="nm">+' + ar(rest.length) + ' كاسكيد</span>' +
+              '<span class="mu">=</span><em>' + arNum(restSum) + '</em></span>';
+    }
+    if(this.spinWin > 0){
+      html += '<span class="wl tot"><span class="nm">الإجمالي</span>' +
+              '<span class="mu">=</span><em>' + arNum(this.spinWin) + '</em></span>';
     }
     byId('c-lines').innerHTML = html;
   },
@@ -2659,13 +2676,15 @@ const App = {
 
   renderWinLines: function(lines){
     const c = Slots.cfg;
+    const all = lines || [];
+    const MAXCHIP = 4;
+    const shown = all.length > MAXCHIP ? all.slice(0, MAXCHIP) : all;
+    let wn = 'وايلد';
+    for(let k=0;k<c.symbols.length;k++) if(c.symbols[k].wild) wn = c.symbols[k].name;
     let html = '';
-    const n = lines ? lines.length : 0;
-    for(let i=0;i<n && i<4;i++){
-      const wl = lines[i];
+    for(let i=0;i<shown.length;i++){
+      const wl = shown[i];
       const col = LINE_COLORS[i % LINE_COLORS.length];
-      let wn = 'وايلد';
-      for(let k=0;k<c.symbols.length;k++) if(c.symbols[k].wild) wn = c.symbols[k].name;
       html += '<span class="wl"><i style="background:' + col + '"></i>' +
         '<u class="ln">' + ar(wl.li + 1) + '</u>' +
         '<span class="nm">' + c.symbols[wl.sym].name + '</span>' +
@@ -2673,7 +2692,16 @@ const App = {
         (wl.wild > 0 ? '<s>+' + ar(wl.wild) + ' ' + wn + '</s>' : '') +
         '<span class="mu">=</span><em>' + arNum(wl.pay) + '</em></span>';
     }
-    if(n > 4) html += '<span class="wl more">+' + ar(n-4) + ' خط</span>';
+    if(all.length > MAXCHIP){
+      const rest = all.slice(MAXCHIP);
+      const restSum = rest.reduce(function(a,l){ return a + l.pay; }, 0);
+      html += '<span class="wl"><span class="nm">+' + ar(rest.length) + ' خط</span>' +
+              '<span class="mu">=</span><em>' + arNum(restSum) + '</em></span>';
+    }
+    if(Slots.win > 0){
+      html += '<span class="wl tot"><span class="nm">الإجمالي</span>' +
+              '<span class="mu">=</span><em>' + arNum(Slots.win) + '</em></span>';
+    }
     byId('m-lines').innerHTML = html;
   },
 
