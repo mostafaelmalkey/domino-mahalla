@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="eee405df">
+<html lang="ar" dir="rtl" data-build="526d8003">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -51,7 +51,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .seg{display:flex;gap:6px}
 .seg button{flex:1;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:700;color:#cfe0dc;line-height:1.25}
 .seg button small{display:block;font-size:10px;font-weight:600;opacity:.7;margin-top:2px}
-.seg button.on{background:rgba(242,181,60,.16);border-color:rgba(242,181,60,.6);color:var(--gold2)}
+.seg button.on{background:linear-gradient(180deg,#f2b53c,#c88a1c);border-color:#ffe9b0;color:#2a1a06;
+  font-weight:900;box-shadow:0 2px 0 #7a4d0a}
+.seg button.on small{opacity:.85;color:#3a2606}
+.coins .lbl{font-size:10px;font-weight:800;opacity:.7;margin-inline-end:3px}
+#btnNew.sec2{background:rgba(255,255,255,.06);color:#ffe9b0;border:1.5px solid rgba(255,214,138,.45);
+  box-shadow:0 3px 0 #170c33;margin-top:8px}
 .links{display:flex;gap:8px;padding-top:8px}
 .links button{flex:1;padding:11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:700;color:#cfe0dc}
 .foot{text-align:center;font-size:11px;color:#6f858a;padding-top:4px}
@@ -198,6 +203,9 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
 }
 
 .foot .buildid{opacity:.45;font-size:10px;font-weight:700;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+
+.ric{display:inline-flex;vertical-align:-3px;margin-inline-end:4px}
+.ric svg{width:15px;height:15px;stroke:#ffd479;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* ===== purple re-skin: adopts the design system's palette and surfaces ===== */
 body{
   background:
@@ -488,8 +496,11 @@ body{
     column-gap:12px;row-gap:4px;overflow:hidden;
     padding:calc(6px + env(safe-area-inset-top)) 12px calc(6px + env(safe-area-inset-bottom))}
   .topbar{flex:0 0 100%;order:0}
+  /* F: the board is the thing a player reads, so it is sized off the WIDTH it
+     can have, not off its own height - a chain is wide. Capped so the side
+     column keeps room for the hand and the four buttons. */
   .tablewrap{order:1;flex:0 0 auto;container-type:inline-size;
-    width:calc((100dvh - 84px) * 0.93);height:calc(100dvh - 84px);margin:0;min-height:0}
+    width:min(55vw, calc((100dvh - 84px) * 1.4));height:calc(100dvh - 84px);margin:0;min-height:0}
   .side{display:flex;order:2;flex:1 1 0;min-width:0;flex-direction:column;
     justify-content:flex-start;gap:0;height:calc(100dvh - 84px);overflow:hidden}
   .oppnote{padding:0 6px;margin:0}
@@ -549,7 +560,7 @@ body{
         <b id="rankName">برونز</b>
         <span id="rankSub">٠ نقطة دوري · ٠ ماتش</span>
       </div>
-      <div class="coins"><span class="ic" id="coinIcon"></span><span id="coinText">٠</span></div>
+      <div class="coins"><span class="lbl">فلوسك</span><span class="ic" id="coinIcon"></span><span id="coinText">٠</span></div>
     </div>
 
     <button id="btnResume" class="secondary" hidden>كمّل الماتش القديم</button>
@@ -557,6 +568,7 @@ body{
       العب ماتش
       <small id="playSub">١ ضد ١ · ١٠٠ نقطة · عادي</small>
     </button>
+    <button id="btnNew" class="primary sec2" hidden>ابدأ ماتش</button>
 
     <div class="opts">
       <div class="opt">
@@ -597,7 +609,7 @@ body{
       <button id="btnStats">إحصائياتي</button>
       <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">eee405df</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">526d8003</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -679,9 +691,11 @@ const profile=Object.assign({coins:0,lp:0,matches:0,wins:0,rounds:0,best:0,strea
 function saveSettings(){LS.set('settings',settings);}
 function saveProfile(){LS.set('profile',profile);}
 
+// no emoji glyphs: they render as tofu boxes in the shipped font. The rank mark
+// is the same drawn medal the menu uses (ICON.rank), placed by rankHTML().
 const DIVS=[
-  {n:'برونز',i:'🥉',min:0},{n:'فضة',i:'🥈',min:150},{n:'دهب',i:'🥇',min:400},
-  {n:'بلاتين',i:'💠',min:900},{n:'ماس',i:'💎',min:1600}
+  {n:'برونز',i:'',min:0},{n:'فضة',i:'',min:150},{n:'دهب',i:'',min:400},
+  {n:'بلاتين',i:'',min:900},{n:'ماس',i:'',min:1600}
 ];
 function division(){let d=DIVS[0];for(const x of DIVS)if(profile.lp>=x.min)d=x;return d;}
 
@@ -1244,6 +1258,7 @@ const D=window.DOMINO, G=D.G, T=D.T, ALL=D.ALL, S=D.settings, P=D.profile;
 const $=id=>document.getElementById(id);
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+const zn=n=>(+n===0?'صفر':ar(n));   // a bare ٠ at display size reads as a dot
 const PIP={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 let lastNote='';
 window.addEventListener('error',function(e){ if(window.console) console.error(e.message,e.lineno); });
@@ -1887,7 +1902,7 @@ function showRoundSheet(){
   const title=tie?'الطاولة قفلت · تعادل':(won?'الجولة ليك':'الجولة للخصم');
   const how=r.how==='domino'?'دومينو':'قفل';
   let body='<h2>'+title+'</h2><div class="sub">الجولة '+ar(r.round)+' · '+how+(r.gain?' · +'+ar(r.gain)+' نقطة':'')+'</div>';
-  body+='<div class="big"><span class="us" style="color:#ffd479">'+ar(G.scores[0])+'</span> <span style="color:#5c7278">–</span> <span style="color:#ff9d8a">'+ar(G.scores[1])+'</span></div>';
+  body+='<div class="big"><span class="us" style="color:#ffd479">'+zn(G.scores[0])+'</span> <span style="color:#5c7278">–</span> <span style="color:#ff9d8a">'+zn(G.scores[1])+'</span></div>';
   body+='<div class="row"><span>أحجار الخصم</span><b>'+ar(r.totals[1])+'</b></div>';
   body+='<div class="row"><span>أحجارك</span><b>'+ar(r.totals[0])+'</b></div>';
   if(G.mode==='fives') body+='<div class="row"><span>نقاط الخمسات</span><b>'+ar(r.board[0])+' / '+ar(r.board[1])+'</b></div>';
@@ -1911,11 +1926,11 @@ function showMatchSheet(){
   const won=G.matchWinner===0;
   let body='<h2>'+(won?'كسبت الماتش':'خسرت الماتش')+'</h2>';
   body+='<div class="sub">'+ar(G.round)+' جولة · هدف '+ar(G.target)+'</div>';
-  body+='<div class="big"><span class="us" style="color:#ffd479">'+ar(G.scores[0])+'</span> <span style="color:#5c7278">–</span> <span style="color:#ff9d8a">'+ar(G.scores[1])+'</span></div>';
+  body+='<div class="big"><span class="us" style="color:#ffd479">'+zn(G.scores[0])+'</span> <span style="color:#5c7278">–</span> <span style="color:#ff9d8a">'+zn(G.scores[1])+'</span></div>';
   body+='<div class="row"><span>الفلوس</span><b class="coincount"><bdi dir="ltr" id="coinCount" data-to="'+(won?60:10)+'">0</bdi>+</b></div>';
   const dLp=(typeof D.lpDelta==='function')?D.lpDelta():0;
   body+='<div class="row"><span>نقاط الدوري</span><b>'+(dLp>0?'+'+ar(dLp):(dLp<0?'−'+ar(Math.abs(dLp)):'بدون تغيير'))+'</b></div>';
-  body+='<div class="row"><span>الرتبة</span><b>'+D.division().i+' '+D.division().n+' · '+ar(P.lp)+'</b></div>';
+  body+='<div class="row"><span>الرتبة</span><b>'+rankHTML()+' · '+zn(P.lp)+'</b></div>';
   body+='<button class="btn" onclick="DOMINO_UI.newMatch()">العب تاني</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.share()">شارك النتيجة</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.home()">الرئيسية</button>';
@@ -1925,7 +1940,15 @@ function showMatchSheet(){
 }
 
 function showRules(){
-  const b='<h2>القواعد</h2><div class="sub">دومينو مصري · ٢٨ حجر من ٠ لـ ٦</div><ul>'+
+  const b='<h2>القواعد</h2><div class="sub">دومينو مصري · ٢٨ حجر من ٠ لـ ٦</div>'+
+  // the words a beginner actually stops on, said plainly, first
+  '<div class="note" style="text-align:start;line-height:1.7">'+
+  '<b>الستوك</b> = باقي الأحجار اللي مش في إيد حد · '+
+  '<b>دبل</b> = حجر وشّينهم نفس الرقم · '+
+  '<b>خمسات</b> = نقط لما مجموع طرفين الطاولة يبقى من مضاعفات خمسة · '+
+  '<b>بلوك</b> = اللي يخلص أحجاره يكسب · '+
+  '<b>باص</b> = معاك حجر ما يركبش والستوك خلص · '+
+  '<b>دومينو</b> = خلصت أحجارك</div><ul>'+
   '<li>كل واحد بياخد <span class="k">٧ أحجار</span>. في الفردي فاضل <span class="k">١٤ حجر</span> في الستوك. في <span class="k">٢ ضد ٢</span> الـ٢٨ حجر بيتوزعوا كلهم ومفيش ستوك.</li>'+
   '<li><span class="k">الجولة الأولى</span>: اللي معاه أعلى دبل بيبدأ ولازم يلعبه (٦-٦ لو موجودة، وإلا أعلى دبل، وإلا أعلى حجر).</li>'+
   '<li><span class="k">من الجولة التانية</span>: اللي كسب الجولة اللي فاتت يبدأ بأي حجر. لو اللي فاتت قفلت، اللي نقاطه أقل يبدأ. لو تعادل، آخر واحد لعب يبدأ.</li>'+
@@ -1950,9 +1973,9 @@ function showStats(){
   const d=D.division();
   const wr=P.matches?Math.round(P.wins/P.matches*100):0;
   const b='<h2>إحصائياتي</h2><div class="sub">كل حاجة محفوظة على الجهاز ده</div>'+
-  '<div class="row"><span>الرتبة</span><b>'+d.i+' '+d.n+'</b></div>'+
-  '<div class="row"><span>نقاط الدوري</span><b>'+ar(P.lp)+'</b></div>'+
-  '<div class="row"><span>ماتشات</span><b>'+ar(P.matches)+'</b></div>'+
+  '<div class="row"><span>الرتبة</span><b>'+rankHTML()+'</b></div>'+
+  '<div class="row"><span>نقاط الدوري</span><b>'+zn(P.lp)+'</b></div>'+
+  '<div class="row"><span>ماتشات</span><b>'+zn(P.matches)+'</b></div>'+
   '<div class="row"><span>كسبت</span><b>'+ar(P.wins)+' · '+ar(wr)+'%</b></div>'+
   '<div class="row"><span>أطول سلسلة فوز</span><b>'+ar(P.bestStreak)+'</b></div>'+
   '<div class="row"><span>أكبر جولة</span><b>'+ar(P.best)+' نقطة</b></div>'+
@@ -2041,6 +2064,7 @@ async function share(){
 function sigOf(o){ return o.format+'|'+o.mode+'|'+o.target+'|'+o.diff; }
 function savedSig(){ const s=D.LS.get('save',null); return s?sigOf(s):null; }
 
+function rankHTML(){ const d=D.division(); return '<span class="ric">'+icon('rank')+'</span>'+d.n; }
 function applyHand(){
   const app=document.querySelector('.app');
   if(app) app.classList.toggle('lefty',S.handed==='left');
@@ -2054,8 +2078,8 @@ function paintMenu(){
   if($('coinIcon')) $('coinIcon').innerHTML=icon('coin');
   $('rankIcon').style.background={0:'linear-gradient(160deg,#d99a5b,#a86b32)',1:'linear-gradient(160deg,#dfe6ea,#9aa8b0)',2:'linear-gradient(160deg,#f2b53c,#c88a1c)',3:'linear-gradient(160deg,#8fd6e8,#3f93a8)',4:'linear-gradient(160deg,#b8a6ff,#6f57c9)'}[D.DIVS.indexOf(d)]||'linear-gradient(160deg,#f2b53c,#c88a1c)';
   $('rankName').textContent=d.n;
-  $('rankSub').textContent='نقاط الدوري '+ar(P.lp)+' · ماتشات '+ar(P.matches);
-  $('coinText').textContent=ar(P.coins);
+  $('rankSub').textContent='نقاط الدوري '+zn(P.lp)+' · ماتشات '+zn(P.matches);
+  $('coinText').textContent=zn(P.coins);
   ['segFormat','segTarget','segMode','segDiff'].forEach(id=>{
     const v={segFormat:S.format,segTarget:String(S.target),segMode:S.mode,segDiff:S.diff}[id];
     [...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -2065,7 +2089,8 @@ function paintMenu(){
   const df=S.format==='local'?'':(S.diff==='hard'?' · شاطر':S.diff==='easy'?' · هادي':' · عادي');
   $('playSub').textContent=fmt+' · '+ar(S.target)+' نقطة'+df;
   const saved=D.hasSave(), same=saved&&savedSig()===sigOf(S);
-  $('btnPlay').firstChild.textContent=(saved&&same?'كمّل الماتش':'العب ماتش');
+  $('btnPlay').firstChild.textContent=(saved&&same?'كمّل الماتش':'ابدأ ماتش');
+  if($('btnNew')) $('btnNew').hidden=!(saved&&same);   // a first-run player always has a way to start
   const rb=$('btnResume');
   if(rb){ rb.hidden=!(saved&&!same); rb.textContent='كمّل الماتش القديم'; }
 }
@@ -2126,6 +2151,7 @@ function boot(){
     toggleSound:()=>{S.sound=!S.sound;D.saveSettings();render();showGameMenu();}};
 
   $('btnPlay').addEventListener('click',()=>startMatch(false));
+  if($('btnNew')) $('btnNew').addEventListener('click',()=>startMatch(true));
   if($('btnResume')) $('btnResume').addEventListener('click',()=>{ startMatch(false,true); });
   $('btnMenu').addEventListener('click',showGameMenu);
   $('btnSound').addEventListener('click',()=>{S.sound=!S.sound;D.saveSettings();render();});
