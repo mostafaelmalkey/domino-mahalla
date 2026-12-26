@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="31b30d85">
+<html lang="ar" dir="rtl" data-build="93104c3c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -374,6 +374,9 @@ body{
 .tile.h{flex-direction:row}
 .tile .half{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:20%}
 .tile.v .half+.half{border-top:1px solid rgba(90,70,40,.28)}
+/* a 0-0 tile is two empty halves: the hairline has to carry the whole face */
+.tile.blank.v .half+.half{border-top-color:rgba(90,70,40,.55)}
+.tile.blank.h .half+.half{border-left-color:rgba(90,70,40,.55)}
 .tile.h .half+.half{border-left:1px solid rgba(90,70,40,.28)}
 .tile .pip{width:62%;height:62%;border-radius:50%;justify-self:center;align-self:center;
   background:#1d1509;box-shadow:none}
@@ -471,9 +474,10 @@ body{
 }
 
 /* empty table: show the tile that has to open, not a blank field */
-.chain .tile.ghost{opacity:.7;box-shadow:0 0 0 2px rgba(255,212,121,.55),0 6px 16px rgba(0,0,0,.45) !important;
-  transform:scale(1.5);animation:ghostpulse 2.2s ease-in-out infinite}
-@keyframes ghostpulse{0%,100%{opacity:.6}50%{opacity:.78}}
+.chain .tile.ghost{opacity:1;box-shadow:0 0 0 2px rgba(255,212,121,.8),0 8px 22px rgba(0,0,0,.5) !important;
+  animation:ghostpulse 2.2s ease-in-out infinite}
+@keyframes ghostpulse{0%,100%{box-shadow:0 0 0 2px rgba(255,212,121,.55),0 8px 22px rgba(0,0,0,.5)}
+  50%{box-shadow:0 0 0 4px rgba(255,212,121,.95),0 10px 26px rgba(0,0,0,.55)}}
 
 /* --- narrow phones: the top bar has to fit 360 without wrapping the chips --- */
 @media (max-width:400px){
@@ -558,11 +562,39 @@ body{
 .sheet .row span{color:#cfd8d6 !important}
 .sheet .row b{color:#f8f1e4 !important}
 
-.statusrow{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
-.statusrow .status{margin:0}
+.statusrow{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.statusrow .status{margin:0;flex:0 1 auto;min-width:0;max-width:calc(100% - 40px)}
+.statusrow .gloss{margin-inline-end:2px}
+.statusrow .status .stxt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .gloss{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,214,138,.55);
   background:rgba(242,181,60,.14);color:#ffd479;font-weight:900;font-size:14px;line-height:1;padding:0;
   display:grid;place-items:center}
+
+/* Round/match sheet: a sentence says who won and why, then the numbers.
+   Both sides of the strip carry a name - a bare "38 - 0" reads either way in RTL. */
+.sheet .verdict{font-size:16px;font-weight:800;line-height:1.6;color:#fff3dc;margin:0 0 8px;text-align:start}
+.sheet .sstrip{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 8px;unicode-bidi:isolate}
+.sheet .sstrip .side{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:78px}
+.sheet .sstrip b{font-size:34px;font-weight:900;line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.sheet .sstrip i{font-style:normal;font-size:11px;font-weight:700;color:#9fb2b6}
+.sheet .sstrip .dash{font-size:22px;font-weight:800;color:#5c7278}
+
+/* short screens: the sheet has to end on its own button, not below the fold */
+@media (max-height:640px){
+  .sheet .verdict{font-size:14px;line-height:1.45;margin-bottom:6px}
+  .sheet .sstrip{margin:8px 0 6px}
+  .sheet .sstrip b{font-size:28px}
+  .sheet .row{padding:7px 0}
+}
+
+/* the note is information: two lines inside a pill that grows to hold them, and ؟
+   parked at the end of the row so it can never squeeze the words out */
+.statusrow{position:relative;display:block;width:100%;padding-inline-end:42px;box-sizing:border-box}
+.statusrow .status{display:block;width:fit-content;max-width:100%;margin:0 auto;flex:none;text-align:center;
+  height:auto !important;max-height:none !important;min-height:28px !important;
+  padding:4px 14px !important;line-height:1.3 !important;white-space:normal !important}
+.statusrow .status .stxt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.statusrow .gloss{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);margin:0}
 </style>
 </head>
 <body class="ds">
@@ -629,7 +661,7 @@ body{
       <button id="btnStats">إحصائياتي</button>
       <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">31b30d85</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">93104c3c</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -1304,7 +1336,7 @@ let lastNote='';
 window.addEventListener('error',function(e){ if(window.console) console.error(e.message,e.lineno); });
 
 function halfHTML(v){let h='';const set=PIP[v];for(let i=0;i<9;i++)h+=set.indexOf(i)>=0?'<span class="pip"></span>':'<span class="cell"></span>';return '<div class="half">'+h+'</div>';}
-function tileHTML(id,cls){const t=T[id];return '<div class="tile '+cls+'" data-id="'+id+'">'+halfHTML(t.a)+halfHTML(t.b)+'</div>';}
+function tileHTML(id,cls){const t=T[id];const bl=(t.a+t.b===0)?' blank':'';return '<div class="tile '+cls+bl+'" data-id="'+id+'">'+halfHTML(t.a)+halfHTML(t.b)+'</div>';}
 
 /* ---------- sound ---------- */
 let ac=null;
@@ -1626,12 +1658,16 @@ function renderChain(){
     const u0=Math.round(appW0*0.1);
     if(G.openingTile!=null){
       const t0=T[G.openingTile], vert=t0.a!==t0.b;
-      const w=vert?u0:u0*2, h=vert?u0*2:u0;
+      // the opening tile is the ONLY legal move, so it is drawn at full strength and
+      // at its real size here - the old 1.5x CSS scale was invisible to the label's
+      // offset maths, which is why the prompt landed on top of the tile it points at
+      const base=Math.round(u0*1.55);
+      const w=vert?base:base*2, h=vert?base*2:base;
       box.style.width=w+'px'; box.style.height=h+'px';
       box.style.left='50%'; box.style.top='50%'; box.style.margin=(-h/2)+'px 0 0 '+(-w/2)+'px';
       box.innerHTML='<div class="tile ghost '+(vert?'v':'h')+'" style="width:'+w+'px;height:'+h+'px">'+halfHTML(t0.a)+halfHTML(t0.b)+'</div>';
       $('emptyHint').hidden=false;
-      $('emptyHint').style.transform='translateY('+Math.round(h/2+30)+'px)';
+      $('emptyHint').style.transform='translateY('+Math.round(h/2+26)+'px)';
       $('emptyHint').style.cssText+=';color:#ffd479;font-weight:800;font-size:14px;text-shadow:0 2px 6px rgba(0,0,0,.9)';
       $('emptyHint').textContent='ابدأ بـ '+t0.a+'-'+t0.b;
     } else {
@@ -1774,7 +1810,10 @@ function renderHand(){
     cell.appendChild(d);
     const sum=document.createElement('span');
     sum.className='sum';
-    sum.textContent=ar(T[id].a+T[id].b);   // ar() at the source: hint() re-renders the hand without the sweep
+    sum.textContent=zn(T[id].a+T[id].b);   // ar() at the source: hint() re-renders the hand without the sweep
+    // the blank-blank's value is 0, and a bare ٠ in this face is a dot on the baseline:
+    // under a tile it reads as a rendering failure, so zero prints as the word everywhere
+    if(T[id].a+T[id].b===0) d.classList.add('blank');
     cell.appendChild(sum);
     box.appendChild(cell);
   });
@@ -1799,7 +1838,9 @@ function renderStatus(){
     txt=(G.players[G.turn]?G.players[G.turn].name:'')+' بيلعب…'+(G.note?' · '+G.note:'');
     if(G.bonus) txt=txt+' · '+G.bonus;
   }
-  el.textContent=txt;
+  // one line, truncated with an ellipsis: a long note used to wrap inside a
+  // 28px pill and lose the top of its own glyphs
+  el.innerHTML=txt?'<span class="stxt">'+txt+'</span>':'';
   el.className='status '+cls;
   const on=$('oppNote'); if(on) on.textContent=G.oppNote||'';
   const lm=$('lastMove');
@@ -1937,17 +1978,31 @@ function showRoundSheet(){
     let ts='';
     p.hand.slice().sort((a,b)=>a-b).forEach(id=>{ts+=tileHTML(id,'v');});
     if(!ts) ts='<span style="font-size:11px;color:#67c3b1">خلص أحجاره</span>';
-    hands+='<div class="grp">'+ts+'<span>'+p.name+' · '+ar(D.pips(p))+'</span></div>';
+    hands+='<div class="grp">'+ts+'<span>'+p.name+' · '+zn(D.pips(p))+'</span></div>';
   });
-  const title=tie?'الطاولة قفلت · تعادل':(won?'الجولة ليك':'الجولة للخصم');
+  // The sheet used to state a title, a score strip and two numbers and leave the
+  // player to work out who won and why. It says it in a sentence now, then the
+  // numbers below are supporting detail.
   const how=r.how==='domino'?'دومينو':'قفل';
-  let body='<h2>'+title+'</h2><div class="sub">الجولة '+ar(r.round)+' · '+how+(r.gain?' · +'+ar(r.gain)+' نقطة':'')+'</div>';
-  body+='<div class="big"><span class="us" style="color:#ffd479">'+zn(G.scores[0])+'</span> <span style="color:#5c7278">–</span> <span style="color:#ff9d8a">'+zn(G.scores[1])+'</span></div>';
-  body+='<div class="row"><span>أحجار الخصم</span><b>'+ar(r.totals[1])+'</b></div>';
-  body+='<div class="row"><span>أحجارك</span><b>'+ar(r.totals[0])+'</b></div>';
+  const V=(G.format==='2v2')
+    ?{op:'فريقهم',out:'خلصوا أحجارهم',iout:'خلصتوا أحجاركم',ih:'إيدكم',oh:'إيدهم',took:'خدتوا',take:'خدوا'}
+    :{op:'خصمك',out:'خلص أحجاره',iout:'خلصت أحجارك',ih:'إيدك',oh:'إيده',took:'خدت',take:'خد'};
+  const t0=zn(r.totals[0]), t1=zn(r.totals[1]), g=zn(r.gain);
+  let verdict;
+  if(tie) verdict='الطاولة قفلت ومحدش خلص، والاتنين نفس الحاجة ('+t0+' و'+t1+'). مفيش نقاط لحد.';
+  else if(won) verdict=(r.how==='domino')
+    ? V.iout+' قبل '+V.op+'، و'+V.took+' '+g+' نقطة من اللي كان في '+V.oh+'.'
+    : 'الطاولة قفلت ومحدش خلص. كان في '+V.ih+' '+t0+' وفي '+V.oh+' '+t1+'، ف'+V.took+' '+g+' نقطة.';
+  else verdict=(r.how==='domino')
+    ? V.op+' '+V.out+' قبلك، و'+V.take+' '+g+' نقطة من اللي كان في '+V.ih+'.'
+    : 'الطاولة قفلت ومحدش خلص. كان في '+V.ih+' '+t0+' وفي '+V.oh+' '+t1+'، ف'+V.op+' '+V.take+' '+g+' منك.';
+  let body='<div class="verdict">'+verdict+'</div>';
+  body+='<div class="sub">الجولة '+ar(r.round)+' · '+how+'</div>';
+  body+=scoreStrip(G.scores[0],G.scores[1]);
+  body+='<div class="row"><span>اللي كان في إيدك</span><b>'+t0+'</b></div>';
+  body+='<div class="row"><span>اللي كان في إيد '+V.op+'</span><b>'+t1+'</b></div>';
   if(G.mode==='fives') body+='<div class="row"><span>نقاط الخمسات</span><b>'+ar(r.board[0])+' / '+ar(r.board[1])+'</b></div>';
   body+='<div class="row"><span>الهدف</span><b>'+ar(G.target)+'</b></div>';
-  if(tie) body+='<div class="row"><span>التعادل</span><b>مفيش نقاط · بنكمل</b></div>';
   body+='<div class="hands">'+hands+'</div>';
   if(G.suggestLeft&&!G.suggestShown){
     G.suggestShown=true;
@@ -1960,13 +2015,24 @@ function showRoundSheet(){
   countUp();
 }
 
+function scoreStrip(us,them){
+  // both sides named: "٣٨ – ٠" with no names reads either way round in RTL
+  const me=(G.format==='2v2')?'فريقكم':'إنت';
+  const op=(G.format==='2v2')?'فريقهم':'خصمك';
+  return '<div class="sstrip">'+
+    '<div class="side"><b class="us" style="color:#ffd479">'+zn(us)+'</b><i>'+me+'</i></div>'+
+    '<div class="dash">–</div>'+
+    '<div class="side"><b class="them" style="color:#ff9d8a">'+zn(them)+'</b><i>'+op+'</i></div>'+
+  '</div>';
+}
+
 function showMatchSheet(){
   __sheetLocked=true;
   setTimeout(()=>arText($('sheetWrap')),0);
   const won=G.matchWinner===0;
   let body='<h2>'+(won?'كسبت الماتش':'خسرت الماتش')+'</h2>';
   body+='<div class="sub">'+ar(G.round)+' جولة · هدف '+ar(G.target)+'</div>';
-  body+='<div class="big"><span class="us" style="color:#ffd479">'+zn(G.scores[0])+'</span> <span style="color:#5c7278">–</span> <span style="color:#ff9d8a">'+zn(G.scores[1])+'</span></div>';
+  body+=scoreStrip(G.scores[0],G.scores[1]);
   body+='<div class="row"><span>الفلوس</span><b class="coincount"><bdi dir="ltr" id="coinCount" data-to="'+(won?60:10)+'">0</bdi>+</b></div>';
   const dLp=(typeof D.lpDelta==='function')?D.lpDelta():0;
   body+='<div class="row"><span>نقاط الدوري</span><b>'+(dLp>0?'+'+ar(dLp):(dLp<0?'−'+ar(Math.abs(dLp)):'بدون تغيير'))+'</b></div>';
