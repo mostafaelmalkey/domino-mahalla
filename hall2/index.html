@@ -707,6 +707,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .m-win{ font-size:clamp(.7rem, 3vw, .9rem) }
 
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+.c-hint{flex:0 0 auto;font-size:.58rem;line-height:1.5;color:#9d90b4;padding:6px 14px 0;text-align:center}
 </style>
 </head>
 <body>
@@ -730,7 +732,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         <span class="lvl" id="top-level">لفل ٧</span>
       </div>
       <div class="wallets">
-        <span class="w-chip"><svg class="i"><use href="#i-gem"/></svg><b id="w-gems">٠</b></span>
+        
         <span class="w-chip gold"><span class="coin"></span><b id="w-coins" aria-label="الرصيد">٠</b></span>
         <button class="w-plus" id="w-plus" aria-label="المزيد من الكوينز">+</button>
       </div>
@@ -822,6 +824,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
     <div class="c-rage hidden" id="c-rage"><i id="c-rage-fill"></i><span id="c-rage-txt">غضب ٠٪</span></div>
     <div class="c-ladder" id="c-ladder"></div>
+    <div class="c-hint" id="c-hint"></div>
     <div class="m-pay" id="c-paystrip"></div>
 
     <div class="c-betrow">
@@ -960,7 +963,7 @@ const Sfx = {
 /* ---------- تخزين محلي ---------- */
 const SAVE_KEY = 'rewards_hall_v1';
 const Save = {
-  d: { coins: 25000, gems: 120, level: 7, xp: 0, best: 0, spins: 0, lastBonus: 0, daily: { bonus: '', gift: '' } },
+  d: { coins: 25000, gems: 120, level: 7, xp: 0, best: 0, spins: 0, lastBonus: 0, daily: { bonus: '', gift: '' }, rescue: { day: '', used: 0 } },
   load: function(){
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -969,6 +972,7 @@ const Save = {
         if(parsed && typeof parsed === 'object'){
           this.d.coins = typeof parsed.coins === 'number' ? parsed.coins : 25000;
           this.d.gems = typeof parsed.gems === 'number' ? parsed.gems : 120;
+          if(!this.d.rescue || typeof this.d.rescue !== 'object') this.d.rescue = { day: '', used: 0 };
           this.d.level = parsed.level || 7;
           this.d.xp = parsed.xp || 0;
           this.d.best = parsed.best || 0;
@@ -988,6 +992,20 @@ const Save = {
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
   },
   addCoins: function(n){ this.d.coins = Math.max(0, this.d.coins + n); this.flush(); },
+  RESCUE_MAX: 3,
+  rescueLeft: function(){
+    const k = this.todayKey();
+    if(!this.d.rescue || this.d.rescue.day !== k) return this.RESCUE_MAX;
+    return Math.max(0, this.RESCUE_MAX - (this.d.rescue.used || 0));
+  },
+  takeRescue: function(){
+    const k = this.todayKey();
+    if(!this.d.rescue || this.d.rescue.day !== k) this.d.rescue = { day: k, used: 0 };
+    if(this.d.rescue.used >= this.RESCUE_MAX) return false;
+    this.d.rescue.used++;
+    this.flush();
+    return true;
+  },
   spend: function(n){ if(this.d.coins < n) return false; this.d.coins -= n; this.flush(); return true; }
 };
 
@@ -1068,15 +1086,59 @@ const Gl = (function(){
 
   /* ---------- رموز حروف وجواهر ---------- */
   function gem(c,u,o){
-    const cx=u*.5, cy=u*.5, r=u*.34;
-    poly(c,[[cx,cy-r],[cx+r,cy],[cx,cy+r],[cx-r,cy]]); F(c,o.m); S(c,o.d,u*.035);
-    poly(c,[[cx,cy-r*.62],[cx+r*.62,cy],[cx,cy+r*.62],[cx-r*.62,cy]]); S(c,o.a||o.d,u*.02);
-    if(o.t) txt(c,u,o.t,o.d,u*.30);
+    const cx=u*.5, cy=u*.5, r=u*.40;
+    const pts=[];
+    for(let i=0;i<8;i++){
+      const a = Math.PI/8 + i*Math.PI/4;
+      pts.push([cx + Math.cos(a)*r, cy + Math.sin(a)*r]);
+    }
+    poly(c,pts); F(c,o.m); S(c,o.d,u*.028);
+    for(let i=0;i<8;i++){
+      const a0 = Math.PI/8 + i*Math.PI/4, a1 = a0 + Math.PI/4;
+      const x0 = cx + Math.cos(a0)*r*0.90, y0 = cy + Math.sin(a0)*r*0.90;
+      const x1 = cx + Math.cos(a1)*r*0.90, y1 = cy + Math.sin(a1)*r*0.90;
+      poly(c,[[cx,cy],[x0,y0],[x1,y1]]);
+      c.fillStyle = shade(o.m, i % 2 ? 0.20 : -0.26);
+      c.fill();
+    }
+    const gr = c.createRadialGradient(cx - r*0.22, cy - r*0.26, 0, cx, cy, r*0.85);
+    gr.addColorStop(0,'rgba(255,255,255,.92)');
+    gr.addColorStop(0.30,'rgba(255,255,255,.22)');
+    gr.addColorStop(1,'rgba(255,255,255,0)');
+    circ(c,cx,cy,r*0.88); c.fillStyle = gr; c.fill();
+    poly(c,pts); S(c, o.a || shade(o.m, 0.35), u*.020);
+    if(o.t) txt(c,u,o.t,'rgba(0,0,0,.62)',u*.26);
   }
   function plate(c,u,o){
-    const s=u*.36;
-    rr(c,u*.5-s,u*.5-s,s*2,s*2,u*.10); F(c,o.m); S(c,o.d,u*.032);
-    if(o.t) txt(c,u,o.t,o.d,u*.42);
+    const s = u*.42, x = u*.5-s, y = u*.5-s, w = s*2, h = s*2, k = u*.10;
+    poly(c,[[x+k,y],[x+w-k,y],[x+w,y+k],[x+w,y+h-k],[x+w-k,y+h],[x+k,y+h],[x,y+h-k],[x,y+k]]);
+    F(c,o.m); S(c,o.d,u*.026);
+    const ix = x + k*0.55, iy = y + k*0.55, iw = w - k*1.1, ih = h - k*1.1;
+    poly(c,[[ix+k*0.7,iy],[ix+iw-k*0.7,iy],[ix+iw,iy+k*0.7],[ix+iw,iy+ih-k*0.7],
+            [ix+iw-k*0.7,iy+ih],[ix+k*0.7,iy+ih],[ix,iy+ih-k*0.7],[ix,iy+k*0.7]]);
+    c.strokeStyle = 'rgba(0,0,0,.42)'; c.lineWidth = u*.018; c.stroke();
+    c.save(); c.translate(0, u*.012);
+    c.strokeStyle = 'rgba(255,255,255,.26)'; c.lineWidth = u*.012; c.stroke();
+    c.restore();
+    const rr2 = u*.15;
+    poly(c,[[u*.5,u*.5-rr2],[u*.5+rr2,u*.5],[u*.5,u*.5+rr2],[u*.5-rr2,u*.5]]);
+    const sg = c.createLinearGradient(u*.5, u*.5-rr2, u*.5, u*.5+rr2);
+    sg.addColorStop(0, shade(o.a || o.m, 0.45));
+    sg.addColorStop(0.5, o.a || shade(o.m, 0.1));
+    sg.addColorStop(1, shade(o.a || o.m, -0.35));
+    c.fillStyle = sg; c.fill();
+    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = u*.014; c.stroke();
+    if(o.t){
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '800 ' + Math.round(u*.46) + 'px system-ui,sans-serif';
+      // الحرف محفور: حافة مضيئة تحت، وحشوة غامقة، وظل فوق
+      c.fillStyle = 'rgba(255,255,255,.55)';
+      c.fillText(o.t, u*.5, u*.545);
+      c.fillStyle = 'rgba(0,0,0,.55)';
+      c.fillText(o.t, u*.5, u*.503);
+      c.fillStyle = shade(o.m, -0.55);
+      c.fillText(o.t, u*.5, u*.526);
+    }
   }
   function txt(c,u,t,col,size){
     c.fillStyle=col; c.textAlign='center'; c.textBaseline='middle';
@@ -1397,8 +1459,8 @@ const Gl = (function(){
     c.restore();
     c.globalCompositeOperation = 'source-atop';
     let g = c.createLinearGradient(0, pad + u*0.02, 0, pad + u*0.95);
-    g.addColorStop(0,   'rgba(255,255,255,.34)');
-    g.addColorStop(0.32,'rgba(255,255,255,.06)');
+    g.addColorStop(0,   'rgba(255,255,255,.20)');
+    g.addColorStop(0.34,'rgba(255,255,255,.04)');
     g.addColorStop(1,   'rgba(0,0,0,.34)');
     c.fillStyle = g; c.fillRect(0,0,size,size);
     let g2 = c.createLinearGradient(pad + u*0.02, pad + u*0.08, pad + u*0.92, pad + u*0.72);
@@ -1409,8 +1471,8 @@ const Gl = (function(){
     g2.addColorStop(1,   'rgba(255,255,255,0)');
     c.fillStyle = g2; c.fillRect(0,0,size,size);
     let g3 = c.createRadialGradient(pad + u*0.26, pad + u*0.16, u*0.01, pad + u*0.34, pad + u*0.30, u*0.95);
-    g3.addColorStop(0,   'rgba(255,255,255,.62)');
-    g3.addColorStop(0.28,'rgba(255,255,255,.10)');
+    g3.addColorStop(0,   'rgba(255,255,255,.42)');
+    g3.addColorStop(0.30,'rgba(255,255,255,.07)');
     g3.addColorStop(1,   'rgba(0,0,0,0)');
     c.fillStyle = g3; c.fillRect(0,0,size,size);
     let g4 = c.createLinearGradient(0, pad + u*0.50, 0, pad + u);
@@ -3417,6 +3479,7 @@ const PaySheet = {
         counts.map(function(n){ return '<b>' + arNum(payOf(s, n)) + '</b>'; }).join('') +
         '</div>';
     }
+    if(c.hint) html += '<div class="pr note"><span class="pr-note" style="grid-column:1/-1">' + c.hint + '</span></div>';
     // وايلد وسكاتر
     for(let i=0;i<sy.length;i++){
       if(sy[i].pay) continue;
@@ -3489,7 +3552,6 @@ const App = {
     if(this.screen === 'hall'){
       this.renderJackpots();
       byId('w-coins').textContent = arNum(Save.d.coins);
-      byId('w-gems').textContent = arNum(Save.d.gems);
     }
     if(this.vipLeft > 0){
       this.vipLeft -= sec;
@@ -3691,7 +3753,6 @@ const App = {
   refresh: function(){
     this.renderBonusBar();
     byId('w-coins').textContent = arNum(Save.d.coins);
-    byId('w-gems').textContent = arNum(Save.d.gems);
     byId('top-level').textContent = 'لفل ' + ar(Save.d.level);
     this.renderJackpots();
     if(this.screen === 'machine'){
@@ -3744,6 +3805,7 @@ const App = {
     if(cfg.engine === 'cluster'){
       byId('c-name').textContent = cfg.en;
       byId('c-sub').textContent = cfg.ar;
+      byId('c-hint').textContent = cfg.hint || '';
       Cluster.open(cfg);
       this.go('cluster');
     } else {
@@ -3893,9 +3955,7 @@ const App = {
     if(Slots.state !== 'idle') return;
     const free = Slots.freeSpins > 0;
     if(!free && Save.d.coins < Slots.bet){
-      Save.addCoins(500);
-      this.refresh();
-      this.toast('خد ٥٠٠ كوين عشان تكمل');
+      this.rescue();
       return;
     }
     if(!Slots.spin()) return;
@@ -3909,9 +3969,7 @@ const App = {
   clusterSpin: function(){
     if(Cluster.state !== 'idle') return;
     if(Cluster.free === 0 && Save.d.coins < Cluster.bet){
-      Save.addCoins(500);
-      this.refresh();
-      this.toast('خد ٥٠٠ كوين عشان تكمل');
+      this.rescue();
       return;
     }
     if(!Cluster.spin()) return;
@@ -3972,6 +4030,24 @@ const App = {
     if(!el) return;
     el.textContent = '';
     setTimeout(function(){ el.textContent = msg; }, 30);
+  },
+
+  /* مساعدات محدودة — الرصيد لازم يبقى ليه قيمة */
+  rescue: function(){
+    const left = Save.rescueLeft();
+    if(left > 0 && Save.takeRescue()){
+      Save.addCoins(500);
+      this.refresh();
+      const after = Save.rescueLeft();
+      this.toast(after > 0 ? 'خد ٥٠٠ كوين · فاضل ' + ar(after) + ' مساعدة النهاردة' : 'خد ٥٠٠ كوين · دي آخر مساعدة النهاردة');
+      this.say('مساعدات فاضلة النهاردة: ' + ar(after));
+      return;
+    }
+    Sfx.invalid();
+    this.toast('خلصت مساعدات النهاردة — البونص اليومي بيستنى عليك فوق');
+    this.say('خلصت مساعدات النهاردة. تقدر تاخد البونص اليومي من الشريط فوق');
+    const bar = byId('bonus-bar');
+    if(bar){ bar.classList.remove('pulse'); void bar.offsetWidth; bar.classList.add('pulse'); }
   },
 
   toast: function(msg){
