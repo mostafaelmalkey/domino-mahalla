@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0612">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ألعاب المكافآت</title>
+<style>/* ============ كازينو المحلة — flat design, no faked light ============ */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0612}
+html{font-size:16px}
+body{
+  font-family:"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
+  color:#f5ecd8;
+  background:#0a0612;
+  -webkit-user-select:none;user-select:none;
+  -webkit-font-smoothing:antialiased;
+  touch-action:manipulation;
+  overscroll-behavior:none;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+.hidden{display:none!important}
+
+:root{
+  --ink:#f5ecd8;
+  --dim:#9d90b4;
+  --gold:#e8b84b;
+  --gold-l:#f6d98a;
+  --gold-d:#8a6420;
+  --panel:#1b1230;
+  --panel-2:#241738;
+  --line:#3a2a55;
+  --felt:#0e3a2a;
+  --shadow:#05030a;
+  --danger:#e0563f;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+
+#app{position:fixed;inset:0;max-width:600px;margin:0 auto}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column}
+
+/* ---------- محفظة ---------- */
+.wallet{
+  display:inline-flex;align-items:center;gap:.4em;
+  padding:.32em .75em;border-radius:10px;
+  background:var(--panel-2);
+  border:1px solid var(--gold-d);
+  box-shadow:0 2px 0 var(--shadow);
+  font-weight:700;font-size:.92rem;color:var(--gold-l);
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.coin-ico{
+  width:1em;height:1em;border-radius:50%;display:inline-block;
+  background:#e8b84b;border:1px solid #8a6420;
+  position:relative;
+}
+.coin-ico::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid #8a6420}
+.wallet.small{font-size:.85rem;padding:.26em .6em}
+
+/* ---------- خريطة ---------- */
+#screen-map{padding:calc(var(--safe-t) + 14px) 14px calc(var(--safe-b) + 10px)}
+.map-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:14px}
+.brand h1{margin:0;font-size:clamp(1.25rem,6.2vw,1.9rem);line-height:1.2;color:var(--gold);letter-spacing:-.01em}
+.brand-en{display:block;font:800 .56rem/1 ui-sans-serif,system-ui;letter-spacing:.34em;color:#6b5a8a;margin-bottom:.4em}
+.tag{margin:.4em 0 0;font-size:.74rem;color:var(--dim)}
+.map-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 8px}
+.map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.6vw,13px)}
+.node{
+  position:relative;aspect-ratio:1;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  box-shadow:0 3px 0 var(--shadow);
+  transition:transform .1s ease;
+}
+.node:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.node .num{font-size:clamp(1.05rem,5.4vw,1.35rem);font-weight:800;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.node .stars{display:flex;gap:2px;height:11px;direction:ltr}
+.node .st{width:11px;height:11px;color:#3d2e58}
+.node .st.on{color:var(--gold)}
+.node.locked{background:#150e24;border-color:#2a1f3d}
+.node.locked .num{color:#5c4f76}
+.node.locked .st{color:#241a36}
+.node.locked .lock{position:absolute;right:6px;top:6px;width:11px;height:11px;color:#5c4f76}
+.node.current{border-color:var(--gold);background:#2a1c40}
+.node.current::after{content:"";position:absolute;inset:-4px;border-radius:14px;border:1px solid var(--gold);opacity:.5}
+
+/* ---------- HUD ---------- */
+#screen-play{padding:calc(var(--safe-t) + 8px) 10px calc(var(--safe-b) + 8px)}
+#hud{display:flex;flex-direction:column;gap:8px;padding:2px 2px 8px}
+.hud-row1{display:flex;align-items:center;gap:8px}
+.hud-row2{display:flex;align-items:stretch;gap:8px}
+.icon-btn{
+  width:36px;height:36px;flex:0 0 36px;border-radius:10px;display:grid;place-items:center;
+  background:var(--panel-2);border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--shadow);
+}
+.icon-btn:active{transform:translateY(2px);box-shadow:none}
+.icon-btn svg{width:18px;height:18px;color:var(--gold)}
+.lvl-chip{
+  display:flex;align-items:baseline;gap:.4em;padding:.3em .7em;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);
+}
+.lvl-chip .lbl{font-size:.66rem;color:var(--dim)}
+.lvl-chip b{font-size:1rem;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.hud-row1 .wallet{margin-inline-start:auto}
+.goal-card{
+  flex:1;display:flex;align-items:center;gap:8px;min-width:0;
+  padding:7px 9px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line);
+}
+.goal-ico{width:30px;height:30px;flex:0 0 30px;border-radius:7px;overflow:hidden;background:#0b2318;border:1px solid #245b41;display:grid;place-items:center}
+.goal-ico canvas{width:100%;height:100%;display:block}
+.goal-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.goal-txt>span{font-size:.74rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;border-radius:3px;background:#0d0818;border:1px solid #2a1f3d;overflow:hidden}
+.bar>i{display:block;height:100%;width:0%;background:var(--gold);transition:width .28s ease-out}
+.moves-card,.score-card{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 10px;border-radius:12px;min-width:58px;
+  background:var(--panel);border:1px solid var(--line);
+}
+.moves-card .lbl,.score-card .lbl{font-size:.62rem;color:var(--dim)}
+.moves-card b,.score-card b{font-size:1.1rem;line-height:1.15;color:var(--gold-l);font-variant-numeric:tabular-nums}
+.moves-card.low{border-color:var(--danger)}
+.moves-card.low b{color:#ff8a6b}
+
+/* ---------- الطاولة ---------- */
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#board-wrap{position:relative;line-height:0}
+#board{display:block;border-radius:14px;touch-action:none}
+#board-wrap.shake{animation:shake .3s steps(4) 1}
+@keyframes shake{
+  0%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}
+  50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}100%{transform:none}
+}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:14px}
+.pop{position:absolute;transform:translate(-50%,-50%);line-height:1.2;font-weight:800;font-size:clamp(.8rem,3.4vw,1.05rem);
+  color:var(--gold-l);white-space:nowrap;font-variant-numeric:tabular-nums;
+  text-shadow:0 2px 0 #05030a;
+  animation:popUp .8s ease-out forwards}
+@keyframes popUp{
+  0%{opacity:0;transform:translate(-50%,-40%)}
+  20%{opacity:1;transform:translate(-50%,-58%)}
+  100%{opacity:0;transform:translate(-50%,-150%)}
+}
+.combo{
+  position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);
+  font-weight:900;font-size:clamp(1.15rem,6.6vw,1.8rem);color:var(--gold);line-height:1.3;
+  opacity:0;pointer-events:none;white-space:nowrap;
+  background:var(--panel);border:1px solid var(--gold);border-radius:10px;
+  padding:.16em .6em;box-shadow:0 3px 0 #05030a;
+}
+.combo.show{animation:comboIn .72s ease-out forwards}
+@keyframes comboIn{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+  60%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-85%) scale(1)}
+}
+#dock{display:flex;gap:8px;justify-content:center;padding:10px 0 2px}
+.dock-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:.5em 1em;border-radius:10px;
+  font-size:.8rem;font-weight:700;color:var(--ink);
+  background:var(--panel-2);border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--shadow);
+}
+.dock-btn:active{transform:translateY(2px);box-shadow:none}
+.dock-btn svg{width:15px;height:15px;color:var(--gold)}
+.dock-btn.muted{color:#6f6386;border-color:#2a1f3d}
+.dock-btn.muted svg{color:#6f6386}
+
+/* ---------- طبقات ---------- */
+.overlay{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;
+  background:rgba(6,3,12,.88)}
+.card{
+  width:min(350px,100%);border-radius:16px;padding:22px 20px 18px;text-align:center;
+  background:var(--panel);
+  border:1px solid var(--gold-d);
+  box-shadow:0 6px 0 var(--shadow);
+  animation:cardIn .26s ease-out;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 .25em;font-size:clamp(1.2rem,5.8vw,1.5rem);color:var(--gold-l);line-height:1.25}
+.card p{margin:.35em 0 0;font-size:.86rem;color:var(--dim);line-height:1.65}
+.card .big{font-size:2rem;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;margin:.15em 0 0}
+.stars-row{display:flex;justify-content:center;gap:12px;margin:16px 0 4px;direction:ltr}
+.stars-row .st{width:36px;height:36px;color:#3d2e58}
+.stars-row .st.on{color:var(--gold);animation:starPop .34s ease-out both}
+@keyframes starPop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.reward{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:.42em .9em;border-radius:9px;
+  background:#2a1c40;border:1px solid var(--gold-d);color:var(--gold-l);font-weight:800;font-size:.92rem}
+.btns{display:flex;gap:9px;margin-top:18px}
+.btn{
+  flex:1;padding:.8em .6em;border-radius:11px;font-weight:800;font-size:.9rem;
+  background:var(--panel-2);border:1px solid var(--line);color:var(--ink);
+  box-shadow:0 3px 0 var(--shadow);
+}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.primary{background:var(--gold);border-color:#c99a3c;color:#2a1b04;box-shadow:0 3px 0 #8a6420}
+.btn.primary:active{box-shadow:none}
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--safe-b) + 74px);transform:translate(-50%,8px);
+  z-index:60;padding:.55em 1.1em;border-radius:9px;font-size:.82rem;font-weight:700;
+  background:var(--panel-2);border:1px solid var(--gold-d);color:var(--gold-l);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  white-space:nowrap;box-shadow:0 3px 0 var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ الرئيسية + الألعاب الصغيرة (flat) ============ */
+.hub-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:calc(var(--safe-t) + 14px) 14px 12px}
+.hub-head .brand h1{margin:0;font-size:clamp(1.2rem,6vw,1.7rem);line-height:1.2;color:var(--gold)}
+.hub-head .brand .tag{margin:.3em 0 0;font-size:.7rem;color:var(--dim)}
+.hub-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 14px calc(var(--safe-b) + 14px)}
+.sec-title{font-size:.76rem;color:var(--dim);margin:16px 2px 8px;font-weight:700}
+
+.daily{display:flex;gap:10px;align-items:stretch}
+.daily-btn{flex:1;display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;
+  background:var(--panel-2);border:1px solid var(--gold-d);box-shadow:0 3px 0 var(--shadow);text-align:right}
+.daily-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.daily-btn.done{border-color:var(--line);background:var(--panel)}
+.daily-ico{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#e8b84b;
+  border:1px solid #8a6420;position:relative}
+.daily-ico::after{content:"";position:absolute;inset:24%;border-radius:50%;border:1px solid #8a6420}
+.daily-cta{flex:0 0 auto;padding:.5em .95em;border-radius:8px;background:var(--gold);color:#2a1b04;
+  font-weight:800;font-size:.82rem;border:1px solid #8a6420;white-space:nowrap}
+.daily-btn.done{background:var(--panel);border-color:var(--line)}
+.daily-btn.done .daily-cta{background:var(--panel-2);color:#8f80ad;border-color:var(--line)}
+.daily-btn.done .daily-ico{background:#3a2a55;border-color:#2a1f3d}
+.daily-btn.done .daily-ico::after{border-color:#2a1f3d}
+.daily-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.daily-txt b{font-size:.88rem;color:var(--gold-l)}
+.daily-txt small{font-size:.7rem;color:var(--dim);line-height:1.35}
+.wheel-box{width:132px;flex:0 0 132px;display:flex;flex-direction:column;gap:6px;align-items:center}
+#wheel{width:132px;height:132px;display:block}
+.spin-btn{width:100%;padding:.45em .2em;border-radius:8px;font-size:.7rem;font-weight:800;
+  background:var(--gold);color:#2a1b04;border:1px solid #8a6420;box-shadow:0 2px 0 #8a6420;white-space:nowrap}
+.spin-btn:active{transform:translateY(2px);box-shadow:none}
+.spin-btn:disabled{background:var(--panel-2);color:#6f6386;border-color:var(--line);box-shadow:none}
+
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.game-card{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;
+  background:var(--panel-2);border:1px solid var(--line);box-shadow:0 3px 0 var(--shadow);text-align:right}
+.game-card.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:12px;border-color:var(--gold-d)}
+.game-card:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.card-art{width:100%;height:auto;border-radius:10px;display:block}
+.game-card.wide .card-art{width:86px;flex:0 0 86px}
+.card-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.card-txt b{font-size:.92rem;color:var(--ink)}
+.card-txt small{font-size:.68rem;color:var(--dim);line-height:1.45}
+.card-txt em{font-size:.66rem;color:var(--gold);font-style:normal;margin-top:4px}
+
+.shop{display:flex;flex-direction:column;gap:8px}
+.shop-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line)}
+.si-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.shop-item b{font-size:.84rem;color:var(--ink)}
+.shop-item small{font-size:.68rem;color:var(--dim);line-height:1.4}
+.buy-btn{padding:.5em .8em;border-radius:8px;font-size:.76rem;font-weight:800;white-space:nowrap;
+  background:var(--gold);color:#2a1b04;border:1px solid #8a6420;box-shadow:0 2px 0 #8a6420}
+.buy-btn:active{transform:translateY(2px);box-shadow:none}
+.buy-btn:disabled{background:var(--panel-2);color:#6f6386;border-color:var(--line);box-shadow:none}
+.foot{text-align:center;font-size:.64rem;color:#5c4f76;margin:18px 0 4px}
+
+/* ---------- شاشات الألعاب ---------- */
+.game-head{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 8px) 12px 8px}
+.head-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px}
+.head-mid b{font-size:.9rem;color:var(--gold-l)}
+.head-mid small{font-size:.64rem;color:var(--dim)}
+.game-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 6px}
+#sort-canvas,#pop-canvas{display:block;border-radius:14px;touch-action:none}
+.pop-hud{position:absolute;top:8px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.stat-pill{display:flex;align-items:center;gap:6px;padding:.34em .8em;border-radius:8px;
+  background:var(--panel);border:1px solid var(--line);font-size:.7rem;color:var(--dim)}
+.stat-pill b{font-size:.92rem;color:var(--gold-l);font-variant-numeric:tabular-nums}
+#sort-dock,#pop-dock{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 0 calc(var(--safe-b) + 8px)}
+
+/* ---------- اختيار المستوى ---------- */
+.lvl-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:14px 0 4px}
+.lvl-btn{position:relative;aspect-ratio:1;border-radius:9px;background:var(--panel-2);
+  border:1px solid var(--line);color:var(--gold-l);font-weight:800;font-size:.82rem;
+  font-variant-numeric:tabular-nums}
+.lvl-btn.locked{background:#150e24;color:#5c4f76;border-color:#2a1f3d}
+.lvl-btn.cur{border-color:var(--gold);color:#fff}
+.lvl-btn i{position:absolute;bottom:3px;left:0;right:0;font-style:normal;display:flex;gap:1px;justify-content:center;color:var(--gold)}
+
+@media (max-width:359px){
+  .daily{flex-direction:column}
+  .wheel-box{width:100%;flex:0 0 auto;flex-direction:row;justify-content:space-between}
+  #wheel{width:96px;height:96px}
+  .spin-btn{width:auto;padding:.6em 1em}
+  .lvl-grid{grid-template-columns:repeat(5,1fr)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45 6.19 20.5l1.11-6.47L2.6 9.45l6.5-.95z" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 018 0v2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.6L12 3.8l8.5 6.8V20a1.4 1.4 0 01-1.4 1.4h-4.3v-6h-5.6v6H4.9A1.4 1.4 0 013.5 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.6 8.9a4.4 4.4 0 010 6.2M18.2 6.2a8 8 0 010 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 9.6l4.6 4.8M20.6 9.6L16 14.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.6h4M12 3.4a5.9 5.9 0 00-3.4 10.7c.5.4.8 1 .8 1.6v.3h5.2v-.3c0-.6.3-1.2.8-1.6A5.9 5.9 0 0012 3.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h9.5a5.5 5.5 0 010 11H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 5.5L4 9l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 4v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div id="app">
+
+  <!-- ============ الرئيسية: ألعاب المكافآت ============ -->
+  <section id="screen-hub" class="screen">
+    <header class="hub-head">
+      <div class="brand">
+        <h1>ألعاب المكافآت</h1>
+        <p class="tag">اكسب كوينز من الألعاب</p>
+      </div>
+      <div class="wallet" id="wallet"><span class="coin-ico"></span><span id="wallet-val">٠</span></div>
+    </header>
+
+    <div class="hub-body">
+      <div class="daily">
+        <button class="daily-btn" id="daily-btn">
+          <span class="daily-ico"></span>
+          <span class="daily-txt">
+            <b>بونص اليوم</b>
+            <small id="daily-note">+٥٠ كوين مجانًا</small>
+          </span>
+          <span class="daily-cta" id="daily-cta">استلم</span>
+        </button>
+        <div class="wheel-box">
+          <canvas id="wheel" width="260" height="260" aria-label="عجلة الحظ"></canvas>
+          <button class="spin-btn" id="spin-btn">لفّ العجلة</button>
+        </div>
+      </div>
+
+      <h2 class="sec-title">الألعاب</h2>
+      <div class="game-grid">
+        <button class="game-card wide" data-game="m3">
+          <canvas class="card-art" id="art-m3" width="150" height="150"></canvas>
+          <span class="card-txt">
+            <b>كسّارة الكازينو</b>
+            <small>ماتش ٣ · مستويات ورموز مميزة</small>
+            <em id="m3-stat">المستوى ١</em>
+          </span>
+        </button>
+        <button class="game-card" data-game="sort">
+          <canvas class="card-art" id="art-sort" width="150" height="150"></canvas>
+          <span class="card-txt">
+            <b>ترتيب الكور</b>
+            <small>رتّب كل لون في أنبوبه</small>
+            <em id="sort-stat">لسه ما لعبتش</em>
+          </span>
+        </button>
+        <button class="game-card" data-game="pop">
+          <canvas class="card-art" id="art-pop" width="150" height="150"></canvas>
+          <span class="card-txt">
+            <b>فرقعة البالونات</b>
+            <small>٤٥ ثانية · فقّع واكسب</small>
+            <em id="pop-stat">لسه ما لعبتش</em>
+          </span>
+        </button>
+      </div>
+
+      <h2 class="sec-title">المتجر</h2>
+      <div class="shop" id="shop"></div>
+      <p class="foot">الكوينز بتتحفظ على الموبايل · مفيش سيرفر</p>
+    </div>
+  </section>
+
+  <!-- ============ كسّارة الكازينو ============ -->
+  <section id="screen-m3" class="screen hidden">
+    <header id="hud">
+      <div class="hud-row1">
+        <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg><use href="#i-back"/></svg></button>
+        <div class="lvl-chip"><span class="lbl">المستوى</span><b id="hud-level">١</b></div>
+        <div class="wallet small"><span class="coin-ico"></span><span id="hud-coins">٠</span></div>
+      </div>
+      <div class="hud-row2">
+        <div class="goal-card">
+          <div class="goal-ico" id="goal-ico"></div>
+          <div class="goal-txt"><span id="goal-label">—</span><div class="bar"><i id="goal-bar"></i></div></div>
+        </div>
+        <div class="moves-card" id="moves-card"><span class="lbl">الحركات</span><b id="hud-moves">٠</b></div>
+        <div class="score-card"><span class="lbl">النقط</span><b id="hud-score">٠</b></div>
+      </div>
+    </header>
+    <main id="stage">
+      <div id="board-wrap">
+        <canvas id="board" aria-label="طاولة اللعب"></canvas>
+        <div id="fx"></div>
+        <div id="combo" class="combo"></div>
+      </div>
+    </main>
+    <footer id="dock">
+      <button class="dock-btn" id="btn-sound"><svg><use href="#i-sound"/></svg><span>الصوت</span></button>
+      <button class="dock-btn" id="btn-hint"><svg><use href="#i-bulb"/></svg><span>تلميح</span></button>
+      <button class="dock-btn" id="btn-extra"><span id="extra-label">+٥ حركات</span></button>
+    </footer>
+  </section>
+
+  <!-- ============ ترتيب الكور ============ -->
+  <section id="screen-sort" class="screen hidden">
+    <header class="game-head">
+      <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg><use href="#i-back"/></svg></button>
+      <div class="head-mid">
+        <b>ترتيب الكور</b>
+        <small id="sort-sub">اضغط أنبوبة وبعدين التانية</small>
+      </div>
+      <div class="wallet small"><span class="coin-ico"></span><span id="sort-coins">٠</span></div>
+    </header>
+    <main class="game-stage">
+      <canvas id="sort-canvas" aria-label="أنابيب الكور"></canvas>
+    </main>
+    <footer id="sort-dock">
+      <div class="stat-pill"><span>الحركات</span><b id="sort-moves">٠</b></div>
+      <button class="dock-btn" id="sort-undo"><svg><use href="#i-undo"/></svg><span>تراجع</span></button>
+      <button class="dock-btn" id="sort-reset"><svg><use href="#i-reset"/></svg><span>من الأول</span></button>
+    </footer>
+  </section>
+
+  <!-- ============ فرقعة البالونات ============ -->
+  <section id="screen-pop" class="screen hidden">
+    <header class="game-head">
+      <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg><use href="#i-back"/></svg></button>
+      <div class="head-mid">
+        <b>فرقعة البالونات</b>
+        <small id="pop-sub">٤٥ ثانية</small>
+      </div>
+      <div class="wallet small"><span class="coin-ico"></span><span id="pop-coins">٠</span></div>
+    </header>
+    <main class="game-stage">
+      <canvas id="pop-canvas" aria-label="بالونات"></canvas>
+      <div class="pop-hud">
+        <div class="stat-pill"><span>الوقت</span><b id="pop-time">٤٥</b></div>
+        <div class="stat-pill"><span>النقط</span><b id="pop-score">٠</b></div>
+      </div>
+    </main>
+    <footer id="pop-dock">
+      <button class="dock-btn" id="pop-sound"><svg><use href="#i-sound"/></svg><span>الصوت</span></button>
+    </footer>
+  </section>
+
+</div>
+
+<div id="overlay" class="overlay hidden"><div class="card" id="card"></div></div>
+<div id="toast" class="toast"></div>
+
+<script>/* ===================================================================
+   أدوات عامة: أرقام عربية-هندية، صوت، تخزين
+   =================================================================== */
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+/* كل رقم بيتحوّل هنا وقت بناء النص نفسه — مفيش مسح بعد الرسم */
+function ar(n){
+  return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; });
+}
+function byId(id){ return document.getElementById(id); }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+/* ---------- صوت (WebAudio، مفيش ملفات) ---------- */
+const Sfx = {
+  ac: null, muted: false, master: null,
+  init: function(){
+    if(this.ac) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return;
+    try {
+      this.ac = new AC();
+      this.master = this.ac.createGain();
+      this.master.gain.value = 0.5;
+      this.master.connect(this.ac.destination);
+    } catch(e){ this.ac = null; }
+  },
+  resume: function(){
+    if(this.ac && this.ac.state === 'suspended') this.ac.resume();
+  },
+  tone: function(freq, dur, type, vol, delay, slideTo){
+    if(!this.ac || this.muted) return;
+    const t0 = this.ac.currentTime + (delay || 0);
+    const osc = this.ac.createOscillator();
+    const g = this.ac.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.18, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(this.master);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
+  },
+  match: function(step){
+    const base = 392 * Math.pow(1.122, Math.min(step || 0, 8));
+    this.tone(base, 0.13, 'triangle', 0.16, 0);
+    this.tone(base * 1.5, 0.11, 'sine', 0.10, 0.035);
+  },
+  special: function(){
+    this.tone(784, 0.12, 'triangle', 0.14, 0);
+    this.tone(1046, 0.16, 'sine', 0.12, 0.06);
+  },
+  invalid: function(){
+    this.tone(150, 0.09, 'square', 0.08, 0, 110);
+  },
+  coin: function(){
+    this.tone(988, 0.07, 'square', 0.09, 0);
+    this.tone(1319, 0.12, 'square', 0.08, 0.05);
+  },
+  win: function(){
+    const notes = [523, 659, 784, 1046];
+    for(let i=0;i<notes.length;i++) this.tone(notes[i], 0.22, 'triangle', 0.15, i*0.085);
+  },
+  lose: function(){
+    this.tone(330, 0.18, 'sawtooth', 0.10, 0, 220);
+    this.tone(196, 0.3, 'sine', 0.12, 0.14, 130);
+  },
+  click: function(){
+    this.tone(660, 0.05, 'sine', 0.07, 0);
+  }
+};
+
+/* ---------- تخزين محلي ---------- */
+const SAVE_KEY = 'casino_crush_v1';
+const Save = {
+  d: { coins: 0, levels: {}, sort: { best: 0, wins: 0 }, pop: { best: 0, plays: 0 },
+       daily: { bonus: '', spin: '' }, boosters: { moves: 0 } },
+  load: function(){
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && typeof parsed === 'object'){
+          this.d.coins = parsed.coins || 0;
+          this.d.levels = parsed.levels || {};
+          this.d.sort = parsed.sort || { best: 0, wins: 0 };
+          this.d.pop = parsed.pop || { best: 0, plays: 0 };
+          this.d.daily = parsed.daily || { bonus: '', spin: '' };
+          this.d.boosters = parsed.boosters || { moves: 0 };
+        }
+      }
+    } catch(e){ /* تجاهل */ }
+  },
+  flush: function(){
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.d)); } catch(e){}
+  },
+  stars: function(id){ const r = this.d.levels[id]; return r ? r.stars : 0; },
+  best: function(id){ const r = this.d.levels[id]; return r ? r.score : 0; },
+  unlocked: function(id){
+    if(id <= 1) return true;
+    return this.stars(id - 1) > 0;
+  },
+  todayKey: function(){
+    const d = new Date();
+    const m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  },
+  complete: function(id, stars, score, coins){
+    const rec = this.d.levels[id] || { stars:0, score:0 };
+    rec.stars = Math.max(rec.stars, stars);
+    rec.score = Math.max(rec.score, score);
+    this.d.levels[id] = rec;
+    this.d.coins += coins;
+    this.flush();
+  }
+};
+
+/* ===================================================================
+   الرسم: كله أشكال فيكتور بتتبني بالكود.
+   مفيش صور، مفيش بيتmaps، مفيش تدرّجات بتحاكي النور.
+   ألوان مسطحة + خط شعرة + ظل صلب واحد.
+   =================================================================== */
+const SYMBOLS = [
+  { key:'cherry',  name:'كرز',   main:'#e0424f', dark:'#8c1a26' },
+  { key:'lemon',   name:'ليمون', main:'#f2c53d', dark:'#b8860f' },
+  { key:'seven',   name:'سبعة',  main:'#e8b84b', dark:'#8a6420' },
+  { key:'diamond', name:'ألماس', main:'#4fc4e8', dark:'#1d6b8a' },
+  { key:'coin',    name:'كوينز', main:'#e8b84b', dark:'#8a6420' },
+  { key:'bell',    name:'جرس',   main:'#e88a3c', dark:'#a8551a' },
+  { key:'chip',    name:'شيب',   main:'#9d6be0', dark:'#6a3fb0' }
+];
+const NTYPES = SYMBOLS.length;
+const RAINBOW = -1;
+
+const C = {
+  felt:    '#0e3a2a',
+  feltCell:'#123f2d',
+  feltLine:'#1c533b',
+  feltEdge:'#245b41',
+  panel:   '#1b1230',
+  gold:    '#e8b84b',
+  goldL:   '#f6d98a',
+  goldD:   '#8a6420',
+  ink:     '#f5ecd8',
+  dark:    '#2a1a0c',
+  green:   '#4e8f3f',
+  hint:    '#46d9c8'
+};
+
+/* ---------- بناء أشكال Path2D ---------- */
+function rrPath(p, x, y, w, h, r){
+  r = Math.min(r, w/2, h/2);
+  p.moveTo(x+r, y);
+  p.lineTo(x+w-r, y);
+  p.arcTo(x+w, y, x+w, y+r, r);
+  p.lineTo(x+w, y+h-r);
+  p.arcTo(x+w, y+h, x+w-r, y+h, r);
+  p.lineTo(x+r, y+h);
+  p.arcTo(x, y+h, x, y+h-r, r);
+  p.lineTo(x, y+r);
+  p.arcTo(x, y, x+r, y, r);
+  p.closePath();
+}
+
+function poly(p, pts){
+  p.moveTo(pts[0][0], pts[0][1]);
+  for(let i=1;i<pts.length;i++) p.lineTo(pts[i][0], pts[i][1]);
+  p.closePath();
+}
+
+function starPts(cx, cy, r, inner){
+  const pts = [];
+  for(let i=0;i<10;i++){
+    const a = -Math.PI/2 + i*Math.PI/5;
+    const rad = (i % 2) ? r*inner : r;
+    pts.push([cx + Math.cos(a)*rad, cy + Math.sin(a)*rad]);
+  }
+  return pts;
+}
+
+function Rec(){
+  this.ops = [];
+  this.p = null;
+}
+Rec.prototype.start = function(){ this.p = new Path2D(); return this.p; };
+Rec.prototype.fill = function(style){ this.ops.push({ p:this.p, f:style }); this.p = null; return this; };
+Rec.prototype.stroke = function(style, w, dash){
+  this.ops.push({ p:this.p, s:style, w:w, d:dash });
+  this.p = null; return this;
+};
+
+/* ---------- لوح البلاطة ---------- */
+function buildPlate(S, type, special){
+  const r = new Rec();
+  const pad = S * 0.045;
+  const w = S - pad*2;
+  const rad = S * 0.13;
+  const p = r.start();
+  rrPath(p, pad, pad, w, w, rad);
+  r.fill(C.feltCell);
+  const p2 = r.start();
+  rrPath(p2, pad, pad, w, w, rad);
+  r.stroke(special ? C.gold : C.feltLine, Math.max(1, S*0.014));
+  return r.ops;
+}
+
+/* ---------- الرموز ---------- */
+function buildSymbol(S, type){
+  const r = new Rec();
+  const sym = SYMBOLS[type];
+  const M = sym.main, D = sym.dark;
+  const lw = Math.max(1, S*0.018);
+
+  switch(type){
+    case 0: { // كرز
+      let p = r.start();
+      p.moveTo(S*0.50, S*0.20);
+      p.quadraticCurveTo(S*0.42, S*0.38, S*0.355, S*0.50);
+      r.stroke(C.green, S*0.048);
+      p = r.start();
+      p.moveTo(S*0.50, S*0.20);
+      p.quadraticCurveTo(S*0.62, S*0.40, S*0.655, S*0.51);
+      r.stroke(C.green, S*0.048);
+      p = r.start();
+      p.ellipse(S*0.615, S*0.195, S*0.115, S*0.052, -0.5, 0, 6.2832);
+      r.fill(C.green);
+      p = r.start(); p.arc(S*0.355, S*0.635, S*0.165, 0, 6.2832);
+      r.fill(M);
+      p = r.start(); p.arc(S*0.355, S*0.635, S*0.165, 0, 6.2832);
+      r.stroke(D, lw);
+      p = r.start(); p.arc(S*0.655, S*0.655, S*0.165, 0, 6.2832);
+      r.fill(M);
+      p = r.start(); p.arc(S*0.655, S*0.655, S*0.165, 0, 6.2832);
+      r.stroke(D, lw);
+      break;
+    }
+    case 1: { // ليمون
+      const cx = S*0.5, cy = S*0.51;
+      let p = r.start();
+      p.ellipse(cx, cy, S*0.295, S*0.215, -0.26, 0, 6.2832);
+      r.fill(M);
+      p = r.start();
+      p.ellipse(cx, cy, S*0.295, S*0.215, -0.26, 0, 6.2832);
+      r.stroke(D, lw);
+      p = r.start(); p.arc(cx + Math.cos(-0.26)*S*0.30, cy + Math.sin(-0.26)*S*0.30, S*0.045, 0, 6.2832);
+      r.fill(D);
+      p = r.start(); p.arc(cx - Math.cos(-0.26)*S*0.30, cy - Math.sin(-0.26)*S*0.30, S*0.045, 0, 6.2832);
+      r.fill(D);
+      p = r.start();
+      p.ellipse(S*0.60, S*0.245, S*0.10, S*0.045, -0.7, 0, 6.2832);
+      r.fill(C.green);
+      break;
+    }
+    case 2: { // سبعة
+      let p = r.start();
+      poly(p, [
+        [S*0.16, S*0.17], [S*0.84, S*0.17], [S*0.84, S*0.35],
+        [S*0.575, S*0.87], [S*0.365, S*0.87], [S*0.605, S*0.37], [S*0.16, S*0.37]
+      ]);
+      r.fill(M);
+      p = r.start();
+      poly(p, [
+        [S*0.16, S*0.17], [S*0.84, S*0.17], [S*0.84, S*0.35],
+        [S*0.575, S*0.87], [S*0.365, S*0.87], [S*0.605, S*0.37], [S*0.16, S*0.37]
+      ]);
+      r.stroke(D, Math.max(1, S*0.024));
+      break;
+    }
+    case 3: { // ألماس
+      let p = r.start();
+      poly(p, [[S*0.185, S*0.40], [S*0.5, S*0.87], [S*0.815, S*0.40]]);
+      r.fill('#2a8fb8');
+      p = r.start();
+      poly(p, [[S*0.185, S*0.40], [S*0.5, S*0.13], [S*0.815, S*0.40]]);
+      r.fill(M);
+      p = r.start();
+      poly(p, [[S*0.385, S*0.40], [S*0.5, S*0.21], [S*0.615, S*0.40]]);
+      r.fill('#a8e8f8');
+      p = r.start();
+      poly(p, [[S*0.185, S*0.40], [S*0.5, S*0.13], [S*0.815, S*0.40], [S*0.5, S*0.87]]);
+      r.stroke(D, Math.max(1, S*0.022));
+      p = r.start();
+      p.moveTo(S*0.185, S*0.40); p.lineTo(S*0.815, S*0.40);
+      r.stroke(D, Math.max(1, S*0.016));
+      break;
+    }
+    case 4: { // كوين
+      let p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
+      r.fill(M);
+      p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
+      r.stroke(D, Math.max(1, S*0.022));
+      p = r.start(); p.arc(S*0.5, S*0.5, S*0.225, 0, 6.2832);
+      r.stroke(D, Math.max(1, S*0.016));
+      p = r.start(); poly(p, starPts(S*0.5, S*0.5, S*0.135, 0.44));
+      r.fill(D);
+      break;
+    }
+    case 5: { // جرس
+      let p = r.start();
+      p.moveTo(S*0.50, S*0.17);
+      p.bezierCurveTo(S*0.70, S*0.17, S*0.715, S*0.40, S*0.755, S*0.585);
+      p.bezierCurveTo(S*0.775, S*0.665, S*0.815, S*0.675, S*0.815, S*0.705);
+      p.lineTo(S*0.185, S*0.705);
+      p.bezierCurveTo(S*0.185, S*0.675, S*0.225, S*0.665, S*0.245, S*0.585);
+      p.bezierCurveTo(S*0.285, S*0.40, S*0.30, S*0.17, S*0.50, S*0.17);
+      p.closePath();
+      r.fill(M);
+      p = r.start();
+      p.moveTo(S*0.50, S*0.17);
+      p.bezierCurveTo(S*0.70, S*0.17, S*0.715, S*0.40, S*0.755, S*0.585);
+      p.bezierCurveTo(S*0.775, S*0.665, S*0.815, S*0.675, S*0.815, S*0.705);
+      p.lineTo(S*0.185, S*0.705);
+      p.bezierCurveTo(S*0.185, S*0.675, S*0.225, S*0.665, S*0.245, S*0.585);
+      p.bezierCurveTo(S*0.285, S*0.40, S*0.30, S*0.17, S*0.50, S*0.17);
+      p.closePath();
+      r.stroke(D, Math.max(1, S*0.022));
+      p = r.start(); p.arc(S*0.5, S*0.775, S*0.082, 0, 6.2832);
+      r.fill(D);
+      p = r.start(); p.arc(S*0.5, S*0.775, S*0.032, 0, 6.2832);
+      r.fill(C.ink);
+      break;
+    }
+    case 6: { // شيب
+      let p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
+      r.fill(M);
+      p = r.start(); p.arc(S*0.5, S*0.5, S*0.305, 0, 6.2832);
+      r.stroke(D, Math.max(1, S*0.022));
+      for(let i=0;i<8;i++){
+        const a = i * Math.PI/4;
+        p = r.start();
+        p.arc(S*0.5, S*0.5, S*0.258, a, a + 0.44);
+        r.stroke(C.ink, S*0.095);
+      }
+      p = r.start(); p.arc(S*0.5, S*0.5, S*0.165, 0, 6.2832);
+      r.stroke(C.ink, Math.max(1, S*0.022), [S*0.05, S*0.042]);
+      break;
+    }
+  }
+  return r.ops;
+}
+
+/* ---------- علامات الرمز المميز ---------- */
+function buildSpecial(S, sp){
+  const r = new Rec();
+  if(sp === 'row' || sp === 'col'){
+    const p = r.start();
+    if(sp === 'row'){
+      p.rect(S*0.10, S*0.455, S*0.80, S*0.09);
+    } else {
+      p.rect(S*0.455, S*0.10, S*0.09, S*0.80);
+    }
+    r.fill(C.ink);
+    const p2 = r.start();
+    if(sp === 'row'){
+      poly(p2, [[S*0.055,S*0.5],[S*0.175,S*0.405],[S*0.175,S*0.595]]);
+      r.fill(C.ink);
+      const p3 = r.start();
+      poly(p3, [[S*0.945,S*0.5],[S*0.825,S*0.405],[S*0.825,S*0.595]]);
+      r.fill(C.ink);
+    } else {
+      poly(p2, [[S*0.5,S*0.055],[S*0.405,S*0.175],[S*0.595,S*0.175]]);
+      r.fill(C.ink);
+      const p3 = r.start();
+      poly(p3, [[S*0.5,S*0.945],[S*0.405,S*0.825],[S*0.595,S*0.825]]);
+      r.fill(C.ink);
+    }
+  } else if(sp === 'bomb'){
+    let p = r.start(); p.arc(S*0.5, S*0.5, S*0.315, 0, 6.2832);
+    r.stroke(C.dark, Math.max(2, S*0.075));
+    p = r.start(); p.arc(S*0.5, S*0.5, S*0.315, 0, 6.2832);
+    r.stroke(SYMBOLS[5].main, Math.max(1, S*0.028));
+    for(let i=0;i<8;i++){
+      const a = i * Math.PI/4;
+      const c = Math.cos(a), s = Math.sin(a);
+      p = r.start();
+      poly(p, [
+        [S*0.5 + c*S*0.40 - s*S*0.045, S*0.5 + s*S*0.40 + c*S*0.045],
+        [S*0.5 + c*S*0.50, S*0.5 + s*S*0.50],
+        [S*0.5 + c*S*0.40 + s*S*0.045, S*0.5 + s*S*0.40 - c*S*0.045]
+      ]);
+      r.fill(SYMBOLS[5].main);
+    }
+  } else if(sp === 'rainbow'){
+    const cols = ['#e0424f','#e8b84b','#7cc94b','#46d9c8','#4fc4e8','#9d6be0'];
+    for(let i=0;i<cols.length;i++){
+      const p = r.start();
+      p.arc(S*0.5, S*0.5, S*0.305, i*0.196 - 0.1, i*0.196 + 0.196 - 0.1);
+      r.stroke(cols[i], S*0.10);
+    }
+    const p2 = r.start(); p2.arc(S*0.5, S*0.5, S*0.205, 0, 6.2832);
+    r.fill(C.ink);
+    const p3 = r.start(); p3.arc(S*0.5, S*0.5, S*0.205, 0, 6.2832);
+    r.stroke('#3a2a55', Math.max(1, S*0.02));
+  }
+  return r.ops;
+}
+
+/* ---------- كاش ---------- */
+const TileOps = new Map();
+let TileOpsSize = -1;
+
+function clearTileOps(){ TileOps.clear(); TileOpsSize = -1; }
+
+function tileOps(S, type, sp){
+  const key = type + '|' + (sp || '');
+  let ops = TileOps.get(key);
+  if(ops) return ops;
+  ops = [];
+  ops = ops.concat(buildPlate(S, type, !!sp));
+  if(type >= 0) ops = ops.concat(buildSymbol(S, type));
+  if(sp) ops = ops.concat(buildSpecial(S, sp));
+  TileOps.set(key, ops);
+  return ops;
+}
+
+function replay(ctx, ops){
+  for(let i=0;i<ops.length;i++){
+    const o = ops[i];
+    if(o.f){ ctx.fillStyle = o.f; ctx.fill(o.p); }
+    if(o.s){
+      ctx.strokeStyle = o.s;
+      ctx.lineWidth = o.w;
+      if(o.d) ctx.setLineDash(o.d); else ctx.setLineDash([]);
+      ctx.stroke(o.p);
+    }
+  }
+  ctx.setLineDash([]);
+}
+
+function drawTile(ctx, cell, x, y, type, sp, scale, alpha){
+  const ops = tileOps(cell, type, sp);
+  ctx.save();
+  if(alpha != null && alpha !== 1) ctx.globalAlpha = alpha;
+  ctx.translate(x + cell/2, y + cell/2);
+  if(scale != null && scale !== 1) ctx.scale(scale, scale);
+  ctx.translate(-cell/2, -cell/2);
+  replay(ctx, ops);
+  ctx.restore();
+}
+
+/* ---------- خلفية الطاولة + الحلقات ---------- */
+function buildTable(W, H){
+  const ops = [];
+  let p = new Path2D();
+  rrPath(p, 0, 0, W, H, 14);
+  ops.push({ p:p, f:C.panel });
+  p = new Path2D();
+  rrPath(p, 5, 5, W-10, H-10, 10);
+  ops.push({ p:p, f:C.felt });
+  ops.push({ p:p, s:C.feltEdge, w:1 });
+  return ops;
+}
+
+function buildFelt(W, H, cell, ox, oy){
+  const ops = buildTable(W, H);
+  // إطار ذهبي حوالين الشبكة
+  const frame = new Path2D();
+  rrPath(frame, ox - 4, oy - 4, cell*COLS + 8, cell*ROWS + 8, 10);
+  ops.push({ p:frame, s:C.goldD, w:2 });
+
+  const cells = new Path2D();
+  const gap = cell * 0.055;
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      rrPath(cells, ox + c*cell + gap, oy + r*cell + gap,
+             cell - gap*2, cell - gap*2, cell*0.13);
+    }
+  }
+  ops.push({ p:cells, f:C.feltCell });
+  ops.push({ p:cells, s:C.feltLine, w:1 });
+  return ops;
+}
+
+function buildRing(cell, color, width){
+  const ops = [];
+  const p = new Path2D();
+  rrPath(p, cell*0.05, cell*0.05, cell*0.90, cell*0.90, cell*0.15);
+  ops.push({ p:p, s:color, w:width });
+  return ops;
+}
+
+function drawRing(ctx, cell, x, y, ops, alpha){
+  ctx.save();
+  ctx.globalAlpha = alpha == null ? 1 : alpha;
+  ctx.translate(x, y);
+  replay(ctx, ops);
+  ctx.restore();
+}
+
+/* ---------- أيقونة الهدف ---------- */
+function drawMiniSymbol(cv, type, sp, zoom){
+  const S = cv.width;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, S, S);
+  replay(ctx, buildPlate(S, type, !!sp));
+  if(type >= 0){
+    const z = zoom || 1;
+    ctx.save();
+    if(z !== 1){ ctx.translate(S/2, S/2); ctx.scale(z, z); ctx.translate(-S/2, -S/2); }
+    replay(ctx, buildSymbol(S, type));
+    ctx.restore();
+  }
+  if(sp) replay(ctx, buildSpecial(S, sp));
+}
+
+/* ===================================================================
+   المستويات
+   =================================================================== */
+/* [حركات, نوع الهدف, رمز الهدف] — العدد بيتحسب بنسبة من الحركات */
+const LEVEL_SPECS = [
+  [24,'clear',0], [24,'clear',1], [22,'score',0],
+  [22,'clear',3], [22,'clear',2], [20,'score',0],
+  [20,'clear',4], [20,'clear',5], [20,'clear',6],
+  [20,'score',0], [19,'clear',0], [19,'clear',3],
+  [18,'clear',2], [18,'score',0], [18,'clear',1],
+  [18,'clear',4], [17,'clear',5], [17,'clear',6],
+  [17,'score',0], [16,'clear',0], [16,'clear',3],
+  [16,'clear',2], [15,'clear',6], [15,'score',0]
+];
+
+const LEVELS = LEVEL_SPECS.map(function(spec, i){
+  const moves = spec[0], kind = spec[1], sym = spec[2];
+  const ratio = 0.50 + (i / (LEVEL_SPECS.length - 1)) * 0.28;
+  const stars = [
+    Math.round(moves * 130 / 50) * 50,
+    Math.round(moves * 215 / 50) * 50,
+    Math.round(moves * 320 / 50) * 50
+  ];
+  const goal = kind === 'score'
+    ? { kind:'score', target: stars[0] }
+    : { kind:'clear', sym: sym, n: Math.round(moves * ratio) };
+  return { id: i + 1, moves: moves, goal: goal, stars: stars };
+});
+
+function goalLabel(goal){
+  if(goal.kind === 'score') return 'اوصل لـ ' + ar(goal.target) + ' نقطة';
+  return 'اجمع ' + ar(goal.n) + ' ' + SYMBOLS[goal.sym].name;
+}
+
+/* ===================================================================
+   محرّك اللعبة
+   =================================================================== */
+const ROWS = 8, COLS = 8;
+const SCORE_PER_TILE = 50;
+const GRAVITY = 46;
+const CLEAR_DUR = 0.19;
+const SWAP_DUR = 0.125;
+
+let TILE_ID = 0;
+function rndType(){ return Math.floor(Math.random() * NTYPES); }
+
+function makeTile(t, r, c, offRows){
+  return { id: ++TILE_ID, t: t, sp: null, r: r, c: c, ox: 0,
+           oy: offRows ? -offRows : 0, vy: 0, scale: 1, pop: 0 };
+}
+
+class Engine {
+  constructor(level){
+    this.level = level;
+    this.onEvent = function(){};
+    this.newGame();
+  }
+
+  emit(type, data){ this.onEvent(type, data || {}); }
+
+  newGame(){
+    this.score = 0;
+    this.moves = this.level.moves;
+    this.goalCount = 0;
+    this.cascade = 0;
+    this.phase = 'idle';
+    this.swap = null;
+    this.dying = [];
+    this.pendingSpawns = [];
+    this.pendingRainbow = null;
+    this.lastSwap = null;
+    this.selected = null;
+    this.hint = null;
+    this.hintT = 0;
+    this.clearT = 0;
+    this.board = [];
+    for(let r=0;r<ROWS;r++){
+      const row = [];
+      for(let c=0;c<COLS;c++) row.push(null);
+      this.board.push(row);
+    }
+    this.fillBoard();
+  }
+
+  fillBoard(){
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        let t, guard = 0;
+        do { t = rndType(); guard++; }
+        while(guard < 80 && this.makesMatchAt(r, c, t));
+        const tile = makeTile(t, r, c, 0);
+        tile.oy = -(ROWS - r) * 0.55 - c * 0.06;
+        this.board[r][c] = tile;
+      }
+    }
+    if(!this.hasMove()) this.fillBoard();
+    this.phase = 'falling';
+  }
+
+  makesMatchAt(r, c, t){
+    const b = this.board;
+    if(c >= 2 && b[r][c-1] && b[r][c-1].t === t && b[r][c-2] && b[r][c-2].t === t) return true;
+    if(r >= 2 && b[r-1][c] && b[r-1][c].t === t && b[r-2][c] && b[r-2][c].t === t) return true;
+    return false;
+  }
+
+  /* ---------- الأساسيات ---------- */
+  swapCells(r1, c1, r2, c2){
+    const A = this.board[r1][c1], B = this.board[r2][c2];
+    this.board[r1][c1] = B;
+    this.board[r2][c2] = A;
+    if(A){ A.r = r2; A.c = c2; }
+    if(B){ B.r = r1; B.c = c1; }
+  }
+
+  lineAt(r, c){
+    const tile = this.board[r][c];
+    if(!tile || tile.t < 0) return false;
+    const t = tile.t;
+    let n = 1;
+    for(let i=c-1;i>=0 && this.board[r][i] && this.board[r][i].t===t;i--) n++;
+    for(let i=c+1;i<COLS && this.board[r][i] && this.board[r][i].t===t;i++) n++;
+    if(n >= 3) return true;
+    n = 1;
+    for(let i=r-1;i>=0 && this.board[i][c] && this.board[i][c].t===t;i--) n++;
+    for(let i=r+1;i<ROWS && this.board[i][c] && this.board[i][c].t===t;i++) n++;
+    return n >= 3;
+  }
+
+  wouldMatchSwap(r1, c1, r2, c2){
+    this.swapCells(r1, c1, r2, c2);
+    const ok = this.lineAt(r1, c1) || this.lineAt(r2, c2);
+    this.swapCells(r1, c1, r2, c2);
+    return ok;
+  }
+
+  hasMove(){
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        const a = this.board[r][c];
+        if(!a) continue;
+        if(c+1 < COLS){
+          const b = this.board[r][c+1];
+          if(a.sp==='rainbow' || b.sp==='rainbow') return true;
+          if(this.wouldMatchSwap(r,c,r,c+1)) return true;
+        }
+        if(r+1 < ROWS){
+          const b = this.board[r+1][c];
+          if(a.sp==='rainbow' || b.sp==='rainbow') return true;
+          if(this.wouldMatchSwap(r,c,r+1,c)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  findHint(){
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        const a = this.board[r][c];
+        if(!a) continue;
+        if(c+1 < COLS){
+          const b = this.board[r][c+1];
+          if(a.sp==='rainbow' || b.sp==='rainbow') return [r,c,r,c+1];
+          if(this.wouldMatchSwap(r,c,r,c+1)) return [r,c,r,c+1];
+        }
+        if(r+1 < ROWS){
+          const b = this.board[r+1][c];
+          if(a.sp==='rainbow' || b.sp==='rainbow') return [r,c,r+1,c];
+          if(this.wouldMatchSwap(r,c,r+1,c)) return [r,c,r+1,c];
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ---------- البحث عن الماتشات ---------- */
+  scanRuns(){
+    const runs = [];
+    for(let r=0;r<ROWS;r++){
+      let c = 0;
+      while(c < COLS){
+        const tile = this.board[r][c];
+        const t = tile ? tile.t : null;
+        if(t == null || t < 0){ c++; continue; }
+        let e = c + 1;
+        while(e < COLS && this.board[r][e] && this.board[r][e].t === t) e++;
+        if(e - c >= 3){
+          const cells = [];
+          for(let i=c;i<e;i++) cells.push([r,i]);
+          runs.push({ dir:'h', t:t, cells:cells });
+        }
+        c = e;
+      }
+    }
+    for(let c=0;c<COLS;c++){
+      let r = 0;
+      while(r < ROWS){
+        const tile = this.board[r][c];
+        const t = tile ? tile.t : null;
+        if(t == null || t < 0){ r++; continue; }
+        let e = r + 1;
+        while(e < ROWS && this.board[e][c] && this.board[e][c].t === t) e++;
+        if(e - r >= 3){
+          const cells = [];
+          for(let i=r;i<e;i++) cells.push([i,c]);
+          runs.push({ dir:'v', t:t, cells:cells });
+        }
+        r = e;
+      }
+    }
+    return runs;
+  }
+
+  findGroups(){
+    const runs = this.scanRuns();
+    if(!runs.length) return [];
+    const n = runs.length;
+    const parent = [];
+    for(let i=0;i<n;i++) parent.push(i);
+    function find(i){ while(parent[i] !== i){ parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
+    function union(a,b){ a = find(a); b = find(b); if(a !== b) parent[b] = a; }
+
+    const cellRuns = new Map();
+    for(let i=0;i<n;i++){
+      const cells = runs[i].cells;
+      for(let k=0;k<cells.length;k++){
+        const key = cells[k][0] * COLS + cells[k][1];
+        let list = cellRuns.get(key);
+        if(!list){ list = []; cellRuns.set(key, list); }
+        list.push(i);
+      }
+    }
+    cellRuns.forEach(function(list){
+      for(let i=1;i<list.length;i++) union(list[0], list[i]);
+    });
+
+    const byRoot = new Map();
+    for(let i=0;i<n;i++){
+      const root = find(i);
+      let arr = byRoot.get(root);
+      if(!arr){ arr = []; byRoot.set(root, arr); }
+      arr.push(runs[i]);
+    }
+
+    const groups = [];
+    byRoot.forEach(function(rs){
+      const cellMap = new Map();
+      for(let i=0;i<rs.length;i++){
+        const cells = rs[i].cells;
+        for(let k=0;k<cells.length;k++) cellMap.set(cells[k][0]*COLS + cells[k][1], cells[k]);
+      }
+      let maxH = 0, maxV = 0, intersect = null;
+      for(let i=0;i<rs.length;i++){
+        if(rs[i].dir === 'h') maxH = Math.max(maxH, rs[i].cells.length);
+        else maxV = Math.max(maxV, rs[i].cells.length);
+      }
+      for(let i=0;i<rs.length;i++){
+        if(rs[i].dir !== 'h') continue;
+        for(let j=0;j<rs.length;j++){
+          if(rs[j].dir !== 'v') continue;
+          for(let a=0;a<rs[i].cells.length;a++){
+            const cr = rs[i].cells[a][0], cc = rs[i].cells[a][1];
+            for(let b2=0;b2<rs[j].cells.length;b2++){
+              if(rs[j].cells[b2][0] === cr && rs[j].cells[b2][1] === cc) intersect = [cr, cc];
+            }
+          }
+        }
+      }
+      let sp = null;
+      if(maxH >= 3 && maxV >= 3) sp = 'bomb';
+      else if(Math.max(maxH, maxV) >= 5) sp = 'rainbow';
+      else if(Math.max(maxH, maxV) === 4) sp = (maxH === 4 ? 'row' : 'col');
+
+      groups.push({
+        runs: rs, cells: Array.from(cellMap.values()), sp: sp,
+        t: rs[0].t, intersect: intersect, maxH: maxH, maxV: maxV,
+        size: cellMap.size
+      });
+    });
+    return groups;
+  }
+
+  pickSpawn(grp){
+    const keys = new Set();
+    for(let i=0;i<grp.cells.length;i++) keys.add(grp.cells[i][0]*COLS + grp.cells[i][1]);
+    if(this.lastSwap){
+      for(let i=0;i<this.lastSwap.length;i++){
+        const r = this.lastSwap[i][0], c = this.lastSwap[i][1];
+        if(keys.has(r*COLS + c)) return [r,c];
+      }
+    }
+    if(grp.intersect) return grp.intersect;
+    let best = grp.runs[0];
+    for(let i=0;i<grp.runs.length;i++) if(grp.runs[i].cells.length > best.cells.length) best = grp.runs[i];
+    return best.cells[Math.floor(best.cells.length/2)];
+  }
+
+  mostCommonType(){
+    const counts = new Array(NTYPES).fill(0);
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+      const tile = this.board[r][c];
+      if(tile && tile.t >= 0) counts[tile.t]++;
+    }
+    let best = 0;
+    for(let i=1;i<NTYPES;i++) if(counts[i] > counts[best]) best = i;
+    return best;
+  }
+
+  expandSpecials(clear, activated){
+    const queue = Array.from(clear.values());
+    const seen = new Set();
+    const self = this;
+    while(queue.length){
+      const cur = queue.shift();
+      const r = cur.r, c = cur.c;
+      const key = r*COLS + c;
+      if(seen.has(key)) continue;
+      seen.add(key);
+      const tile = this.board[r][c];
+      if(!tile || !tile.sp) continue;
+      activated.push({ r:r, c:c, sp:tile.sp });
+      const add = function(rr, cc){
+        if(rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS) return;
+        const kk = rr*COLS + cc;
+        if(!clear.has(kk)){ clear.set(kk, { r:rr, c:cc }); queue.push({ r:rr, c:cc }); }
+      };
+      if(tile.sp === 'row'){
+        for(let cc=0;cc<COLS;cc++) add(r, cc);
+      } else if(tile.sp === 'col'){
+        for(let rr=0;rr<ROWS;rr++) add(rr, c);
+      } else if(tile.sp === 'bomb'){
+        for(let rr=r-1;rr<=r+1;rr++) for(let cc=c-1;cc<=c+1;cc++) add(rr, cc);
+      } else if(tile.sp === 'rainbow'){
+        const t = self.mostCommonType();
+        for(let rr=0;rr<ROWS;rr++) for(let cc=0;cc<COLS;cc++){
+          const x = self.board[rr][cc];
+          if(x && x.t === t) add(rr, cc);
+        }
+      }
+    }
+  }
+
+  /* ---------- دورة الحركة ---------- */
+  trySwap(r1, c1, r2, c2){
+    if(this.phase !== 'idle') return false;
+    if(r1 < 0 || r1 >= ROWS || c1 < 0 || c1 >= COLS) return false;
+    if(r2 < 0 || r2 >= ROWS || c2 < 0 || c2 >= COLS) return false;
+    if(Math.abs(r1-r2) + Math.abs(c1-c2) !== 1) return false;
+    const A = this.board[r1][c1], B = this.board[r2][c2];
+    if(!A || !B) return false;
+    this.lastSwap = [[r1,c1],[r2,c2]];
+    const rainbow = A.sp === 'rainbow' || B.sp === 'rainbow';
+    this.swapCells(r1, c1, r2, c2);
+    this.swap = { a:[r1,c1], b:[r2,c2], t:0, dur:SWAP_DUR, revert:false };
+    this.phase = 'swapping';
+    this.pendingRainbow = rainbow ? [[r1,c1],[r2,c2]] : null;
+    this.selected = null;
+    this.hint = null;
+    return true;
+  }
+
+  stepSwap(dt){
+    const s = this.swap;
+    s.t += dt;
+    const p = Math.min(1, s.t / s.dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    const ar = s.a[0], ac = s.a[1], br = s.b[0], bc = s.b[1];
+    const A = this.board[ar][ac], B = this.board[br][bc];
+    if(A){ A.ox = (bc-ac) * (1-e); A.oy = (br-ar) * (1-e); }
+    if(B){ B.ox = (ac-bc) * (1-e); B.oy = (ar-br) * (1-e); }
+    if(p < 1) return;
+    if(A){ A.ox = 0; A.oy = 0; }
+    if(B){ B.ox = 0; B.oy = 0; }
+    const revert = s.revert;
+    this.swap = null;
+    if(revert){ this.phase = 'idle'; this.emit('invalid'); return; }
+    if(this.pendingRainbow){
+      const pr = this.pendingRainbow;
+      this.pendingRainbow = null;
+      this.doRainbow(pr);
+      return;
+    }
+    if(this.findGroups().length){
+      this.moves--;
+      this.cascade = 0;
+      this.emit('moves', { moves: this.moves });
+      this.resolve();
+    } else {
+      this.swapCells(ar, ac, br, bc);
+      this.swap = { a:[ar,ac], b:[br,bc], t:0, dur:SWAP_DUR, revert:true };
+      this.phase = 'swapping';
+    }
+  }
+
+  doRainbow(pair){
+    const a = pair[0], b = pair[1];
+    const A = this.board[a[0]][a[1]], B = this.board[b[0]][b[1]];
+    let target = null;
+    if(A && B){
+      if(A.sp === 'rainbow' && B.sp === 'rainbow') target = -2;
+      else if(A.sp === 'rainbow') target = B.t;
+      else target = A.t;
+    }
+    const clear = new Map();
+    if(target === -2){
+      for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) clear.set(r*COLS+c, { r:r, c:c });
+    } else {
+      for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+        const tile = this.board[r][c];
+        if(!tile) continue;
+        if(tile.t === target || tile.sp === 'rainbow') clear.set(r*COLS+c, { r:r, c:c });
+      }
+    }
+    const activated = [];
+    this.expandSpecials(clear, activated);
+    this.moves--;
+    this.cascade = 1;
+    this.emit('moves', { moves: this.moves });
+    this.emit('rainbow', {});
+    this.commitClear(clear, { mult: 1, activated: activated, spawns: [] });
+  }
+
+  resolve(){
+    const groups = this.findGroups();
+    if(!groups.length){ this.finishCascade(); return; }
+    this.cascade++;
+    const clear = new Map();
+    const spawns = [];
+    for(let i=0;i<groups.length;i++){
+      const grp = groups[i];
+      for(let k=0;k<grp.cells.length;k++){
+        const cell = grp.cells[k];
+        clear.set(cell[0]*COLS + cell[1], { r:cell[0], c:cell[1] });
+      }
+      if(grp.sp){
+        const at = this.pickSpawn(grp);
+        spawns.push({ r:at[0], c:at[1], t:grp.t, sp:grp.sp });
+      }
+    }
+    const activated = [];
+    this.expandSpecials(clear, activated);
+    for(let i=0;i<spawns.length;i++) clear.delete(spawns[i].r*COLS + spawns[i].c);
+    this.commitClear(clear, { mult: this.cascade, activated: activated, spawns: spawns });
+  }
+
+  commitClear(clear, opts){
+    const count = clear.size;
+    if(!count){ this.finishCascade(); return; }
+    const mult = opts.mult || 1;
+    const spBonus = 1 + (opts.activated ? opts.activated.length : 0) * 0.35;
+    const pts = Math.round(count * SCORE_PER_TILE * mult * spBonus);
+    this.score += pts;
+
+    const goal = this.level.goal;
+    let goalHits = 0;
+    this.dying = [];
+    const self = this;
+    clear.forEach(function(cell){
+      const tile = self.board[cell.r][cell.c];
+      if(!tile) return;
+      if(goal.kind === 'clear' && tile.t === goal.sym) goalHits++;
+      self.dying.push({ tile: tile, r: cell.r, c: cell.c, p: 0 });
+      self.board[cell.r][cell.c] = null;
+    });
+    this.goalCount += goalHits;
+    this.clearT = 0;
+    this.pendingSpawns = opts.spawns || [];
+    this.phase = 'clearing';
+    this.emit('clear', {
+      count: count, pts: pts, mult: mult, cascade: this.cascade,
+      goalHits: goalHits, activated: opts.activated ? opts.activated.length : 0,
+      cells: Array.from(clear.values())
+    });
+  }
+
+  stepClear(dt){
+    this.clearT += dt;
+    const p = Math.min(1, this.clearT / CLEAR_DUR);
+    for(let i=0;i<this.dying.length;i++){
+      this.dying[i].p = p;
+      this.dying[i].tile.scale = 1 - 0.9 * p;
+    }
+    if(p < 1) return;
+    for(let i=0;i<this.pendingSpawns.length;i++){
+      const s = this.pendingSpawns[i];
+      const tile = this.board[s.r][s.c];
+      if(tile){
+        tile.sp = s.sp;
+        if(s.sp === 'rainbow') tile.t = RAINBOW;
+        tile.pop = 1;
+      }
+    }
+    this.pendingSpawns = [];
+    this.dying = [];
+    this.gravity();
+    this.phase = 'falling';
+    this.emit('spawn', {});
+  }
+
+  gravity(){
+    for(let c=0;c<COLS;c++){
+      let write = ROWS - 1;
+      for(let r=ROWS-1;r>=0;r--){
+        const tile = this.board[r][c];
+        if(!tile) continue;
+        if(r !== write){
+          this.board[write][c] = tile;
+          this.board[r][c] = null;
+          tile.r = write;
+          tile.c = c;
+          tile.oy -= (write - r);
+          tile.vy = 0;
+        }
+        write--;
+      }
+      const holes = write + 1;
+      if(holes > 0){
+        for(let r=write;r>=0;r--){
+          const tile = makeTile(rndType(), r, c, holes);
+          this.board[r][c] = tile;
+        }
+      }
+    }
+  }
+
+  stepFall(dt){
+    let settled = true;
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        const tile = this.board[r][c];
+        if(!tile) continue;
+        if(tile.oy < 0 || tile.vy !== 0){
+          tile.vy += GRAVITY * dt;
+          if(tile.vy > 34) tile.vy = 34;
+          tile.oy += tile.vy * dt;
+          if(tile.oy >= 0){
+            if(tile.vy > 7){ tile.oy = 0; tile.vy = -tile.vy * 0.14; }
+            else { tile.oy = 0; tile.vy = 0; }
+          }
+          if(tile.oy < 0 || tile.vy !== 0) settled = false;
+        }
+      }
+    }
+    if(!settled) return;
+    this.emit('settle');
+    if(this.findGroups().length){
+      this.resolve();
+    } else {
+      this.finishCascade();
+    }
+  }
+
+  finishCascade(){
+    this.cascade = 0;
+    this.phase = 'idle';
+    this.lastSwap = null;
+    if(this.goalMet()){
+      this.phase = 'over';
+      this.emit('win', { score: this.score });
+      return;
+    }
+    if(this.moves <= 0){
+      this.phase = 'over';
+      this.emit('lose', { score: this.score });
+      return;
+    }
+    if(!this.hasMove()){
+      this.shuffle();
+      return;
+    }
+    this.emit('ready', {});
+  }
+
+  shuffle(){
+    const types = [];
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+      const tile = this.board[r][c];
+      if(tile && !tile.sp && tile.t >= 0) types.push(tile.t);
+    }
+    let guard = 0;
+    do {
+      for(let i=types.length-1;i>0;i--){
+        const j = Math.floor(Math.random() * (i+1));
+        const tmp = types[i]; types[i] = types[j]; types[j] = tmp;
+      }
+      let k = 0;
+      for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+        const tile = this.board[r][c];
+        if(tile && !tile.sp && tile.t >= 0){ tile.t = types[k++]; tile.pop = 1; }
+      }
+      guard++;
+    } while(guard < 80 && (this.findGroups().length > 0 || !this.hasMove()));
+    this.phase = 'idle';
+    this.emit('shuffle', {});
+    this.emit('ready', {});
+  }
+
+  goalMet(){
+    const g = this.level.goal;
+    if(g.kind === 'score') return this.score >= g.target;
+    return this.goalCount >= g.n;
+  }
+
+  progress(){
+    const g = this.level.goal;
+    if(g.kind === 'score') return Math.max(0, Math.min(1, this.score / g.target));
+    return Math.max(0, Math.min(1, this.goalCount / g.n));
+  }
+
+  update(dt){
+    const d = Math.min(dt, 0.05);
+    if(this.phase === 'swapping') this.stepSwap(d);
+    else if(this.phase === 'clearing') this.stepClear(d);
+    else if(this.phase === 'falling') this.stepFall(d);
+
+    // أنيميشن صغير للرموز المميزة
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+      const tile = this.board[r][c];
+      if(tile && tile.pop > 0) tile.pop = Math.max(0, tile.pop - d * 3.2);
+    }
+    if(this.phase === 'idle'){
+      this.hintT += d;
+      if(!this.hint && this.hintT > 6){
+        this.hint = this.findHint();
+      }
+    } else {
+      this.hintT = 0;
+    }
+  }
+}
+
+/* ===================================================================
+   العرض: كانفس + حلقة الرسم + قياس الأداء
+   =================================================================== */
+const View = {
+  cv: null, ctx: null,
+  S: 0, H: 0, cell: 0, dpr: 1, ox: 0, oy: 0,
+  felt: null, ringSel: null, ringHint: null,
+  lastTs: 0, tsec: 0,
+  frames: new Float32Array(240), fIdx: 0,
+  work: new Float32Array(240), wIdx: 0
+};
+
+function initRender(){
+  View.cv = byId('board');
+  View.ctx = View.cv.getContext('2d');
+  window.addEventListener('resize', resizeBoard);
+  window.addEventListener('orientationchange', function(){ setTimeout(resizeBoard, 150); });
+  resizeBoard();
+  requestAnimationFrame(loop);
+}
+
+function resizeBoard(){
+  const stage = byId('stage');
+  const rect = stage.getBoundingClientRect();
+  let W = Math.floor(rect.width - 8);
+  let H = Math.floor(rect.height - 8);
+  if(W < 200) W = window.innerWidth - 16;
+  if(H < 200) H = Math.floor(Math.min(window.innerHeight * 0.66, 620));
+  W = Math.max(232, W);
+  H = Math.max(232, H);
+  let cell = Math.floor((Math.min(W, H) - 28) / COLS);
+  cell = Math.max(26, cell);
+  const gw = cell * COLS;
+  // الطاولة على قد الشبكة + حرف صغير، مش خلفية صفحة
+  W = gw + 28;
+  H = gw + 28;
+  const ox = 14;
+  const oy = 14;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  if(W === View.S && H === View.H && cell === View.cell && dpr === View.dpr) return;
+
+  View.S = W;
+  View.H = H;
+  View.cell = cell;
+  View.dpr = dpr;
+  View.ox = ox;
+  View.oy = oy;
+  View.cv.style.width = W + 'px';
+  View.cv.style.height = H + 'px';
+  View.cv.width = Math.round(W * dpr);
+  View.cv.height = Math.round(H * dpr);
+  clearTileOps();
+  View.felt = buildFelt(W, H, cell, ox, oy);
+  View.ringSel = buildRing(cell, C.goldL, Math.max(2, cell * 0.055));
+  View.ringHint = buildRing(cell, C.hint, Math.max(2, cell * 0.045));
+}
+
+function recordFrame(ms){
+  View.frames[View.fIdx % View.frames.length] = ms;
+  View.fIdx++;
+}
+
+function statsSummary(){
+  const n = Math.min(View.fIdx, View.frames.length);
+  if(!n) return { frames:0, avgMs:0, fps:0, p95Ms:0, worstMs:0 };
+  const arr = Array.prototype.slice.call(View.frames, 0, n).sort(function(a,b){ return a-b; });
+  let sum = 0;
+  for(let i=0;i<n;i++) sum += arr[i];
+  const avg = sum / n;
+  const wn = Math.min(View.wIdx, View.work.length);
+  let wsum = 0, wmax = 0;
+  const warr = [];
+  for(let i=0;i<wn;i++){ warr.push(View.work[i]); wsum += View.work[i]; if(View.work[i] > wmax) wmax = View.work[i]; }
+  warr.sort(function(a,b){ return a-b; });
+  return {
+    frames: n,
+    avgMs: Math.round(avg * 100) / 100,
+    fps: Math.round((1000 / avg) * 10) / 10,
+    p95Ms: Math.round(arr[Math.floor(n * 0.95)] * 100) / 100,
+    worstMs: Math.round(arr[n - 1] * 100) / 100,
+    workAvgMs: wn ? Math.round((wsum / wn) * 100) / 100 : 0,
+    workP95Ms: wn ? Math.round(warr[Math.floor(wn * 0.95)] * 100) / 100 : 0,
+    workMaxMs: Math.round(wmax * 100) / 100
+  };
+}
+
+function resetStats(){ View.fIdx = 0; View.wIdx = 0; }
+
+function loop(ts){
+  const dt = View.lastTs ? (ts - View.lastTs) / 1000 : 0.016;
+  View.lastTs = ts;
+  View.tsec = ts / 1000;
+  const d = dt > 0.25 ? 0.016 : dt;
+  const scr = (typeof App !== 'undefined') ? App.screen : 'hub';
+  const frozen = (typeof App !== 'undefined') && App.frozen;
+
+  if(frozen){
+    // إيقاف مؤقت للقطة — الرسم بس
+    if(scr === 'm3') drawBoard();
+    else if(scr === 'sort') SortGame.draw();
+    else if(scr === 'pop') PopGame.draw();
+    if(dt > 0 && dt < 0.4) recordFrame(dt * 1000);
+    requestAnimationFrame(loop);
+    return;
+  }
+
+  const tw0 = (scr === 'hub') ? 0 : performance.now();
+  if(scr === 'm3' && M3.engine){
+    M3.engine.update(d);
+    drawBoard();
+  } else if(scr === 'sort' && SortGame.ctx){
+    SortGame.update(d);
+    SortGame.draw();
+  } else if(scr === 'pop' && PopGame.ctx){
+    PopGame.update(d);
+    PopGame.draw();
+  }
+  if(tw0){ View.work[View.wIdx % View.work.length] = performance.now() - tw0; View.wIdx++; }
+  if(dt > 0 && dt < 0.4) recordFrame(dt * 1000);
+  requestAnimationFrame(loop);
+}
+
+function drawBoard(){
+  const ctx = View.ctx;
+  const W = View.S, H = View.H, cell = View.cell, ox = View.ox, oy = View.oy;
+  if(!ctx) return;
+  ctx.setTransform(View.dpr, 0, 0, View.dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if(View.felt) replay(ctx, View.felt);
+
+  const e = M3.engine;
+  if(!e) return;
+
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const tile = e.board[r][c];
+      if(!tile) continue;
+      let sc = tile.scale;
+      if(tile.pop > 0) sc *= 1 + 0.16 * Math.sin(tile.pop * Math.PI);
+      drawTile(ctx, cell, ox + (c + tile.ox) * cell, oy + (r + tile.oy) * cell,
+               tile.t, tile.sp, sc, 1);
+    }
+  }
+
+  for(let i=0;i<e.dying.length;i++){
+    const d = e.dying[i];
+    drawTile(ctx, cell, ox + d.c * cell, oy + d.r * cell, d.tile.t, d.tile.sp,
+             Math.max(0.06, 1 - 0.9 * d.p), 1 - d.p * 0.85);
+  }
+
+  if(e.selected){
+    drawRing(ctx, cell, ox + e.selected[1] * cell, oy + e.selected[0] * cell, View.ringSel, 1);
+  }
+  if(e.hint && e.phase === 'idle'){
+    const pulse = 0.45 + 0.4 * Math.sin(View.tsec * 5);
+    drawRing(ctx, cell, ox + e.hint[1] * cell, oy + e.hint[0] * cell, View.ringHint, pulse);
+    drawRing(ctx, cell, ox + e.hint[3] * cell, oy + e.hint[2] * cell, View.ringHint, pulse);
+  }
+}
+
+/* ===================================================================
+   لعبة ٢: ترتيب الكور
+   =================================================================== */
+const SORT_COLORS = ['#e0424f', '#e8b84b', '#4fc4e8', '#7cc94b', '#9d6be0'];
+const SORT_CAPS = [4, 4, 4, 4, 4, 4]; // ٦ أنابيب، آخر واحدة فاضية
+
+function tubePath(p, x, y, w, h, r){
+  p.moveTo(x, y);
+  p.lineTo(x, y + h - r);
+  p.arcTo(x, y + h, x + r, y + h, r);
+  p.lineTo(x + w - r, y + h);
+  p.arcTo(x + w, y + h, x + w, y + h - r, r);
+  p.lineTo(x + w, y);
+  p.closePath();
+}
+
+const SymCache = new Map();
+function symOps(S, type){
+  const key = Math.round(S) + '|' + type;
+  let o = SymCache.get(key);
+  if(!o){ o = buildSymbol(Math.round(S), type); SymCache.set(key, o); }
+  return o;
+}
+
+const SortGame = {
+  cv: null, ctx: null, W: 0, H: 0, dpr: 1,
+  tubes: [], sel: -1, moves: 0, stack: [], won: false, anim: 0, g: null,
+
+  init: function(cv){
+    this.cv = cv;
+    this.ctx = cv.getContext('2d');
+  },
+
+  layout: function(){
+    const host = this.cv.parentElement;
+    const rect = host.getBoundingClientRect();
+    let W = Math.max(272, Math.floor(rect.width - 6));
+    let H = Math.floor(rect.height - 6);
+    if(H < 240) H = 320;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const n = 6;
+    const gap = Math.max(5, W * 0.02);
+    const side = 6;
+    const tubeW = (W - side * 2 - gap * (n - 1)) / n;
+    const ballR = tubeW * 0.44;
+    const spacing = ballR * 1.92;
+    const tubeH = spacing * 4 + ballR * 0.9;
+    H = Math.round(tubeH + 28);
+    const top = 14;
+
+    this.W = W; this.H = H; this.dpr = dpr;
+    this.cv.style.width = W + 'px';
+    this.cv.style.height = H + 'px';
+    this.cv.width = Math.round(W * dpr);
+    this.cv.height = Math.round(H * dpr);
+
+    this.g = {
+      gap: gap, tubeW: tubeW, ballR: ballR, spacing: spacing, tubeH: tubeH,
+      top: top, left: side
+    };
+    this.table = buildTable(W, H);
+  },
+
+  tubeX: function(i){
+    const g = this.g;
+    return g.left + i * (g.tubeW + g.gap);
+  },
+  tubeCX: function(i){ return this.tubeX(i) + this.g.tubeW / 2; },
+  ballCY: function(k){ // k = 0 من تحت
+    const g = this.g;
+    return g.top + g.tubeH - g.ballR * 0.95 - k * g.spacing;
+  },
+
+  start: function(){
+    this.layout();
+    this.generate();
+    this.moves = 0;
+    this.stack = [];
+    this.sel = -1;
+    this.won = false;
+    this.anim = 0;
+    this.refreshHud();
+  },
+
+  generate: function(){
+    for(let attempt=0; attempt<14; attempt++){
+      const tubes = this.walkFromSolved();
+      if(!this.isSolvedState(tubes)){
+        this.tubes = tubes;
+        return;
+      }
+    }
+    // خطة بديلة: توزيع عشوائي
+    const CAP = 4, COLOURS = 5;
+    const balls = [];
+    for(let c=0;c<COLOURS;c++) for(let k=0;k<CAP;k++) balls.push({ c:c, pop:0 });
+    for(let i=balls.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      const t = balls[i]; balls[i] = balls[j]; balls[j] = t;
+    }
+    const tubes = [];
+    for(let i=0;i<6;i++) tubes.push(balls.slice(i*CAP, i*CAP+CAP));
+    this.tubes = tubes;
+  },
+
+  // نبدأ محلول ونلعب حركات قانونية عشوائية — أي حالة نوصلها بتبقى قابلة للحل بالعكس
+  walkFromSolved: function(){
+    const CAP = 4, COLOURS = 5;
+    const order = [0,1,2,3,4];
+    for(let i=order.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      const t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    const tubes = [];
+    for(let i=0;i<COLOURS;i++){
+      const t = [];
+      for(let k=0;k<CAP;k++) t.push({ c: order[i], pop: 0 });
+      tubes.push(t);
+    }
+    tubes.push([]);
+
+    let last = null, steps = 0, guard = 0;
+    while(steps < 110 && guard < 4000){
+      guard++;
+      const from = Math.floor(Math.random() * 6);
+      const to = Math.floor(Math.random() * 6);
+      if(from === to) continue;
+      if(last && last[0] === to && last[1] === from) continue;
+      const src = tubes[from], dst = tubes[to];
+      if(!src.length || dst.length >= CAP) continue;
+      const c = src[src.length-1].c;
+      if(dst.length && dst[dst.length-1].c !== c) continue;
+      let run = 0;
+      for(let i=src.length-1;i>=0 && src[i].c === c;i--) run++;
+      const move = Math.min(run, CAP - dst.length);
+      for(let i=0;i<move;i++) dst.push(src.pop());
+      last = [from, to];
+      steps++;
+    }
+    return tubes;
+  },
+
+  isSolvedState: function(tubes){
+    for(let i=0;i<tubes.length;i++){
+      const t = tubes[i];
+      if(t.length === 0) continue;
+      if(t.length !== 4) return false;
+      for(let k=1;k<t.length;k++) if(t[k].c !== t[0].c) return false;
+    }
+    return true;
+  },
+
+  topRun: function(tube){
+    if(!tube.length) return 0;
+    const c = tube[tube.length-1].c;
+    let k = 1;
+    while(k < tube.length && tube[tube.length-1-k].c === c) k++;
+    return k;
+  },
+
+  canPour: function(from, to){
+    if(from === to) return false;
+    const src = this.tubes[from], dst = this.tubes[to];
+    if(!src.length) return false;
+    if(dst.length >= 4) return false;
+    const c = src[src.length-1].c;
+    if(dst.length && dst[dst.length-1].c !== c) return false;
+    if(!dst.length && src.length === 4 && this.topRun(src) === 4) return false;
+    return true;
+  },
+
+  tap: function(i){
+    if(this.won) return;
+    if(this.sel < 0){
+      if(!this.tubes[i].length) return;
+      this.sel = i;
+      Sfx.click();
+      return;
+    }
+    if(this.sel === i){ this.sel = -1; return; }
+    if(this.canPour(this.sel, i)){
+      const from = this.sel, to = i;
+      const src = this.tubes[from], dst = this.tubes[to];
+      const c = src[src.length-1].c;
+      let run = 0;
+      for(let k=src.length-1;k>=0 && src[k].c === c;k--) run++;
+      const move = Math.min(run, 4 - dst.length);
+      for(let k=0;k<move;k++){
+        const b = src.pop();
+        b.pop = 1;
+        dst.push(b);
+      }
+      this.moves++;
+      this.stack.push([from, to, move]);
+      this.sel = -1;
+      this.anim = 0.2;
+      Sfx.tone(440 + to * 40, 0.07, 'triangle', 0.10, 0);
+      this.refreshHud();
+      if(this.isSolvedState(this.tubes)) this.finish();
+    } else {
+      if(this.tubes[i].length) this.sel = i; else this.sel = -1;
+      Sfx.invalid();
+    }
+  },
+
+  undo: function(){
+    if(!this.stack.length || this.won) return;
+    const m = this.stack.pop();
+    const from = m[0], to = m[1], count = m[2];
+    for(let k=0;k<count;k++){
+      const b = this.tubes[to].pop();
+      if(b){ b.pop = 1; this.tubes[from].push(b); }
+    }
+    this.moves++;
+    this.sel = -1;
+    this.refreshHud();
+  },
+
+  finish: function(){
+    this.won = true;
+    const coins = Math.max(25, 70 - Math.max(0, this.moves - 24) * 2);
+    Save.d.sort.best = Math.max(Save.d.sort.best || 9999, 0);
+    if(!Save.d.sort.best || this.moves < Save.d.sort.best) Save.d.sort.best = this.moves;
+    Save.d.sort.wins = (Save.d.sort.wins || 0) + 1;
+    Save.d.coins += coins;
+    Save.flush();
+    Sfx.win(); Sfx.coin();
+    App.refreshWallet();
+    App.result({
+      title: 'رتّبتهم كلهم!',
+      score: this.moves,
+      scoreLabel: 'حركة',
+      coins: coins,
+      sub: 'أقل حركات: ' + ar(Save.d.sort.best),
+      again: 'من الأول'
+    });
+  },
+
+  refreshHud: function(){
+    byId('sort-moves').textContent = ar(this.moves);
+    byId('sort-coins').textContent = ar(Save.d.coins);
+    byId('sort-sub').textContent = this.sel < 0 ? 'اضغط أنبوبة وبعدين التانية' : 'اختار الأنبوبة اللي هتصب فيها';
+  },
+
+  pointer: function(cx, cy){
+    if(!this.g) return;
+    const g = this.g;
+    for(let i=0;i<6;i++){
+      const x0 = this.tubeX(i) - g.gap * 0.4;
+      const x1 = this.tubeX(i) + g.tubeW + g.gap * 0.4;
+      if(cx >= x0 && cx <= x1) { this.tap(i); return; }
+    }
+  },
+
+  update: function(dt){
+    if(this.anim > 0) this.anim = Math.max(0, this.anim - dt);
+    for(let i=0;i<this.tubes.length;i++){
+      const t = this.tubes[i];
+      for(let k=0;k<t.length;k++){
+        if(t[k].pop > 0) t[k].pop = Math.max(0, t[k].pop - dt * 5);
+      }
+    }
+  },
+
+  draw: function(){
+    const ctx = this.ctx;
+    if(!ctx || !this.g) return;
+    const g = this.g;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.W, this.H);
+
+    // الخلفية
+    if(this.table) replay(ctx, this.table);
+
+    for(let i=0;i<6;i++){
+      const x = this.tubeX(i);
+      const t = this.tubes[i];
+      const isSel = (i === this.sel);
+      const p = new Path2D();
+      tubePath(p, x, g.top, g.tubeW, g.tubeH, g.tubeW * 0.42);
+      ctx.fillStyle = '#08170f';
+      ctx.fill(p);
+      ctx.strokeStyle = isSel ? C.gold : '#2f6b4f';
+      ctx.lineWidth = isSel ? 2.5 : 2;
+      ctx.stroke(p);
+
+      const lift = isSel ? this.topRun(t) : 0;
+      for(let k=0;k<t.length;k++){
+        const ball = t[k];
+        const lifted = (k >= t.length - lift);
+        const cx = this.tubeCX(i);
+        let cy = this.ballCY(k);
+        if(lifted) cy -= g.ballR * 1.5;
+        let r = g.ballR;
+        if(ball.pop > 0) r = g.ballR * (0.7 + 0.3 * (1 - ball.pop));
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.94, 0, 6.2832);
+        ctx.fillStyle = SORT_COLORS[ball.c];
+        ctx.fill();
+        ctx.lineWidth = Math.max(1, g.ballR * 0.10);
+        ctx.strokeStyle = 'rgba(8,4,14,.55)';
+        ctx.stroke();
+      }
+    }
+  }
+};
+
+/* ===================================================================
+   لعبة ٣: فرقعة البالونات
+   =================================================================== */
+const PopGame = {
+  cv: null, ctx: null, W: 0, H: 0, dpr: 1,
+  items: [], rings: [], score: 0, timeLeft: 45, running: false,
+  spawnT: 0, scale: 1,
+
+  init: function(cv){
+    this.cv = cv;
+    this.ctx = cv.getContext('2d');
+  },
+
+  layout: function(){
+    const host = this.cv.parentElement;
+    const rect = host.getBoundingClientRect();
+    const w = Math.max(272, Math.floor(rect.width - 6));
+    const h = Math.max(300, Math.min(Math.floor(rect.height - 6), 560));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.W = w; this.H = h; this.dpr = dpr;
+    this.cv.style.width = w + 'px';
+    this.cv.style.height = h + 'px';
+    this.cv.width = Math.round(w * dpr);
+    this.cv.height = Math.round(h * dpr);
+    this.scale = Math.min(w, h) / 360;
+  },
+
+  start: function(){
+    this.layout();
+    this.items = [];
+    this.rings = [];
+    this.score = 0;
+    this.timeLeft = 45;
+    this.spawnT = 0;
+    this.running = true;
+    this.refreshHud();
+  },
+
+  spawn: function(){
+    const r = Math.max(16, 26 * this.scale);
+    const roll = Math.random();
+    let type = 'sym';
+    if(roll > 0.90) type = 'bomb';
+    else if(roll > 0.78) type = 'gold';
+    const x = r + Math.random() * (this.W - r * 2);
+    this.items.push({
+      x: x, y: this.H + r, r: r, type: type,
+      sym: Math.floor(Math.random() * NTYPES),
+      vy: -(64 + Math.random() * 56) * this.scale,
+      drift: (Math.random() - 0.5) * 16 * this.scale,
+      alive: true, wob: Math.random() * 6.28
+    });
+  },
+
+  pointer: function(cx, cy){
+    if(!this.running) return;
+    for(let i=this.items.length-1;i>=0;i--){
+      const it = this.items[i];
+      if(!it.alive) continue;
+      const dx = cx - it.x, dy = cy - it.y;
+      if(dx*dx + dy*dy <= it.r*it.r*1.28){
+        it.alive = false;
+        if(it.type === 'bomb'){
+          this.timeLeft = Math.max(0, this.timeLeft - 3);
+          this.score = Math.max(0, this.score - 2);
+          this.rings.push({ x: it.x, y: it.y, r: it.r, life: 0.3, color: '#e0563f' });
+          Sfx.invalid();
+        } else {
+          const gain = it.type === 'gold' ? 3 : 1;
+          this.score += gain;
+          this.rings.push({ x: it.x, y: it.y, r: it.r, life: 0.28, color: it.type === 'gold' ? C.gold : '#46d9c8' });
+          Sfx.tone(it.type === 'gold' ? 900 : 620, 0.06, 'triangle', 0.10, 0);
+        }
+        this.refreshHud();
+        return;
+      }
+    }
+  },
+
+  update: function(dt){
+    if(!this.running) return;
+    this.timeLeft -= dt;
+    if(this.timeLeft <= 0){
+      this.timeLeft = 0;
+      this.finish();
+      return;
+    }
+    this.spawnT -= dt;
+    if(this.spawnT <= 0){
+      this.spawn();
+      this.spawnT = 0.36 - Math.min(0.14, (45 - this.timeLeft) * 0.0035);
+    }
+    for(let i=this.items.length-1;i>=0;i--){
+      const it = this.items[i];
+      it.y += it.vy * dt;
+      it.wob += dt * 2.2;
+      it.x += Math.sin(it.wob) * it.drift * dt;
+      if(it.y < -it.r * 2) this.items.splice(i, 1);
+    }
+    for(let i=this.rings.length-1;i>=0;i--){
+      this.rings[i].life -= dt;
+      this.rings[i].r += dt * 90;
+      if(this.rings[i].life <= 0) this.rings.splice(i, 1);
+    }
+    this.refreshHud();
+  },
+
+  finish: function(){
+    this.running = false;
+    const coins = Math.min(160, this.score * 2);
+    if(!Save.d.pop.best || this.score > Save.d.pop.best) Save.d.pop.best = this.score;
+    Save.d.pop.plays = (Save.d.pop.plays || 0) + 1;
+    Save.d.coins += coins;
+    Save.flush();
+    Sfx.win(); if(coins > 0) Sfx.coin();
+    App.refreshWallet();
+    App.result({
+      title: 'خلص الوقت!',
+      score: this.score,
+      scoreLabel: 'نقطة',
+      coins: coins,
+      sub: 'أحسن نتيجة: ' + ar(Save.d.pop.best || 0),
+      again: 'العب تاني'
+    });
+  },
+
+  refreshHud: function(){
+    byId('pop-time').textContent = ar(Math.ceil(this.timeLeft));
+    byId('pop-score').textContent = ar(this.score);
+    byId('pop-coins').textContent = ar(Save.d.coins);
+  },
+
+  draw: function(){
+    const ctx = this.ctx;
+    if(!ctx) return;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, this.W, this.H);
+    const bg = new Path2D();
+    rrPath(bg, 0, 0, this.W, this.H, 14);
+    ctx.fillStyle = '#120c1e';
+    ctx.fill(bg);
+
+    // البالونات
+    for(let i=0;i<this.items.length;i++){
+      const it = this.items[i];
+      if(!it.alive) continue;
+      const r = it.r;
+      ctx.beginPath();
+      ctx.arc(it.x, it.y, r, 0, 6.2832);
+      if(it.type === 'bomb'){
+        ctx.fillStyle = '#2a1a3d';
+      } else if(it.type === 'gold'){
+        ctx.fillStyle = C.gold;
+      } else {
+        ctx.fillStyle = '#f5ecd8';
+      }
+      ctx.fill();
+      ctx.lineWidth = Math.max(1, r * 0.09);
+      ctx.strokeStyle = 'rgba(8,4,14,.5)';
+      ctx.stroke();
+
+      if(it.type === 'bomb'){
+        ctx.beginPath();
+        ctx.moveTo(it.x - r*0.42, it.y - r*0.42);
+        ctx.lineTo(it.x + r*0.42, it.y + r*0.42);
+        ctx.moveTo(it.x + r*0.42, it.y - r*0.42);
+        ctx.lineTo(it.x - r*0.42, it.y + r*0.42);
+        ctx.strokeStyle = '#f5ecd8';
+        ctx.lineWidth = Math.max(2, r*0.16);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      } else {
+        const s = r * 1.32;
+        const ops = symOps(s, it.sym);
+        ctx.save();
+        ctx.translate(it.x - s/2, it.y - s/2);
+        replay(ctx, ops);
+        ctx.restore();
+      }
+      // رباط البالون
+      ctx.beginPath();
+      ctx.moveTo(it.x - r*0.16, it.y + r*0.95);
+      ctx.lineTo(it.x, it.y + r*1.22);
+      ctx.lineTo(it.x + r*0.16, it.y + r*0.95);
+      ctx.closePath();
+      ctx.fillStyle = it.type === 'bomb' ? '#2a1a3d' : (it.type === 'gold' ? C.gold : '#f5ecd8');
+      ctx.fill();
+    }
+
+    // حلقات الفرقعة
+    for(let i=0;i<this.rings.length;i++){
+      const g2 = this.rings[i];
+      ctx.beginPath();
+      ctx.arc(g2.x, g2.y, g2.r, 0, 6.2832);
+      ctx.strokeStyle = g2.color;
+      ctx.globalAlpha = Math.max(0, g2.life / 0.3);
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+};
+
+/* ===================================================================
+   التطبيق: الرئيسية + المتجر + عجلة الحظ + توصيل الألعاب
+   =================================================================== */
+const M3 = { engine: null, levelId: 1, ended: false };
+
+const SHOP = [
+  { id: 'moves', title: '+٥ حركات', desc: 'بتتزاد في مستوى كسّارة الكازينو', price: 150 },
+  { id: 'skip', title: 'قفزة مستوى', desc: 'تفتح المستوى اللي بعده من غير ما تلعبه', price: 500 }
+];
+
+const App = {
+  screen: 'hub',
+  frozen: false,
+  wheelRot: 0,
+  spinning: false,
+  prizes: [25, 50, 75, 100, 150, 25, 200, 50],
+
+  init: function(){
+    Save.load();
+    Sfx.muted = (localStorage.getItem('casino_mute') === '1');
+    initRender();
+    SortGame.init(byId('sort-canvas'));
+    PopGame.init(byId('pop-canvas'));
+    this.bind();
+    this.refreshWallet();
+    this.renderHub();
+    this.drawWheel(this.wheelRot);
+    this.go('hub');
+    const self = this;
+    window.addEventListener('resize', function(){
+      if(self.screen === 'sort') SortGame.layout();
+      if(self.screen === 'pop') PopGame.layout();
+    });
+    this.debug();
+  },
+
+  /* ---------- تنقّل ---------- */
+  go: function(scr){
+    const names = ['hub', 'm3', 'sort', 'pop'];
+    for(let i=0;i<names.length;i++){
+      byId('screen-' + names[i]).classList.toggle('hidden', names[i] !== scr);
+    }
+    this.screen = scr;
+    if(scr === 'hub'){
+      this.refreshWallet();
+      this.renderHub();
+      this.drawWheel(this.wheelRot);
+    } else if(scr === 'm3'){
+      resizeBoard();
+      this.updateHUD();
+    } else if(scr === 'sort'){
+      SortGame.layout();
+      SortGame.draw();
+    } else if(scr === 'pop'){
+      PopGame.layout();
+      PopGame.draw();
+    }
+  },
+
+  refreshWallet: function(){
+    const v = ar(Save.d.coins);
+    byId('wallet-val').textContent = v;
+    byId('hud-coins').textContent = v;
+    byId('sort-coins').textContent = v;
+    byId('pop-coins').textContent = v;
+  },
+
+  /* ---------- الرئيسية ---------- */
+  currentLevel: function(){
+    let id = 1;
+    while(id < LEVELS.length && Save.stars(id) > 0) id++;
+    return id;
+  },
+
+  renderHub: function(){
+    const cur = this.currentLevel();
+    byId('m3-stat').textContent = 'المستوى ' + ar(cur) + ' · ' + ar(LEVELS.length) + ' مستوى';
+    byId('sort-stat').textContent = Save.d.sort.best
+      ? 'أقل حركات: ' + ar(Save.d.sort.best) : 'لسه ما لعبتش';
+    byId('pop-stat').textContent = Save.d.pop.best
+      ? 'أحسن نتيجة: ' + ar(Save.d.pop.best) : 'لسه ما لعبتش';
+
+    // بونص اليوم
+    const today = Save.todayKey();
+    const gotBonus = Save.d.daily.bonus === today;
+    const dBtn = byId('daily-btn');
+    dBtn.classList.toggle('done', gotBonus);
+    byId('daily-note').textContent = gotBonus ? 'تعال بكره تاخد غيرها' : '+٥٠ كوين مجانًا';
+    byId('daily-cta').textContent = gotBonus ? 'استلمته' : 'استلم';
+
+    // العجلة
+    const spun = Save.d.daily.spin === today;
+    const sb = byId('spin-btn');
+    sb.disabled = spun || this.spinning;
+    sb.textContent = spun ? 'لفّيت النهاردة' : 'لفّ العجلة';
+
+    // المتجر
+    const shop = byId('shop');
+    shop.innerHTML = '';
+    for(let i=0;i<SHOP.length;i++){
+      const it = SHOP[i];
+      const row = document.createElement('div');
+      row.className = 'shop-item';
+      const canBuy = Save.d.coins >= it.price && !(it.id === 'skip' && cur >= LEVELS.length);
+      row.innerHTML = '<span class="si-txt"><b>' + it.title + '</b><small>' + it.desc + '</small></span>' +
+        '<button class="buy-btn" data-buy="' + it.id + '"' + (canBuy ? '' : ' disabled') + '>' +
+        ar(it.price) + ' كوين</button>';
+      shop.appendChild(row);
+    }
+    this.drawArts();
+  },
+
+  drawArts: function(){
+    drawArtM3(byId('art-m3'));
+    drawArtSort(byId('art-sort'));
+    drawArtPop(byId('art-pop'));
+  },
+
+  /* ---------- العجلة ---------- */
+  drawWheel: function(rot){
+    const cv = byId('wheel');
+    if(!cv) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, cx = W/2, cy = W/2, R = W/2 - 8;
+    const n = this.prizes.length, seg = Math.PI*2/n;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,W,W);
+
+    for(let i=0;i<n;i++){
+      const a0 = i*seg - Math.PI/2 + rot;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a0, a0 + seg);
+      ctx.closePath();
+      ctx.fillStyle = (i % 2) ? '#2a1c40' : '#1b1230';
+      ctx.fill();
+      ctx.strokeStyle = '#3a2a55';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const mid = a0 + seg / 2;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = C.gold;
+      ctx.font = '800 27px "Noto Sans Arabic",Tahoma,sans-serif';
+      ctx.fillText(ar(this.prizes[i]), cx + Math.cos(mid) * R * 0.62, cy + Math.sin(mid) * R * 0.62);
+    }
+    // القلب
+    ctx.beginPath();
+    ctx.arc(cx, cy, 34, 0, 6.2832);
+    ctx.fillStyle = C.panel;
+    ctx.fill();
+    ctx.strokeStyle = C.gold;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // المؤشر
+    ctx.beginPath();
+    ctx.moveTo(cx - 14, 2);
+    ctx.lineTo(cx + 14, 2);
+    ctx.lineTo(cx, 34);
+    ctx.closePath();
+    ctx.fillStyle = C.gold;
+    ctx.fill();
+  },
+
+  spin: function(){
+    if(this.spinning) return;
+    const today = Save.todayKey();
+    if(Save.d.daily.spin === today) return;
+    this.spinning = true;
+    byId('spin-btn').disabled = true;
+    const idx = Math.floor(Math.random() * this.prizes.length);
+    const seg = Math.PI*2/this.prizes.length;
+    let fin = -idx*seg - seg/2;
+    while(fin > this.wheelRot - Math.PI*2*4) fin -= Math.PI*2;
+    const start = this.wheelRot, dur = 2600, t0 = performance.now();
+    const self = this;
+    function step(now){
+      const p = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      self.wheelRot = start + (fin - start) * e;
+      self.drawWheel(self.wheelRot);
+      if(p < 1){ requestAnimationFrame(step); return; }
+      self.wheelRot = ((fin % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
+      self.spinning = false;
+      Save.d.daily.spin = today;
+      Save.d.coins += self.prizes[idx];
+      Save.flush();
+      self.refreshWallet();
+      self.renderHub();
+      Sfx.coin();
+      self.toast('+' + ar(self.prizes[idx]) + ' كوين');
+    }
+    requestAnimationFrame(step);
+  },
+
+  claimDaily: function(){
+    const today = Save.todayKey();
+    if(Save.d.daily.bonus === today){
+      this.toast('استلمت بونص النهاردة، تعال بكره');
+      return;
+    }
+    Save.d.daily.bonus = today;
+    Save.d.coins += 50;
+    Save.flush();
+    this.refreshWallet();
+    this.renderHub();
+    Sfx.coin();
+    this.toast('+٥٠ كوين');
+  },
+
+  /* ---------- المتجر ---------- */
+  buy: function(id){
+    const item = SHOP.filter(function(s){ return s.id === id; })[0];
+    if(!item) return;
+    if(Save.d.coins < item.price){ this.toast('الكوينز مش كفاية'); return; }
+    if(id === 'moves'){
+      if(Save.d.boosters.moves >= 5){ this.toast('معاك ٥ حركات زيادة بالفعل'); return; }
+      Save.d.boosters.moves++;
+      Save.d.coins -= item.price;
+      Save.flush();
+      this.toast('معاك ' + ar(Save.d.boosters.moves) + ' بونص حركات');
+    } else if(id === 'skip'){
+      const cur = this.currentLevel();
+      if(cur >= LEVELS.length){ this.toast('خلصت كل المستويات'); return; }
+      Save.d.coins -= item.price;
+      Save.complete(cur, 1, LEVELS[cur-1].stars[0], 0);
+      this.toast('فتحت المستوى ' + ar(cur + 1));
+    }
+    this.refreshWallet();
+    this.renderHub();
+    Sfx.click();
+  },
+
+  /* ---------- أدوات ---------- */
+  toast: function(msg){
+    const el = byId('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(function(){ el.classList.remove('show'); }, 2000);
+  },
+
+  result: function(opts){
+    let html = '';
+    if(opts.title) html += '<h2>' + opts.title + '</h2>';
+    if(opts.stars != null){
+      html += '<div class="stars-row">';
+      for(let i=0;i<3;i++){
+        html += '<svg class="st' + (i < opts.stars ? ' on' : '') + '" width="36" height="36"><use href="#i-star"/></svg>';
+      }
+      html += '</div>';
+    }
+    if(opts.score != null) html += '<div class="big">' + ar(opts.score) + '</div>';
+    if(opts.scoreLabel) html += '<p>' + opts.scoreLabel + '</p>';
+    if(opts.sub) html += '<p>' + opts.sub + '</p>';
+    if(opts.coins) html += '<div class="reward"><span class="coin-ico"></span>+' + ar(opts.coins) + '</div>';
+    html += '<div class="btns">';
+    const btns = opts.buttons || [];
+    for(let i=0;i<btns.length;i++){
+      html += '<button class="btn' + (btns[i].primary ? ' primary' : '') + '" data-act="' + btns[i].act + '">' + btns[i].label + '</button>';
+    }
+    html += '</div>';
+    byId('card').innerHTML = html;
+    byId('overlay').classList.remove('hidden');
+  },
+
+  hideOverlay: function(){
+    byId('overlay').classList.add('hidden');
+  },
+
+  levelPicker: function(){
+    let html = '<h2>المستويات</h2><div class="lvl-grid">';
+    for(let i=0;i<LEVELS.length;i++){
+      const lv = LEVELS[i];
+      const un = Save.unlocked(lv.id);
+      const st = Save.stars(lv.id);
+      let stars = '';
+      for(let k=0;k<st;k++) stars += '<svg width="6" height="6"><use href="#i-star"/></svg>';
+      html += '<button class="lvl-btn' + (un ? '' : ' locked') + (lv.id === M3.levelId ? ' cur' : '') +
+        '" data-act="lvl-' + lv.id + '">' + ar(lv.id) +
+        (st ? '<i>' + stars + '</i>' : '') + '</button>';
+    }
+    html += '</div><div class="btns"><button class="btn" data-act="close">قفل</button></div>';
+    byId('card').innerHTML = html;
+    byId('overlay').classList.remove('hidden');
+  },
+
+  /* ---------- كسّارة الكازينو ---------- */
+  openGame: function(kind){
+    Sfx.init(); Sfx.resume();
+    if(kind === 'm3') this.startLevel(this.currentLevel());
+    else if(kind === 'sort'){ SortGame.start(); this.go('sort'); }
+    else if(kind === 'pop'){ PopGame.start(); this.go('pop'); }
+  },
+
+  startLevel: function(id){
+    const lv = LEVELS[id-1];
+    if(!lv) return;
+    M3.levelId = id;
+    M3.ended = false;
+    this.hideOverlay();
+    M3.engine = new Engine(lv);
+    M3.engine.onEvent = onM3Event;
+    byId('hud-level').textContent = ar(lv.id);
+    byId('goal-label').textContent = goalLabel(lv.goal);
+    const gi = byId('goal-ico');
+    gi.innerHTML = '';
+    const cv = document.createElement('canvas');
+    cv.width = 68; cv.height = 68;
+    drawMiniSymbol(cv, lv.goal.kind === 'clear' ? lv.goal.sym : 4, null, 1.2);
+    gi.appendChild(cv);
+    byId('goal-bar').style.width = '0%';
+    this.go('m3');
+    this.updateHUD();
+  },
+
+  updateHUD: function(){
+    const e = M3.engine;
+    if(!e) return;
+    const lv = e.level;
+    byId('hud-moves').textContent = ar(Math.max(0, e.moves));
+    byId('hud-score').textContent = ar(e.score);
+    byId('goal-bar').style.width = (e.progress() * 100).toFixed(1) + '%';
+    byId('moves-card').classList.toggle('low', e.moves <= 3);
+    if(lv.goal.kind === 'clear'){
+      byId('goal-label').textContent = 'اجمع ' + ar(Math.min(e.goalCount, lv.goal.n)) +
+        ' من ' + ar(lv.goal.n) + ' ' + SYMBOLS[lv.goal.sym].name;
+    } else {
+      byId('goal-label').textContent = ar(e.score) + ' من ' + ar(lv.goal.target) + ' نقطة';
+    }
+    const ex = byId('extra-label');
+    ex.textContent = Save.d.boosters.moves > 0
+      ? '+٥ حركات (' + ar(Save.d.boosters.moves) + ')' : 'المتجر';
+    this.refreshWallet();
+  },
+
+  useBooster: function(){
+    if(!M3.engine || M3.ended) return;
+    if(Save.d.boosters.moves <= 0){
+      this.toast('اشتري حركات زيادة من المتجر');
+      this.go('hub');
+      return;
+    }
+    Save.d.boosters.moves--;
+    Save.flush();
+    M3.engine.moves += 5;
+    this.updateHUD();
+    Sfx.special();
+    this.toast('+٥ حركات');
+  },
+
+  endLevel: function(win){
+    if(M3.ended) return;
+    M3.ended = true;
+    const lv = LEVELS[M3.levelId-1];
+    const score = M3.engine.score;
+    let stars = 0;
+    if(win){
+      stars = 1;
+      if(score >= lv.stars[1]) stars = 2;
+      if(score >= lv.stars[2]) stars = 3;
+    }
+    const coins = win ? 20 + stars * 15 : 0;
+    if(win){
+      Save.complete(lv.id, stars, score, coins);
+      Sfx.win(); Sfx.coin();
+    } else {
+      Sfx.lose();
+    }
+    this.refreshWallet();
+    const buttons = [];
+    if(win && lv.id < LEVELS.length) buttons.push({ label:'التالي', act:'m3-next', primary:true });
+    if(win && lv.id >= LEVELS.length) buttons.push({ label:'الرئيسية', act:'hub', primary:true });
+    if(win) buttons.push({ label:'إعادة', act:'m3-retry' });
+    if(win) buttons.push({ label:'الرئيسية', act:'hub' });
+    if(!win){
+      buttons.push({ label:'إعادة', act:'m3-retry', primary:true });
+      buttons.push({ label:'الرئيسية', act:'hub' });
+    }
+    this.result({
+      title: win ? 'عاش يا معلم!' : 'الحركات خلصت',
+      stars: win ? stars : null,
+      score: score,
+      scoreLabel: win ? 'نقط' : this.remainingText(lv),
+      coins: coins,
+      buttons: buttons
+    });
+  },
+
+  remainingText: function(lv){
+    const e = M3.engine;
+    if(lv.goal.kind === 'clear'){
+      const need = Math.max(0, lv.goal.n - e.goalCount);
+      return 'فاضل ' + ar(need) + ' ' + SYMBOLS[lv.goal.sym].name;
+    }
+    return 'فاضل ' + ar(Math.max(0, lv.goal.target - e.score)) + ' نقطة';
+  },
+
+  /* ---------- الأحداث ---------- */
+  bind: function(){
+    const self = this;
+
+    // كروت الألعاب
+    const cards = document.querySelectorAll('.game-card');
+    for(let i=0;i<cards.length;i++){
+      cards[i].addEventListener('click', function(){
+        Sfx.init(); Sfx.resume(); Sfx.click();
+        self.openGame(this.getAttribute('data-game'));
+      });
+    }
+
+    // رجوع
+    const backs = document.querySelectorAll('[data-back]');
+    for(let i=0;i<backs.length;i++){
+      backs[i].addEventListener('click', function(){
+        Sfx.click();
+        self.go(this.getAttribute('data-back'));
+      });
+    }
+
+    byId('daily-btn').addEventListener('click', function(){ self.claimDaily(); });
+    byId('spin-btn').addEventListener('click', function(){ self.spin(); });
+
+    byId('shop').addEventListener('click', function(e){
+      const b = e.target.closest('[data-buy]');
+      if(b && !b.disabled) self.buy(b.getAttribute('data-buy'));
+    });
+
+    byId('card').addEventListener('click', function(e){
+      const b = e.target.closest('[data-act]');
+      if(!b) return;
+      const act = b.getAttribute('data-act');
+      self.hideOverlay();
+      if(act === 'hub'){ self.go('hub'); return; }
+      if(act === 'm3-next'){ self.startLevel(M3.levelId + 1); return; }
+      if(act === 'm3-retry'){ self.startLevel(M3.levelId); return; }
+      if(act === 'm3-picker'){ self.levelPicker(); return; }
+      if(act === 'sort-again'){ SortGame.start(); return; }
+      if(act === 'pop-again'){ PopGame.start(); return; }
+      if(act === 'close') return;
+      if(act.indexOf('lvl-') === 0){
+        const id = parseInt(act.slice(4), 10);
+        if(Save.unlocked(id)) self.startLevel(id);
+        return;
+      }
+    });
+
+    // أزرار اللعب
+    byId('btn-sound').addEventListener('click', function(){ self.toggleSound(this); });
+    byId('pop-sound').addEventListener('click', function(){ self.toggleSound(this); });
+    byId('btn-hint').addEventListener('click', function(){
+      if(!M3.engine || M3.engine.phase !== 'idle') return;
+      M3.engine.hint = M3.engine.findHint();
+      M3.engine.hintT = 0;
+      Sfx.click();
+    });
+    byId('btn-extra').addEventListener('click', function(){ self.useBooster(); });
+    byId('hud-level').addEventListener('click', function(){ self.levelPicker(); });
+
+    byId('sort-undo').addEventListener('click', function(){ SortGame.undo(); });
+    byId('sort-reset').addEventListener('click', function(){ SortGame.start(); });
+
+    // لمس الطاولة (ماتش ٣)
+    const cv = byId('board');
+    let down = false, sx = 0, sy = 0, startCell = null, consumed = false;
+
+    function cellAt(e){
+      const r = cv.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const c = Math.floor((x - View.ox) / View.cell);
+      const row = Math.floor((y - View.oy) / View.cell);
+      if(row < 0 || row >= ROWS || c < 0 || c >= COLS) return null;
+      return [row, c];
+    }
+
+    cv.addEventListener('pointerdown', function(e){
+      Sfx.init(); Sfx.resume();
+      if(!M3.engine || M3.engine.phase !== 'idle' || M3.ended) return;
+      const p = cellAt(e);
+      if(!p) return;
+      down = true; consumed = false;
+      sx = e.clientX; sy = e.clientY; startCell = p;
+      try { cv.setPointerCapture(e.pointerId); } catch(err){}
+      if(M3.engine.selected && adjacentCells(M3.engine.selected, p)){
+        if(M3.engine.trySwap(M3.engine.selected[0], M3.engine.selected[1], p[0], p[1])) consumed = true;
+        M3.engine.selected = null;
+      } else {
+        M3.engine.selected = p;
+        M3.engine.hint = null;
+        M3.engine.hintT = 0;
+        Sfx.click();
+      }
+    });
+
+    cv.addEventListener('pointermove', function(e){
+      if(!down || consumed || !M3.engine) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      const th = View.cell * 0.42;
+      if(Math.abs(dx) < th && Math.abs(dy) < th) return;
+      let dr = 0, dc = 0;
+      if(Math.abs(dx) > Math.abs(dy)) dc = dx > 0 ? 1 : -1;
+      else dr = dy > 0 ? 1 : -1;
+      const r = startCell[0] + dr, c = startCell[1] + dc;
+      if(r >= 0 && r < ROWS && c >= 0 && c < COLS){
+        if(M3.engine.trySwap(startCell[0], startCell[1], r, c)) consumed = true;
+      }
+      M3.engine.selected = null;
+    });
+
+    cv.addEventListener('pointerup', function(){ down = false; });
+    cv.addEventListener('pointercancel', function(){ down = false; });
+
+    // لمس ترتيب الكور
+    const sc = byId('sort-canvas');
+    sc.addEventListener('pointerdown', function(e){
+      Sfx.init(); Sfx.resume();
+      const r = sc.getBoundingClientRect();
+      SortGame.pointer(e.clientX - r.left, e.clientY - r.top);
+    });
+
+    // لمس البالونات
+    const pc = byId('pop-canvas');
+    pc.addEventListener('pointerdown', function(e){
+      Sfx.init(); Sfx.resume();
+      const r = pc.getBoundingClientRect();
+      PopGame.pointer(e.clientX - r.left, e.clientY - r.top);
+    });
+
+    // أول لمسة بتفتح الصوت
+    document.addEventListener('pointerdown', function once(){
+      Sfx.init(); Sfx.resume();
+      document.removeEventListener('pointerdown', once);
+    });
+  },
+
+  toggleSound: function(btn){
+    Sfx.muted = !Sfx.muted;
+    localStorage.setItem('casino_mute', Sfx.muted ? '1' : '0');
+    Sfx.init(); Sfx.resume();
+    const use = btn.querySelector('use');
+    if(use) use.setAttribute('href', Sfx.muted ? '#i-mute' : '#i-sound');
+    btn.classList.toggle('muted', Sfx.muted);
+    if(!Sfx.muted) Sfx.click();
+  },
+
+  /* ---------- اختبارات داخلية ---------- */
+  debug: function(){
+    window.__cc = {
+      go: function(s){ App.go(s); },
+      openGame: function(k){ App.openGame(k); },
+      startLevel: function(id){ App.startLevel(id); },
+      state: function(){
+        const e = M3.engine;
+        return {
+          screen: App.screen,
+          phase: e ? e.phase : null,
+          cascade: e ? e.cascade : 0,
+          score: e ? e.score : 0,
+          moves: e ? e.moves : 0,
+          goalCount: e ? e.goalCount : 0,
+          level: M3.levelId,
+          coins: Save.d.coins
+        };
+      },
+      hint: function(){ return M3.engine ? M3.engine.findHint() : null; },
+      swap: function(r1,c1,r2,c2){ return M3.engine ? M3.engine.trySwap(r1,c1,r2,c2) : false; },
+      freeze: function(v){ App.frozen = !!v; return App.frozen; },
+      stats: function(){ return statsSummary(); },
+      resetStats: function(){ resetStats(); },
+      sortState: function(){
+        return { tubes: SortGame.tubes.map(function(t){ return t.map(function(b){ return b.c; }); }),
+                 moves: SortGame.moves, won: SortGame.won };
+      },
+      popState: function(){
+        return {
+          score: PopGame.score, time: PopGame.timeLeft, running: PopGame.running,
+          items: PopGame.items.map(function(i){ return { x:i.x, y:i.y, r:i.r, type:i.type }; })
+        };
+      },
+      numCheck: function(){ return numeralCheck(); },
+      give: function(n){ Save.d.coins += n; Save.flush(); App.refreshWallet(); App.renderHub(); return Save.d.coins; }
+    };
+  }
+};
+
+/* ---------- ماتش ٣: الأحداث ---------- */
+function adjacentCells(a, b){
+  return Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]) === 1;
+}
+
+function onM3Event(type, data){
+  switch(type){
+    case 'moves':
+      App.updateHUD();
+      break;
+    case 'clear':
+      App.updateHUD();
+      Sfx.match(data.cascade - 1);
+      if(data.cascade >= 2) showCombo(data.cascade);
+      if(data.cascade >= 3) shakeBoard();
+      spawnPop(data);
+      break;
+    case 'spawn':
+      Sfx.special();
+      break;
+    case 'invalid':
+      Sfx.invalid();
+      break;
+    case 'rainbow':
+      Sfx.special();
+      shakeBoard();
+      break;
+    case 'shuffle':
+      App.toast('مفيش حركات… بنخلط الطاولة');
+      break;
+    case 'win':
+      App.endLevel(true);
+      break;
+    case 'lose':
+      App.endLevel(false);
+      break;
+  }
+}
+
+function spawnPop(data){
+  const fx = byId('fx');
+  if(!fx || fx.children.length > 6) return;
+  let sr = 0, sc = 0, n = 0;
+  const cells = data.cells || [];
+  for(let i=0;i<cells.length;i++){ sr += cells[i].r; sc += cells[i].c; n++; }
+  if(!n) return;
+  sr /= n; sc /= n;
+  const el = document.createElement('div');
+  el.className = 'pop';
+  el.textContent = '+' + ar(data.pts);
+  el.style.left = (View.ox + (sc + 0.5) * View.cell) + 'px';
+  el.style.top = (View.oy + (sr + 0.5) * View.cell) + 'px';
+  fx.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 820);
+}
+
+function showCombo(n){
+  const el = byId('combo');
+  el.textContent = 'كومبو ×' + ar(n);
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+}
+
+function shakeBoard(){
+  const w = byId('board-wrap');
+  w.classList.remove('shake');
+  void w.offsetWidth;
+  w.classList.add('shake');
+  setTimeout(function(){ w.classList.remove('shake'); }, 340);
+}
+
+/* ---------- كروت الألعاب ---------- */
+function drawArtM3(cv){
+  const S = cv.width;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, S, S);
+  const bg = new Path2D();
+  rrPath(bg, 0, 0, S, S, 20);
+  ctx.fillStyle = C.felt;
+  ctx.fill(bg);
+  const cell = S / 4;
+  const grid = [
+    [0, 3, 1, 5],
+    [4, 2, 6, 0],
+    [1, 5, 3, 4],
+    [6, 0, 2, 1]
+  ];
+  for(let r=0;r<4;r++){
+    for(let c=0;c<4;c++){
+      const sp = (r === 1 && c === 2) ? 'row' : null;
+      drawTile(ctx, cell, c*cell, r*cell, grid[r][c], sp, 1, 1);
+    }
+  }
+}
+
+function drawArtSort(cv){
+  const S = cv.width;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, S, S);
+  const bg = new Path2D();
+  rrPath(bg, 0, 0, S, S, 20);
+  ctx.fillStyle = C.panel;
+  ctx.fill(bg);
+  const tubes = [[0, 2, 0, 3], [1, 3, 1, 4], [2, 4, 2, 0]];
+  const n = 3, pad = S * 0.14;
+  const tubeW = (S - pad*2) / n * 0.62;
+  const gap = ((S - pad*2) - tubeW*n) / (n - 1);
+  const ballR = tubeW * 0.40;
+  const tubeH = ballR * 2 * 4 + ballR;
+  const top = (S - tubeH) / 2;
+  for(let i=0;i<n;i++){
+    const x = pad + i * (tubeW + gap);
+    const p = new Path2D();
+    tubePath(p, x, top, tubeW, tubeH, tubeW*0.42);
+    ctx.fillStyle = '#120c1e';
+    ctx.fill(p);
+    ctx.strokeStyle = '#3a2a55';
+    ctx.lineWidth = 2;
+    ctx.stroke(p);
+    for(let k=0;k<4;k++){
+      const cy = top + tubeH - ballR*0.95 - k*ballR*1.92;
+      ctx.beginPath();
+      ctx.arc(x + tubeW/2, cy, ballR*0.94, 0, 6.2832);
+      ctx.fillStyle = SORT_COLORS[tubes[i][k]];
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(8,4,14,.55)';
+      ctx.stroke();
+    }
+  }
+}
+
+function drawArtPop(cv){
+  const S = cv.width;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, S, S);
+  const bg = new Path2D();
+  rrPath(bg, 0, 0, S, S, 20);
+  ctx.fillStyle = '#120c1e';
+  ctx.fill(bg);
+  const items = [
+    { x: S*0.30, y: S*0.36, r: S*0.155, sym: 0 },
+    { x: S*0.68, y: S*0.28, r: S*0.125, sym: 3 },
+    { x: S*0.52, y: S*0.66, r: S*0.145, sym: 6 }
+  ];
+  for(let i=0;i<items.length;i++){
+    const it = items[i];
+    ctx.beginPath();
+    ctx.arc(it.x, it.y, it.r, 0, 6.2832);
+    ctx.fillStyle = '#f5ecd8';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(8,4,14,.5)';
+    ctx.stroke();
+    const s = it.r * 1.3;
+    const ops = symOps(s, it.sym);
+    ctx.save();
+    ctx.translate(it.x - s/2, it.y - s/2);
+    replay(ctx, ops);
+    ctx.restore();
+    ctx.beginPath();
+    ctx.moveTo(it.x - it.r*0.16, it.y + it.r*0.95);
+    ctx.lineTo(it.x, it.y + it.r*1.25);
+    ctx.lineTo(it.x + it.r*0.16, it.y + it.r*0.95);
+    ctx.closePath();
+    ctx.fillStyle = '#f5ecd8';
+    ctx.fill();
+  }
+}
+
+/* ---------- فحص الأرقام ---------- */
+function numeralCheck(){
+  const out = [];
+  const walk = function(node){
+    if(node.nodeType === 3){
+      if(/[0-9]/.test(node.nodeValue)) out.push(node.nodeValue.trim());
+      return;
+    }
+    if(node.nodeType !== 1) return;
+    const attrs = node.attributes;
+    for(let i=0;i<attrs.length;i++){
+      if(attrs[i].name === 'style') continue;
+      if(/[0-9]/.test(attrs[i].value) && attrs[i].name !== 'width' && attrs[i].name !== 'height'){
+        out.push(attrs[i].name + '=' + attrs[i].value);
+      }
+    }
+    for(let i=0;i<node.childNodes.length;i++) walk(node.childNodes[i]);
+  };
+  walk(document.body);
+  return out;
+}
+
+/* ---------- الإقلاع ---------- */
+App.init();
+</script>
+</body>
+</html>
