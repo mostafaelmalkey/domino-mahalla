@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="0f43c82e">
+<html lang="ar" dir="rtl" data-build="41862aeb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -661,7 +661,7 @@ body{
       <button id="btnStats">إحصائياتي</button>
       <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">0f43c82e</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">41862aeb</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -976,6 +976,9 @@ function tileAudit(where){
 }
 
 const arN=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);   // core cannot see ui's ar()
+// the loss penalty, named once: the sheet reads it to explain a loss that the
+// floor at zero swallowed. Same number the line below has always used.
+const LP_LOSS=12;
 function partnerSeat(){
   const me=G.players.findIndex(q=>q.human);
   if(me<0) return -1;
@@ -1073,7 +1076,7 @@ function endRound(winnerSeat,how){
     profile.matches++;
     const lpBefore=profile.lp;
     if(G.matchWinner===0){profile.wins++;profile.coins+=60;profile.lp+=18;profile.streak=(profile.streak||0)+1;profile.bestStreak=Math.max(profile.bestStreak||0,profile.streak);}
-    else {profile.coins+=10;profile.lp=Math.max(0,profile.lp-12);profile.streak=0;}
+    else {profile.coins+=10;profile.lp=Math.max(0,profile.lp-LP_LOSS);profile.streak=0;}
     G.lpDelta=profile.lp-lpBefore;
     clearSave();
   } else { save(); }
@@ -1316,7 +1319,7 @@ function restore(){
 }
 function clearSave(){LS.del('save');}
 
-window.DOMINO={W,ALL,T,G,lpDelta:()=>G.lpDelta||0,settings,profile,DIVS,division,NAMES,
+window.DOMINO={W,ALL,T,G,lpDelta:()=>G.lpDelta||0,LP_LOSS,settings,profile,DIVS,division,NAMES,
   newMatch,startRound,beginTurn,applyPlay,legalMoves,chooseMove,aiAct,evalMove,simEnds,
   audit:()=>{ try{ const mem=G.__audit||[], disk=LS.get('audit',[])||[]; return mem.length?mem.slice():disk.slice(); }catch(e){ return (G.__audit||[]).slice(); } },tileAudit,
   endRound,nextRound,undo,sortHand,pips,teamOf,isDouble,shuffle,save,hasSave,restore,clearSave,
@@ -1823,7 +1826,10 @@ function renderStatus(){
   const el=$('status');
   const seat=activeHuman();
   let txt='',cls='';
-  if(G.phase==='over'){ txt=''; }
+  // 'round' is the round-over state: the sheet has already said who won, so the
+  // status line must go quiet. It used to keep saying "دورك · مفيش حجر ينفع"
+  // over an empty hand, under a sheet that had just announced the round.
+  if(G.phase==='over'||G.phase==='round'){ txt=''; }
   else if(seat!=null){
     const mine=D.legalMoves(G.players[seat]).length>0;
     const local=G.format==='local'||G.players.filter(p=>p.human).length>1;
@@ -1840,6 +1846,7 @@ function renderStatus(){
   // one line, truncated with an ellipsis: a long note used to wrap inside a
   // 28px pill and lose the top of its own glyphs
   el.innerHTML=txt?'<span class="stxt">'+txt+'</span>':'';
+  el.style.visibility=txt?'':'hidden';   // no empty pill left floating when the round is over
   el.className='status '+cls;
   const on=$('oppNote'); if(on) on.textContent=G.oppNote||'';
   const lm=$('lastMove');
@@ -2034,8 +2041,13 @@ function showMatchSheet(){
   body+=scoreStrip(G.scores[0],G.scores[1]);
   body+='<div class="row"><span>الفلوس</span><b class="coincount"><bdi dir="ltr" id="coinCount" data-to="'+(won?60:10)+'">0</bdi>+</b></div>';
   const dLp=(typeof D.lpDelta==='function')?D.lpDelta():0;
-  body+='<div class="row"><span>نقاط الدوري</span><b>'+(dLp>0?'+'+ar(dLp):(dLp<0?'−'+ar(Math.abs(dLp)):'بدون تغيير'))+'</b></div>';
-  body+='<div class="row"><span>الرتبة</span><b>'+rankHTML()+' · '+zn(P.lp)+'</b></div>';
+  // a loss at zero shows no change, which reads as if the match never counted.
+  // Say the number that was coming and that the floor stopped it.
+  const floored=(G.matchWinner!==0&&dLp===0&&P.lp===0);
+  const lpText=floored?('−'+ar(D.LP_LOSS||12)+' · وصلت للصفر')
+    :(dLp>0?'+'+ar(dLp):(dLp<0?'−'+ar(Math.abs(dLp)):'بدون تغيير'));
+  body+='<div class="row"><span>نقاط الدوري</span><b>'+lpText+'</b></div>';
+  body+='<div class="row"><span>نقاط الرتبة</span><b>'+rankHTML()+' · '+zn(P.lp)+'</b></div>';
   body+='<button class="btn" onclick="DOMINO_UI.newMatch()">العب تاني</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.share()">شارك النتيجة</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.home()">الرئيسية</button>';
