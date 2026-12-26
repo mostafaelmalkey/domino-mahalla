@@ -911,7 +911,7 @@ function render() {
     var mh = "";
     moves.forEach(function (m, k) {
       var label = m.kind === "enter" ? "يخرج" : (m.kind === "goal" ? "يدخل البيت" : (m.to >= 52 ? "الممر" : "يتحرك"));
-      var sub = m.kind === "enter" ? "بيطلع بـ" + num(S.dice) :
+      var sub = m.kind === "enter" ? "أول مربع" :
         ("خلية " + num(m.to + 1));
       if (m.capture.length) sub += " · ياكل " + num(m.capture.length);
       mh += '<button class="move" data-move-idx="' + k + '" data-tok="' + m.tok + '">' +
@@ -941,7 +941,7 @@ function statusText(moves) {
     note = NAMES[last.seat] + " رما تلات ستات — الدور راح";
   }
   if (S.turn === 0) {
-    if (S.phase === "choose") return "دورك · اختار حجر (" + num(moves.length) + " حركة)";
+    if (S.phase === "choose") return "دورك · اختار حجر";
     return "دورك · ارمي الزهر" + (note ? ' <b>' + note + '</b>' : "");
   }
   return NAMES[S.turn] + " بيلعب" + (note ? ' <b>· ' + note + '</b>' : "");
@@ -977,7 +977,7 @@ function doRoll() {
     if (r.triple) { after(780, advance); return; }
     var moves = r.moves || [];
     if (!moves.length) {
-      $("status").innerHTML = (who === 0 ? "مفيش حركة بـ" + num(r.v) : NAMES[who] + " ملقاش حركة") + " — الدور اللي بعده";
+      $("status").innerHTML = (who === 0 ? "مفيش حركة للزهر" : NAMES[who] + " ملقاش حركة") + " — الدور اللي بعده";
       after(820, advance); return;
     }
     if (S.turn === 0) { view.choosing = true; render(); }
