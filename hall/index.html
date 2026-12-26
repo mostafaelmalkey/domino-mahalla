@@ -1879,6 +1879,8 @@ const Cluster = {
       Save.spend(this.bet);
     }
     this.spinWin = 0;
+    Save.d.spins = (Save.d.spins || 0) + 1;
+    Save.flush();
     this.cascade = 0;
     this.winSet = {};
     this.lastLines = [];
@@ -1986,6 +1988,7 @@ const Cluster = {
       this.winSet = this.winCellsOf(res.wins, res.wild);
       const add = res.wins.reduce(function(a,w){ return a + w.pay; }, 0);
       this.spinWin += add;
+      if(this.spinWin > (Save.d.best || 0)){ Save.d.best = this.spinWin; }
       this.lastLines = this.lastLines.concat(res.wins);
       Save.addCoins(add);
       Save.flush();
