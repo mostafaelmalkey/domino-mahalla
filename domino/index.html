@@ -18,7 +18,8 @@
 }
 html,body{overflow-x:hidden;max-width:100vw}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%;height:auto}
+body{overflow-y:auto}
 body{
 background:radial-gradient(120% 60% at 50% 0%,#1c4a42 0%,#12332d 45%,#081a17 100%) fixed;
 color:var(--cream);font-family:var(--font);-webkit-text-size-adjust:100%;
@@ -31,7 +32,10 @@ h1,h2,h3,p{margin:0}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* ---------- menu ---------- */
-#menu{gap:10px;overflow-y:auto}
+#menu{gap:10px;overflow-y:visible;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#menu>*{flex:0 0 auto}
+.app.menu{height:auto;min-height:100dvh;overflow:visible}
+.app.menu #menu{position:relative;inset:auto;min-height:100dvh;height:auto}
 .brand{padding:8px 2px 2px}
 .brand h1{font-size:30px;font-weight:800;letter-spacing:.2px}
 .brand p{color:var(--muted);font-size:13px;margin-top:2px}
@@ -276,7 +280,7 @@ body{
 </style>
 </head>
 <body class="ds">
-<div class="app">
+<div class="app menu">
 
   <section id="menu" class="screen">
     <div class="brand">
@@ -353,7 +357,6 @@ body{
 
     <div class="felt" id="felt">
       <div class="stockbadge" id="stockBadge">الستوك · 14</div>
-      <div class="stakechip" id="stakeChip">دخول 100 🪙</div>
       <div class="chain" id="chain"></div>
       <div class="emptyhint" id="emptyHint">العب أول حجر</div>
       <div class="endbadge left" id="endL" hidden></div>
@@ -561,6 +564,7 @@ function applyPlay(seat,mv){
   }
   G.scrollTo=side==='L'?'L':'R';
   G.lastSide=side==='L'?'L':'R';
+  G.oppNote='';   // a draw note lives only until that player's next action
   G.lastSeat=seat;
   G.passes=0;
   G.note='';
@@ -595,6 +599,7 @@ function beginTurn(){
   const p=G.players[G.turn];
   if(!p) return;
   G.note='';
+  G.oppNote='';   // a draw/pass note never survives into another turn
   if(legalMoves(p).length){ G.phase='play'; G.sel=null; render(); if(!p.human) queueAI(); return; }
   // cannot play
   if(G.players.length===2&&G.stock.length){
@@ -1092,10 +1097,11 @@ function renderStatus(){
   if(G.phase==='over'){ txt=''; }
   else if(seat!=null){
     const mine=D.legalMoves(G.players[seat]).length>0;
-    txt='دورك';
+    const local=G.format==='local'||G.players.filter(p=>p.human).length>1;
+    txt=local?('دور '+G.players[seat].name):'دورك';
     cls='you';
-    if(G.sel) txt='فين تحطه؟ دوس على الطرف المضيء';
-    else if(!mine) txt='دورك · مفيش حجر ينفع';
+    if(G.sel) txt=(local?'فين تحطه؟ دوس على الطرف المضيء':'فين تحطه؟ دوس على الطرف المضيء');
+    else if(!mine) txt=txt+' · مفيش حجر ينفع';
   } else {
     txt=(G.players[G.turn]?G.players[G.turn].name:'')+' بيلعب…'+(G.note?' · '+G.note:'');
   }
@@ -1356,6 +1362,8 @@ function paintMenu(){
 function startMatch(fresh){
   try{ history.pushState({scr:'table'},''); }catch(e){}
   closeSheet();
+  document.querySelector('.app').classList.remove('menu');
+  window.scrollTo(0,0);
   const same=D.hasSave()&&savedSig()===sigOf(S);
   if(fresh||!same){ D.clearSave(); D.newMatch(); }
   else if(!G.running){ D.restore(); }
@@ -1366,6 +1374,7 @@ function startMatch(fresh){
 
 function home(){
   closeSheet();
+  document.querySelector('.app').classList.add('menu');
   $('table').hidden=true; $('menu').hidden=false;
   G.running=false; G.phase='idle';
   paintMenu();
