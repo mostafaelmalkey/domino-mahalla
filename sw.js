@@ -1,5 +1,5 @@
 /* دومينو المحلة - offline shell. Bump CACHE on every deploy. */
-const CACHE = 'mahalla-v13';
+const CACHE = 'mahalla-v14';
 const SHELL = ['./', './index.html', './domino/', './domino/index.html'];
 
 self.addEventListener('install', e => {
