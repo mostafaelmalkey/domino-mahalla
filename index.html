@@ -815,7 +815,7 @@ body.ds{overflow:hidden}
 const GAMES = [
   {ar:'دومينو',      en:'DOMINO',    tint:'linear-gradient(160deg,#1a8a57,#08301f)', key:'dom', live:true},
   {ar:'طاولة',       en:'BACKGAMMON',tint:'linear-gradient(160deg,#7a3a12,#2a1207)', key:'back', soon:true},
-  {ar:'لودو',        en:'LUDO',      tint:'linear-gradient(160deg,#8a2a1c,#3a0805)', key:'ludo', soon:true},
+  {ar:'لودو',        en:'LUDO',      tint:'linear-gradient(160deg,#8a2a1c,#3a0805)', key:'ludo', live:true, href:'ludo/'},
   {ar:'السلم والثعابين',en:'SNAKES', tint:'linear-gradient(160deg,#6a7a18,#262a08)', key:'snake', soon:true},
   {ar:'شطرنج',       en:'CHESS',     tint:'linear-gradient(160deg,#4a3a86,#1b1240)', key:'chess', soon:true},
   {ar:'البلياردو',   en:'8 BALL',    tint:'linear-gradient(160deg,#2f3a48,#0b0e14)', key:'ball', soon:true},
@@ -841,7 +841,7 @@ document.getElementById('games').innerHTML = GAMES.map(g=>{
     ? `<span class="ds-tile__live">العب</span>`
     : `<span class="ds-tile__soon">قريباً</span>`;
   const attrs = g.live
-    ? `href="domino/" class="ds-tile ds-tile--live"`
+    ? `href="${g.href||'domino/'}" class="ds-tile ds-tile--live"`
     : `class="ds-tile ds-tile--soon" aria-disabled="true" tabindex="-1" data-locked="1" role="link"`;
   return `<a ${attrs} style="--tile-tint:${g.tint}">
     <span class="ds-tile__art"><span class="ds-tile__emblem">${ICON[g.key]}</span></span>
