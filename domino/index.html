@@ -479,7 +479,19 @@ body{
   .undobar{width:auto;margin:0;padding:6px 0 0}
   .undobar button{height:32px;font-size:13px;border-radius:10px;min-height:0;padding:0 8px}
   .hand .tile.sel{transform:none}
-  .s-top{top:1.5cqw}
+  /* landscape: no room above the board, so the opponent plate sits INSIDE the
+     felt's top padding as a centred pill - fully clear of the rail, never over it
+     (it used to start 3.3px below the rail's top edge at 55% opacity, which reads
+     as a plate half buried in the gold frame). */
+  .s-top{top:calc(4.99cqw);left:0;width:100%;height:auto}
+  .s-top .plate{height:28px;width:max-content;max-width:88cqw;margin:0 auto;border-radius:10px;gap:5px;padding:0 9px;
+    opacity:.9}
+  .s-top .plate.turn{opacity:1}
+  .s-top .plate .pav{width:18px;height:18px}
+  .s-top .plate .nm{font-size:12px;max-width:none;line-height:1.2}
+  .s-top .plate .ct{font-size:10.5px;line-height:1.2}
+  .s-top .plate .fan{height:14px}
+  .s-top .plate .fan i{width:7px;height:14px}
   .mebar .plate{height:28px;border-radius:10px;gap:5px;padding:0 8px}
   .mebar .plate .pav{width:18px;height:18px}
   .mebar .plate .nm{font-size:12px}
