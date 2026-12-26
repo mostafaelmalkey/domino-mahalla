@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="b7b6f0eb">
+<html lang="ar" dir="rtl" data-build="08d93278">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -301,14 +301,14 @@ body{
 .s-top .chip2{margin:0 auto}
 .s-left{top:50%;left:6px;transform:translateY(-50%)}
 .s-right{top:50%;right:6px;transform:translateY(-50%)}
-.plate{display:flex;align-items:center;gap:2cqw;height:13.3cqw;padding:0 2.5cqw;border-radius:3cqw;
+.plate{display:flex;align-items:center;gap:2cqw;height:13.3cqw;padding:0 3.2cqw;border-radius:3cqw;
   border:1px solid rgba(255,214,138,.22);border-bottom:2px solid rgba(0,0,0,.5);opacity:.55;transition:opacity .25s,border-color .25s,box-shadow .25s}
   background:linear-gradient(180deg,rgba(76,55,163,.55),rgba(26,15,63,.75));
   border:1px solid rgba(255,214,138,.22);opacity:.55;transition:opacity .25s,border-color .25s,box-shadow .25s}
 .plate.turn{opacity:1;border-color:#ffd479;box-shadow:0 0 0 1px rgba(255,214,138,.35),0 0 16px rgba(242,181,60,.35)}
 .plate .pav{position:relative;width:8.7cqw;height:8.7cqw;flex:none}
 .plate .pav svg{display:block;width:100%;height:100%}
-.plate .ring{position:absolute;inset:-1cqw;border-radius:50%;opacity:0;pointer-events:none;
+.plate .ring{position:absolute;inset:-.35cqw;border-radius:50%;opacity:0;pointer-events:none;
   background:conic-gradient(from -90deg,#fff6da 0deg,#c88a1c 300deg,transparent 300deg 360deg);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px));
   mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2.5px))}
@@ -521,6 +521,10 @@ body{
   .oppnote{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:14px;max-height:16px;line-height:16px;font-size:11px}
   .felt{padding-top:15cqw}
 }
+
+/* handedness: the whole control surface mirrors, it does not just swap ends */
+.app.lefty .undobar{flex-direction:row-reverse}
+.app.lefty .topbar{flex-direction:row-reverse}
 </style>
 </head>
 <body class="ds">
@@ -584,16 +588,17 @@ body{
     <div class="links">
       <button id="btnRules">القواعد</button>
       <button id="btnStats">إحصائياتي</button>
+      <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">b7b6f0eb</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">08d93278</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
     <div class="topbar">
-      <button id="btnMenu" class="icon" aria-label="القائمة"></button>
       <div class="score"><span class="av us">إ</span><span class="num"><b class="us" id="scoreUs">0</b><em>/</em><b class="them tgt" id="scoreTgt">30</b><i class="lbl" id="scoreLbl">النقاط</i><i class="pbar"><b class="pend" id="pbarPend"></b><b id="pbarFill"></b></i></span><span class="av them">خ</span></div>
       <div class="meta"><span id="chipMode">بلوك</span><span id="chipTarget">لـ 100</span></div>
       <button id="btnSound" class="icon" aria-label="الصوت"></button>
+      <button id="btnMenu" class="icon" aria-label="القائمة"></button>
     </div>
 
     <div class="seats" id="seats" hidden></div>
@@ -662,7 +667,7 @@ const LS={
   del(k){try{localStorage.removeItem('domino.v1.'+k);}catch(e){}}
 };
 
-const settings=Object.assign({format:'1v1',target:100,mode:'block',diff:'normal',sound:true,sorted:true},LS.get('settings',{}));
+const settings=Object.assign({format:'1v1',target:100,mode:'block',diff:'normal',sound:true,sorted:true,handed:'right'},LS.get('settings',{}));
 const profile=Object.assign({coins:0,lp:0,matches:0,wins:0,rounds:0,best:0,streak:0,bestStreak:0},LS.get('profile',{}));
 function saveSettings(){LS.set('settings',settings);}
 function saveProfile(){LS.set('profile',profile);}
@@ -725,7 +730,7 @@ function startRound(){
   for(let k=0;k<n*7;k++) G.players[k%n].hand.push(ids.pop());
   G.stock=ids;
   G.chain=[]; G.openL=null; G.openR=null; G.passes=0; G.boardPts=[0,0]; G.originIdx=0;
-  G.sel=null; G.note=''; G.oppNote=''; G.bonus=''; G.holdSeat=-1; G.heldLast=''; G.heldNote=''; G.last=''; G.firstMove=true; G.scrollTo=null; G.reveal=null; G.guard=0; G.hist=[];
+  G.sel=null; G.queuedTile=null; G.note=''; G.oppNote=''; G.bonus=''; G.holdSeat=-1; G.heldLast=''; G.heldNote=''; G.last=''; G.firstMove=true; G.scrollTo=null; G.reveal=null; G.guard=0; G.hist=[];
   G.players.forEach(p=>sortHand(p));
   G.openingTile=null;
   let starter=0;
@@ -818,6 +823,7 @@ function applyPlay(seat,mv){
   }
   G.scrollTo=side==='L'?'L':'R';
   G.lastSide=side==='L'?'L':'R';
+  G.hintId=null;
   if(p.human){
     // the human played: the lines they were reading have been acted on
     G.oppNote=''; G.bonus=''; G.holdSeat=-1; G.heldLast=''; G.heldNote='';
@@ -847,6 +853,7 @@ function applyPlay(seat,mv){
     }
     else G.note='';
   }
+  tileAudit('applyPlay');
   if(p.hand.length===0){ endRound(seat,'domino'); return true; }
   G.turn=(G.turn+1)%G.players.length;
   save();
@@ -857,7 +864,7 @@ function applyPlay(seat,mv){
 function drawTo(p){
   let n=0;
   while(!legalMoves(p).length&&G.stock.length){p.hand.push(G.stock.pop());n++;}
-  if(n){sortHand(p); save();}
+  if(n){sortHand(p); save(); tileAudit('drawTo');}
   return n;
 }
 
@@ -866,6 +873,42 @@ function drawTo(p){
 // does both: it carries the most recent action, it stays put through the
 // human's turn, it clears when a human plays, and in 2v2 the partner's line
 // outranks whatever an opponent does next.
+
+// ---- tile conservation -------------------------------------------------------
+// A 28-tile set is the one invariant the whole game rests on: every tile id
+// exists exactly once across the hands, the chain and the stock. A corrupt hand
+// (a tester saw 17 tiles and 37 tiles on the table) is a lost match, so the
+// count is checked after every mutation that can move a tile, and a broken
+// table is repaired to 28 rather than played on. Violations are kept in
+// DOMINO.audit() so a tester can read them off the page, not a console.
+function tileAudit(where){
+  try{
+    const ALLID=ALL.map(t=>t.id);
+    const seen={}, extra=[], all=[];
+    G.players.forEach((p,i)=>p.hand.forEach(id=>all.push({id:id,w:'hand'+i})));
+    (G.chain||[]).forEach(c=>all.push({id:c.id,w:'chain'}));
+    (G.stock||[]).forEach(id=>all.push({id:id,w:'stock'}));
+    all.forEach(o=>{ if(seen[o.id]) extra.push(o); else seen[o.id]=1; });
+    const missing=ALLID.filter(id=>!seen[id]);
+    if(!extra.length&&!missing.length) return true;
+    const rec={where:where,hands:G.players.map(p=>p.hand.length),chain:(G.chain||[]).length,stock:(G.stock||[]).length,
+      total:all.length,extra:extra.map(o=>o.id+'@'+o.w),missing:missing,round:G.round,ts:Date.now()};
+    (G.__audit=G.__audit||[]).push(rec); if(G.__audit.length>12) G.__audit.shift();
+    try{ const kept=(LS.get('audit',[])||[]).concat([rec]).slice(-12); LS.set('audit',kept); }catch(e){}
+    // repair: one copy of each duplicate goes, every absent tile returns to the stock
+    extra.forEach(o=>{
+      if(o.w==='stock'){ const k=G.stock.indexOf(o.id); if(k>=0) G.stock.splice(k,1); return; }
+      if(o.w==='chain'){ G.chain=G.chain.filter(c=>c.id!==o.id); return; }
+      const seat=+o.w.slice(4), hand=G.players[seat].hand, k=hand.indexOf(o.id);
+      if(k>=0) hand.splice(k,1);
+    });
+    missing.forEach(id=>G.stock.push(id));
+    rec.repaired={hands:G.players.map(p=>p.hand.length),chain:(G.chain||[]).length,stock:(G.stock||[]).length};
+    try{console.warn('TILE AUDIT',JSON.stringify(rec));}catch(e){}
+    return false;
+  }catch(e){ return true; }
+}
+
 const arN=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);   // core cannot see ui's ar()
 function partnerSeat(){
   const me=G.players.findIndex(q=>q.human);
@@ -883,7 +926,13 @@ function beginTurn(){
   const p=G.players[G.turn];
   if(!p) return;
   if(!G.firstMove) G.note='';   // the opening instruction must reach the first paint
-  if(legalMoves(p).length){ G.phase='play'; G.sel=null; render(); if(!p.human) queueAI(); return; }
+  if(legalMoves(p).length){
+    G.phase='play'; G.sel=null; render();
+    if(!p.human){ queueAI(); return; }
+    // AB: the tap the player made during the bots' turn is played now, not dropped
+    if(G.queuedTile!=null){ const q=G.queuedTile; G.queuedTile=null; try{ if(window.__tile) window.__tile(q); }catch(e){} }
+    return;
+  }
   // cannot play
   if(G.stock.length){   // any format draws from the stock, not just 1v1
     const n=drawTo(p);
@@ -908,6 +957,8 @@ function pips(p){return p.hand.reduce((s,id)=>s+T[id].p,0);}
 
 function endRound(winnerSeat,how){
   G.phase='over';
+  G.hist=[];      // AE: nothing before the round boundary may be undone
+  G.sel=null; G.queuedTile=null;
   const totals=[0,0];
   G.players.forEach(p=>{totals[p.team]+=pips(p);});
   let winTeam=null;
@@ -946,6 +997,9 @@ function endRound(winnerSeat,how){
 }
 
 function undo(){
+  // AE: a settled round is not undoable. The stack is closed at endRound too,
+  // so this also holds if some other path reopens the sheet.
+  if(G.phase!=='play') return false;
   if(!G.hist||!G.hist.length) return false;
   const s=G.hist.pop();
   G.players.forEach((p,i)=>{p.hand=s.players[i].hand.slice();});
@@ -1145,8 +1199,12 @@ function save(){
 }
 function hasSave(){const s=LS.get('save',null);return !!(s&&s.players&&s.players.length&&s.chain);}
 function restore(){
+  // re-entrant restore is the one path that can add tiles without the stock
+  // losing them: each pass re-reads a save that a previous pass already drew on.
+  if(G.restoring) return false;
   const s=LS.get('save',null); if(!s) return false;
   if(s.v!==2){ LS.del('save'); return false; }   // old save format: drop it, never migrate
+  G.restoring=true;
   G.format=s.format;G.mode=s.mode;G.target=s.target;G.diff=s.diff;G.round=s.round;
   G.scores=s.scores;G.turn=s.turn;G.players=s.players;G.chain=s.chain;
   G.openL=s.openL;G.openR=s.openR;G.stock=s.stock;G.boardPts=s.boardPts||[0,0];G.passes=s.passes||0;
@@ -1158,15 +1216,17 @@ function restore(){
     // the round was already decided: resume into the sheet, never replay it
     G.phase=s.phase;G.roundInfo=s.roundInfo||null;
     G.matchWinner=(s.phase==='over')?(G.scores[0]>=G.scores[1]?0:1):null;
-    return true;
+    G.restoring=false;return true;
   }
   G.phase='play';G.roundInfo=null;
-  beginTurn();return true;
+  tileAudit('restore');
+  beginTurn();G.restoring=false;return true;
 }
 function clearSave(){LS.del('save');}
 
 window.DOMINO={W,ALL,T,G,lpDelta:()=>G.lpDelta||0,settings,profile,DIVS,division,NAMES,
   newMatch,startRound,beginTurn,applyPlay,legalMoves,chooseMove,aiAct,evalMove,simEnds,
+  audit:()=>{ try{ const mem=G.__audit||[], disk=LS.get('audit',[])||[]; return mem.length?mem.slice():disk.slice(); }catch(e){ return (G.__audit||[]).slice(); } },tileAudit,
   endRound,nextRound,undo,sortHand,pips,teamOf,isDouble,shuffle,save,hasSave,restore,clearSave,
   saveSettings,saveProfile,LS,onBoard,fitsAny,seenCounts,drawTo,doPass,queueAI};
 })();
@@ -1249,6 +1309,11 @@ function note(msg){G.note=msg;renderStatus();}
 
 function render(){
   if($('btnMenu')) $('btnMenu').innerHTML=icon('menu');
+  // AF: the fit pass below shrinks the hand; without this reset the shrink was
+  // sticky from the first paint, so the hand stayed at the 26px floor for the
+  // whole match and only a rotate (which resets it) brought the size back.
+  __handShrink=0;
+  applyHand();
   if(G.headless) return;
   // the header shows the SETTLED score, the only number the win check acts on.
   // points still on the table this round ride the ghost bar + the label, never the score.
@@ -1313,7 +1378,7 @@ function avatarSVG(initial,idx){
     '<stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'+
     '<circle cx="20" cy="20" r="20" fill="url(#'+gid+')"/>'+
     '<circle cx="20" cy="20" r="18.4" fill="none" stroke="rgba(255,214,138,.65)" stroke-width="1.6"/>'+
-    '<text x="20" y="26" text-anchor="middle" font-size="17" font-weight="800" fill="#fff8ea" '+
+    '<text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#fff8ea" '+
     'font-family="Cairo,system-ui,sans-serif">'+initial+'</text></svg>';
 }
 let __seatEls={};
@@ -1588,9 +1653,21 @@ function renderHand(){
   const availW=(wrap?wrap.clientWidth:appW)-14;
   const gap=4;
   const maxW=Math.min(52,Math.round((wrap&&wrap.clientWidth?wrap.clientWidth:appW)*0.1333),Math.max(26,Math.round((window.innerHeight||800)*0.125)-__handShrink));
-  let tw=Math.min(maxW,Math.floor((availW-(n-1)*gap)/n));
-  tw=Math.max(26,tw-__handShrink);
-  box.style.flexWrap='nowrap';
+  // A long hand wraps to a second row instead of being clipped at the screen
+  // edge or shrunk until the pips stop meaning anything. A 13-tile hand is
+  // ordinary block-mode play, not an edge case.
+  const MINLEG=34;
+  const perRowMax=Math.max(1,Math.floor((availW+gap)/(MINLEG+gap)));
+  const rows=n>perRowMax?2:1;
+  const perRow=Math.ceil(n/rows);
+  let tw=Math.min(maxW,Math.floor((availW-(perRow-1)*gap)/perRow));
+  // legible floor first; only a screen that genuinely cannot hold two legible
+  // rows (a short landscape window) is allowed to shrink below it
+  const floor=rows>1?Math.max(26,MINLEG-__handShrink):26;
+  tw=Math.max(floor,tw-__handShrink);
+  box.style.flexWrap=rows>1?'wrap':'nowrap';
+  box.style.rowGap=rows>1?'3px':'';
+  box.style.alignContent='flex-end';
   box.style.setProperty('--hw',tw+'px');
   box.style.setProperty('--hh',Math.round(tw*2)+'px');
   box.style.setProperty('--hg',gap+'px');
@@ -1647,7 +1724,32 @@ function renderStatus(){
 /* ---------- input ---------- */
 let __flyFrom=null, __prevChainIds=[];
 function onTile(id,srcEl){
+  if(G.hintId!=null){ G.hintId=null; }
+  // handedness probe: which side of the screen does this player's thumb come from?
+  // It never switches anything by itself - it only earns a one-time offer on the
+  // round sheet, so a guess can never change the layout under someone's hand.
+  try{
+    if(!G.tapSide) G.tapSide={l:0,r:0};
+    const x=(srcEl&&srcEl.getBoundingClientRect)?(srcEl.getBoundingClientRect().left+srcEl.getBoundingClientRect().width/2):(window.__lastTapX||innerWidth/2);
+    if(x<innerWidth*0.34) G.tapSide.l++; else if(x>innerWidth*0.66) G.tapSide.r++;
+    const tot=G.tapSide.l+G.tapSide.r;
+    if(tot>=8&&S.handed!=='left'&&G.tapSide.l/tot>=0.75&&G.tapSide.l>=6) G.suggestLeft=true;
+  }catch(e){}
+  // AB: a tap that lands during the bots' turn is remembered and applied when the
+  // human's turn starts, instead of vanishing. A fast player taps the instant his
+  // stone lands, so most of his taps used to fall inside a 0.2-0.5s bot turn.
+  if(G.phase==='play'&&activeHuman()==null){ G.queuedTile=id; note('استنى دورك…'); return; }
   if(G.phase!=='play') return;
+  // AA/AC: while the game is waiting for an end pick the choice is modal. A hand
+  // tap may cancel it (same tile, said out loud) but it must never play a
+  // different stone, and it must not replace the instruction with a wrong error.
+  if(G.sel){
+    if(G.sel.id===id){
+      G.sel=null; G.note=''; sfx('nope'); note('لغي الاختيار · دوس على الحجر تاني');
+      renderChain(); renderHand(); return;
+    }
+    sfx('nope'); note('اختار الطرف الأول · دوس على الطرف المضيء'); return;
+  }
   const me=G.players[G.turn];
   if(me&&me.human&&D.legalMoves(me).map(m=>m.id).indexOf(id)<0){
     if(G.firstMove&&G.openingTile!=null) note('الجولة الأولى لازم تبدأ بـ '+T[G.openingTile].a+'-'+T[G.openingTile].b);
@@ -1668,6 +1770,7 @@ function onTile(id,srcEl){
   if(uniq.length===1){ doPlay(seat,{id,side:uniq[0]}); return; }
   if(G.openL===G.openR){ doPlay(seat,{id,side:'L'}); return; }
   G.sel={id,sides:uniq};
+  G.note='';   // a stale rejection must never outrank the prompt for the end pick
   renderChain(); renderHand(); renderStatus();
 }
 
@@ -1696,7 +1799,10 @@ function hint(){
   G.hintId=mv.id;
   renderHand();
   if(mv.side==='B'&&G.chain.length>0&&G.openL!==G.openR){ G.sel={id:mv.id,sides:['L','R']}; renderChain(); }
-  setTimeout(()=>{G.hintId=null;renderHand();},3200);
+  // a hint that says nothing is a dead button: it says what it found, and the
+  // ring stays until the player plays or taps (no timer to miss)
+  note('الحجر ده هو اللي ينفع');
+  renderStatus();
 }
 
 /* ---------- sheets ---------- */
@@ -1711,12 +1817,15 @@ function countUp(){
   const tick=()=>{ v=Math.min(to,v+step); el.textContent=ar(v); if(v<to) setTimeout(tick,42); else sfx('coin'); };
   setTimeout(tick,180);
 }
+let __sheetLocked=false;   // true only while a round/match sheet is the way forward
 function closeSheet(){
-  // BLOCKER 3: the round and match sheets are the only way back into the match.
-  // Dismissing one leaves the table in a phase nothing can advance, so they do not dismiss.
-  if(G.phase==='round'||G.phase==='over') return;
+  // BLOCKER 3: a round or match sheet must not be dismissed into a dead table.
+  // The lock is cleared by the actions that legitimately move the match on
+  // (nextRound, newMatch, home), never by a backdrop tap or the back button.
+  if(__sheetLocked) return;
   $('sheetWrap').hidden=true;
 }
+function unlockSheet(){ __sheetLocked=false; }
 function burst(){
   const w=document.createElement('div'); w.className='confetti';
   const cols=['#f2b53c','#67c3b1','#e0533f','#ffd479','#f8f1e4'];
@@ -1733,6 +1842,7 @@ function burst(){
 }
 
 function showRoundSheet(){
+  __sheetLocked=true;
   setTimeout(()=>arText($('sheetWrap')),0);
   const r=G.roundInfo; if(!r) return;
   const won=r.winTeam===0;
@@ -1754,6 +1864,10 @@ function showRoundSheet(){
   body+='<div class="row"><span>الهدف</span><b>'+ar(G.target)+'</b></div>';
   if(tie) body+='<div class="row"><span>التعادل</span><b>مفيش نقاط · بنكمل</b></div>';
   body+='<div class="hands">'+hands+'</div>';
+  if(G.suggestLeft&&!G.suggestShown){
+    G.suggestShown=true;
+    body+='<div class="row"><span>بتبص من الشمال؟</span><b><button class="btn sec" style="min-height:34px;padding:4px 10px;font-size:12px" onclick="DOMINO_UI.setHand(\'left\')">حوّل وضع اليد للشمال</button></b></div>';
+  }
   body+='<button class="btn" onclick="DOMINO_UI.nextRound()">الجولة الجاية</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.share()">شارك النتيجة</button>';
   openSheet(body,{confetti:won});
@@ -1762,6 +1876,7 @@ function showRoundSheet(){
 }
 
 function showMatchSheet(){
+  __sheetLocked=true;
   setTimeout(()=>arText($('sheetWrap')),0);
   const won=G.matchWinner===0;
   let body='<h2>'+(won?'كسبت الماتش':'خسرت الماتش')+'</h2>';
@@ -1896,6 +2011,13 @@ async function share(){
 function sigOf(o){ return o.format+'|'+o.mode+'|'+o.target+'|'+o.diff; }
 function savedSig(){ const s=D.LS.get('save',null); return s?sigOf(s):null; }
 
+function applyHand(){
+  const app=document.querySelector('.app');
+  if(app) app.classList.toggle('lefty',S.handed==='left');
+  const b=$('btnHand');
+  if(b) b.textContent='وضع اليد · '+(S.handed==='left'?'شمال':'يمين');
+}
+function setHand(h){ S.handed=(h==='left'?'left':'right'); D.saveSettings(); applyHand(); }
 function paintMenu(){
   const d=D.division();
   $('rankIcon').innerHTML=icon('rank');
@@ -1924,7 +2046,7 @@ function startMatch(fresh,forceResume){
   document.querySelector('.app').classList.remove('menu');
   window.scrollTo(0,0);
   const same=D.hasSave()&&savedSig()===sigOf(S);
-  if(forceResume&&D.hasSave()){
+  if(forceResume&&D.hasSave()&&!G.running){   // a live match IS the save; never restore over it
     // continue the saved match on its own terms: adopt its settings, then restore it
     const s=D.LS.get('save',null);
     if(s){
@@ -1937,6 +2059,7 @@ function startMatch(fresh,forceResume){
   else if(fresh||!same){ D.clearSave(); D.newMatch(); }
   else if(!G.running){ D.restore(); }
   $('menu').hidden=true; $('table').hidden=false;
+  D.tileAudit('startMatch');
   render();
   if(G.phase==='round'&&G.roundInfo){ showRoundSheet(); return; }
   if(G.phase==='over'){ showMatchSheet(); return; }
@@ -1953,6 +2076,7 @@ function home(){
 
 /* ---------- tests ---------- */
 /* ---- wiring: the core paints through these ---- */
+window.__tile=(id)=>{ try{ onTile(id); }catch(e){} };
 window.__render=render;
 window.__roundSheet=function(){ render(); showRoundSheet(); };
 window.__matchSheet=function(){ render(); showMatchSheet(); };
@@ -1963,9 +2087,11 @@ window.DOMINO_UI_READY=true;
 
 /* ---------- boot ---------- */
 function boot(){
-  window.DOMINO_UI={nextRound:()=>{closeSheet();D.nextRound();render();},
-    newMatch:()=>{D.clearSave();D.newMatch();closeSheet();$('menu').hidden=true;$('table').hidden=false;render();if(!G.players[G.turn].human)D.queueAI();},
-    share:()=>share(), close:()=>closeSheet(), rules:()=>showRules(), home:()=>home(),
+  window.DOMINO_UI={setHand:(h)=>setHand(h),nextRound:()=>{unlockSheet();closeSheet();D.nextRound();render();},
+    newMatch:()=>{unlockSheet();D.clearSave();D.newMatch();closeSheet();$('menu').hidden=true;$('table').hidden=false;render();if(!G.players[G.turn].human)D.queueAI();},
+    share:()=>share(), close:()=>closeSheet(), rules:()=>showRules(), home:()=>{unlockSheet();home();},
+    toggleHand:()=>{ setHand(S.handed==='left'?'right':'left'); paintMenu(); },
+    handShrink:()=>__handShrink,
     resetStats:()=>{D.LS.del('profile');location.reload();},
     toggleSound:()=>{S.sound=!S.sound;D.saveSettings();render();showGameMenu();}};
 
@@ -1996,7 +2122,7 @@ function boot(){
   // 5) android back: sheets close first, then the table returns to the menu
   window.addEventListener('popstate',()=>{
     if(!$('sheetWrap').hidden){ closeSheet(); try{history.pushState({scr:'table'},'');}catch(e){} return; }
-    if(!$('table').hidden){ home(); try{history.pushState({scr:'menu'},'');}catch(e){} }
+    if(!$('table').hidden){ G.sel=null; G.note=''; renderStatus(); home(); try{history.pushState({scr:'menu'},'');}catch(e){} }
   });
   $('btnHint').addEventListener('click',hint);
   $('btnUndo').addEventListener('click',()=>{ if(!D.undo()){ sfx('nope'); note('مفيش حركة تتراجع'); } });
@@ -2007,6 +2133,7 @@ function boot(){
     D.beginTurn();
   });
   $('btnSort').addEventListener('click',()=>{S.sorted=!S.sorted;S.sorted?D.sortHand(G.players[humanSeat()]):G.players.forEach(p=>p.hand.reverse());render();});
+  if($('btnHand')) $('btnHand').addEventListener('click',()=>{ setHand(S.handed==='left'?'right':'left'); paintMenu(); });
   $('btnRules').addEventListener('click',showRules);
   $('btnStats').addEventListener('click',showStats);
   $('sheetWrap').addEventListener('click',e=>{if(e.target===$('sheetWrap'))closeSheet();});
