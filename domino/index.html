@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="93104c3c">
+<html lang="ar" dir="rtl" data-build="0f43c82e">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -661,7 +661,7 @@ body{
       <button id="btnStats">إحصائياتي</button>
       <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">93104c3c</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">0f43c82e</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -821,7 +821,7 @@ function startRound(){
     starter=G.opener;
     G.note='البداية مع '+G.players[starter].name;
   }
-  G.turn=starter; G.phase='play';
+  G.turn=starter; G.phase='play'; G.drewSeat=-1; G.drewCount=0;
   save();
   beginTurn();
 }
@@ -934,13 +934,6 @@ function applyPlay(seat,mv){
   return true;
 }
 
-function drawTo(p){
-  let n=0;
-  while(!legalMoves(p).length&&G.stock.length){p.hand.push(G.stock.pop());n++;}
-  if(n){sortHand(p); save(); tileAudit('drawTo');}
-  return n;
-}
-
 // The note line has to satisfy two opposite reports: it must not be a stale
 // leftover, and it must not be wiped before a human can read it. The rule that
 // does both: it carries the most recent action, it stays put through the
@@ -1012,10 +1005,15 @@ function beginTurn(){
     // whole stock in a single call, which reads as the opponent helping itself
     // (and as the game freezing, for the human).
     if(G.drawing) return;                       // a beat is already scheduled
+    // the count is per TURN, not per beat: one beat can only draw one tile, but a
+    // turn that keeps drawing used to announce "1" every time and overwrite itself,
+    // so a hand that grew by two read as one. The count resets when the seat changes.
+    if(G.drewSeat!==G.turn){ G.drewSeat=G.turn; G.drewCount=0; }
+    G.drewCount=(G.drewCount||0)+1;
     const took=G.stock.pop();
     p.hand.push(took); sortHand(p); save(); tileAudit('draw');
-    if(p.human) G.note='سحبت '+arN(1)+' من الستوك';
-    else noteFor(p.name+' سحب '+arN(1)+' من الستوك',G.turn);
+    if(p.human) G.note='سحبت '+arN(G.drewCount)+' من الستوك';
+    else noteFor(p.name+' سحب '+arN(G.drewCount)+' من الستوك',G.turn);
     render();
     if(legalMoves(p).length){
       G.phase='play'; G.sel=null; render();
@@ -1188,6 +1186,7 @@ function restoreState(s){
   G.players.forEach((p,i)=>{p.hand=s.players[i].hand.slice();});
   G.chain=s.chain.slice(); G.openL=s.openL; G.openR=s.openR; G.stock=s.stock.slice();
   G.turn=s.turn; G.passes=s.passes; G.boardPts=s.boardPts.slice(); G.scores=s.scores.slice();
+  G.drewSeat=-1; G.drewCount=0;
   G.originIdx=s.originIdx; G.last=s.last; G.note=s.note; G.lastSeat=s.lastSeat;
 }
 function applyLight(seat,mv){
@@ -1321,7 +1320,7 @@ window.DOMINO={W,ALL,T,G,lpDelta:()=>G.lpDelta||0,settings,profile,DIVS,division
   newMatch,startRound,beginTurn,applyPlay,legalMoves,chooseMove,aiAct,evalMove,simEnds,
   audit:()=>{ try{ const mem=G.__audit||[], disk=LS.get('audit',[])||[]; return mem.length?mem.slice():disk.slice(); }catch(e){ return (G.__audit||[]).slice(); } },tileAudit,
   endRound,nextRound,undo,sortHand,pips,teamOf,isDouble,shuffle,save,hasSave,restore,clearSave,
-  saveSettings,saveProfile,LS,onBoard,fitsAny,seenCounts,drawTo,doPass,queueAI};
+  saveSettings,saveProfile,LS,onBoard,fitsAny,seenCounts,doPass,queueAI};
 })();
 /* ===== ui: render, input, sheets, sound, share, tests ===== */
 (function(){
