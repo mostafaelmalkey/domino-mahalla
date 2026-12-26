@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="08d93278">
+<html lang="ar" dir="rtl" data-build="eee405df">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -83,7 +83,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 .felt{position:relative;flex:1;min-height:96px;border-radius:18px;background:radial-gradient(120% 100% at 50% 40%,#155246 0%,#0e3a33 60%,#0a2b26 100%);border:1px solid rgba(255,255,255,.06);box-shadow:inset 0 0 40px rgba(0,0,0,.45);overflow:hidden;display:grid;place-items:center;padding:6px}
 .chain{position:relative;display:block;direction:ltr;overflow:visible;width:0;height:0;flex:none}
-.chain .tile{position:absolute;animation:drop .18s ease-out}
+.chain .tile{position:absolute}
+.chain .tile.new{animation:drop .18s ease-out}
 @keyframes drop{from{transform:translateY(-10px) scale(.9);opacity:.4}to{transform:none;opacity:1}}
 .emptyhint{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#7fa39b;text-align:center;padding:0 30px;pointer-events:none}
 .endbadge{position:absolute;top:7px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:16px;font-weight:800;background:rgba(6,18,20,.82);border:1.5px solid #3d5551;color:#b9cbc7;transition:.15s;z-index:4}
@@ -248,9 +249,9 @@ body{
   box-shadow:0 2px 0 #7a4d10,0 3px 8px rgba(0,0,0,.5);font-weight:900}
 
 /* tiles: cream face, dark pips, gold edge on live ends */
-.tile{background:linear-gradient(180deg,#fdf6e6,#efe3c8) !important;border-radius:6px;
-  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 2px 5px rgba(0,0,0,.45) !important}
-.tile .pip{background:#241a0e !important}
+.tile{background:#f7eed6 !important;border-radius:4px;
+  box-shadow:0 2px 0 #bda173,0 3px 0 rgba(0,0,0,.32) !important}
+.tile .pip{background:#1d1509 !important;box-shadow:none !important}
 .tile.end{box-shadow:0 0 0 2.5px #ffd479,0 0 14px rgba(255,212,121,.75) !important}
 .tile.live{box-shadow:0 0 0 3px #ffd479,0 0 20px rgba(255,212,121,.9) !important}
 .tile .plus{color:#ffd479}
@@ -357,26 +358,25 @@ body{
 .hand .tile:not(.dead):not(.sel){box-shadow:0 0 0 .5cqw #ffd479,0 3px 6px rgba(0,0,0,.45) !important}
 
 /* --- tiles: one shape, three sizes --- */
-.tile{position:relative;display:flex;border-radius:1.6cqw;overflow:hidden;
-  background:linear-gradient(160deg,#fffdf7,#f3e9d2 55%,#e0d2b4) !important;
-  border:1px solid #d6c4a0;
-  box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.22),0 3px 6px rgba(0,0,0,.45)}
+.tile{position:relative;display:flex;border-radius:4px;overflow:hidden;
+  background:#f7eed6 !important;
+  border:1.5px solid #cbb488;
+  box-shadow:0 2px 0 #bda173,0 3px 0 rgba(0,0,0,.32)}
 .tile.v{flex-direction:column}
 .tile.h{flex-direction:row}
 .tile .half{position:relative;flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:20%}
 .tile.v .half+.half{border-top:1px solid rgba(90,70,40,.28)}
 .tile.h .half+.half{border-left:1px solid rgba(90,70,40,.28)}
-.tile .pip{width:64%;height:64%;border-radius:50%;justify-self:center;align-self:center;
-  background:radial-gradient(42% 34% at 42% 34%,#0d0805,#241a0e 70%,#3a2c18);
-  box-shadow:0 0 0 .5px rgba(0,0,0,.35),inset -0.7px -0.7px 0 rgba(255,255,255,.16)}
+.tile .pip{width:62%;height:62%;border-radius:50%;justify-self:center;align-self:center;
+  background:#1d1509;box-shadow:none}
 .tile .cell{width:100%;height:100%}
-.tile.back{background:linear-gradient(150deg,#2f5059,#1a3138 50%,#0f2026) !important;border-color:#0e2026;
-  box-shadow:inset 0 0 0 2px rgba(255,214,138,.28),0 1px 2px rgba(0,0,0,.5)}
+.tile.back{background:#1b3138 !important;border-color:#0e2026;
+  box-shadow:inset 0 0 0 2px rgba(255,214,138,.28),0 2px 0 rgba(0,0,0,.4)}
 
 /* --- chain: fixed 34px tiles, pan instead of shrink --- */
 #felt .chain{position:relative;z-index:4;margin-bottom:4cqw;transition:transform .28s ease;will-change:transform}
-.chain .tile{border-radius:4.1px;box-shadow:0 2px 4px rgba(0,0,0,.4),inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.22)}
-.chain .tile .pip{box-shadow:0 0 0 .4px rgba(0,0,0,.3),inset -.5px -.5px 0 rgba(255,255,255,.14)}
+.chain .tile{border-radius:4px;box-shadow:0 2px 0 #bda173,0 3px 0 rgba(0,0,0,.32)}
+.chain .tile .pip{box-shadow:none}
 .chain .tile.end{box-shadow:0 0 0 3px #ffe9a8,0 0 0 4.5px rgba(255,212,121,.5),0 0 18px rgba(255,212,121,.75),0 2px 4px rgba(0,0,0,.45) !important}
 .chain .tile.end{animation:endGlow 1.8s ease-in-out infinite}
 @keyframes endGlow{0%,100%{box-shadow:0 0 0 3px #ffe9a8,0 0 0 4.5px rgba(255,212,121,.45),0 0 12px rgba(255,212,121,.5),0 2px 4px rgba(0,0,0,.45)}
@@ -525,6 +525,13 @@ body{
 /* handedness: the whole control surface mirrors, it does not just swap ends */
 .app.lefty .undobar{flex-direction:row-reverse}
 .app.lefty .topbar{flex-direction:row-reverse}
+
+/* the turn tile is the only tile that changes direction: it is designed to be
+   found without reading pips - a deeper tone, an accent edge, and a notch on the
+   side the path leaves from (a turn always bridges downward). */
+.chain .tile.turn{background:#ecdcb4 !important;box-shadow:inset 0 0 0 2px rgba(200,138,28,.55),0 2px 0 #bda173,0 3px 0 rgba(0,0,0,.32)}
+.chain .tile.turn::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6px solid #c88a1c}
 </style>
 </head>
 <body class="ds">
@@ -590,7 +597,7 @@ body{
       <button id="btnStats">إحصائياتي</button>
       <button id="btnHand">وضع اليد · يمين</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">08d93278</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">eee405df</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -1500,23 +1507,36 @@ function buildLayout(u,cols,origin){
 
 /* fixed-size snake: tiles never shrink, the felt pans instead */
 function snakeLayout(u,cols){
+  // A domino snake is one continuous path: horizontal runs along a row, and a
+  // perpendicular tile at the end of each run that bridges into the next row.
+  // Every tile is two cells long; the turn tile is the only one that stands
+  // upright. Parallel runs are separated by a gutter so two rows never read as
+  // one block, and the turn tile grows by the same gutter so the path stays
+  // unbroken across it.
   const n=G.chain.length; if(!n) return null;
-  const pl=[]; let row=0,x=0,dir=1,maxX=0;
+  const gut=Math.max(4,Math.round(u*0.28));
+  const pl=[]; let row=0,x=0,dir=1,maxX=0,maxRow=0;
   for(let i=0;i<n;i++){
-    const dbl=G.chain[i].l===G.chain[i].r;
-    const w=dbl?1:2,h=dbl?2:1;
-    if(dir===1){ if(x+w>cols){ row++; dir=-1; x=cols; } }
-    else { if(x-w<0){ row++; dir=1; x=0; } }
-    const px=(dir===1)?x:x-w;
-    pl.push({row,x:px,w,h});
-    if(px+w>maxX) maxX=px+w;
-    x=(dir===1)?x+w:x-w;
+    const fits=dir===1?(x+2<=cols):(x-2>=0);
+    if(fits){
+      const px=dir===1?x:x-2;
+      pl.push({row,x:px,w:2,h:1});
+      if(px+2>maxX) maxX=px+2;
+      x=dir===1?x+2:x-2;
+    } else {
+      const px=dir===1?cols-1:0;
+      pl.push({row,x:px,w:1,h:2});
+      if(px+1>maxX) maxX=px+1;
+      row+=1; dir=-dir;
+      x=dir===1?px+1:px;
+    }
+    if(row>maxRow) maxRow=row;
   }
-  const rowH={},rowD={};
-  for(const q of pl){ rowH[q.row]=Math.max(rowH[q.row]||1,q.h); if(q.h===2) rowD[q.row]=1; }
-  const rowY={}; let H=0;
-  for(let r=0;r<=row;r++){ rowY[r]=H; H+=(rowH[r]||1); }
-  return {u,pl,rowY,rowH,rowD,w:maxX*u,h:H*u,cols,W:maxX,H};
+  const rowY={},rowH={};
+  const step=u+gut;
+  for(let r=0;r<=maxRow;r++){ rowY[r]=r*step/u; rowH[r]=1; }
+  const w=maxX*u, h=(maxRow+1)*step-gut;
+  return {u,pl,rowY,rowH,gut,w:w,h:h,cols,W:maxX,H:maxRow+1};
 }
 
 function computeLayout(availW,availH){
@@ -1577,7 +1597,10 @@ function renderChain(){
   const maxU=Math.max(26,Math.round(appW*0.1));
   let L=null, u=maxU;
   for(let tryU=maxU;tryU>=22&&!L;tryU--){
-    for(let cols=3;cols<=26;cols++){
+    // widest first: a short chain should be one long line, not a zigzag that
+    // happens to fit. Only when the width is not enough does it wrap.
+    const colsMax=Math.max(3,Math.min(26,Math.floor((innerW-8)/tryU)));
+    for(let cols=colsMax;cols>=3;cols--){
       const cand=snakeLayout(tryU,cols);
       if(cand&&cand.w<=innerW-8&&cand.h<=innerH-8){ L=cand; u=tryU; break; }
     }
@@ -1585,17 +1608,24 @@ function renderChain(){
   if(!L){ u=22; L=snakeLayout(22,3); }
   if(!L) return;
   const pp=Math.max(3,Math.round(u*0.17)),pd=Math.max(1.5,u*0.08);
-  const tileTop=p=>L.rowY[p.row]*u+((L.rowD&&L.rowD[p.row])?((L.rowH[p.row]||1)*u-p.h*u)/2:0);
+  const tileTop=p=>L.rowY[p.row]*u;
   let html='';
+  // the chain is rebuilt on every render, so an entrance animation on the class
+  // itself re-fires for every tile every time and the whole board sits at 40%
+  // opacity over the felt (which reads as mint, not cream). Only a tile that is
+  // new to the chain animates.
+  const __prev=(window.__prevChainIds||[]);
   G.chain.forEach((c,i)=>{
     const p=L.pl[i],vert=(p.h===2);
     const left=p.x*u,top=tileTop(p);
+    const th=(p.h===2)?(2*u+(L.gut||0)):u;
     const isEnd=(i===0||i===G.chain.length-1);
     const liveEnd=isEnd&&G.sel&&((i===0&&G.sel.sides.indexOf('L')>=0)||(i===G.chain.length-1&&G.sel.sides.indexOf('R')>=0));
-    const cls='tile '+(vert?'v':'h')+(isEnd?' end':'')+(liveEnd?' live':'');
-    html+='<div class="'+cls+'" data-i="'+i+'" style="left:'+left+'px;top:'+top+'px;width:'+(p.w*u)+'px;height:'+(p.h*u)+'px;--pp:'+pp+'px;--pd:'+pd+'px">'+halfHTML(c.l)+halfHTML(c.r)+(liveEnd?'<span class="plus">+</span>':'')+'</div>';
+    const cls='tile '+(vert?'v':'h')+(vert?' turn':'')+(isEnd?' end':'')+(liveEnd?' live':'')+(__prev.indexOf(c.id)<0?' new':'');
+    html+='<div class="'+cls+'" data-i="'+i+'" style="left:'+left+'px;top:'+top+'px;width:'+(p.w*u)+'px;height:'+th+'px;--pp:'+pp+'px;--pd:'+pd+'px">'+halfHTML(c.l)+halfHTML(c.r)+(liveEnd?'<span class="plus">+</span>':'')+'</div>';
   });
   box.innerHTML=html;
+  window.__prevChainIds=G.chain.map(c=>c.id);
   // pan so the end that was just played on stays in view
   const nTiles=G.chain.length;
   let zoom=nTiles>=20?1:(nTiles<=10?1.5:1.5-((nTiles-10)/10)*0.5);
