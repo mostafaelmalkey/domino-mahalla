@@ -580,7 +580,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .bonus-hd{display:flex;flex-direction:column;gap:2px;padding-bottom:8px;border-bottom:1px solid #1a4a5e}
 .bonus-hd b{font-size:.95rem;color:#4FE0C0}
 .bonus-hd span{font-size:.62rem;color:#8fb8c8}
-.pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0}
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 0}
 .pk{
   position:relative;aspect-ratio:1/1;border-radius:12px;
   background:linear-gradient(180deg,#0d4a68,#08303f);border:1px solid #1d7a9c;
@@ -588,8 +588,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   box-shadow:0 3px 0 #04121b;
 }
 .pk:active{transform:translateY(2px);box-shadow:none}
-.pk-fish{width:70%;height:auto}
-.pk-v{font-size:.62rem;font-weight:800;color:#FFD35C;min-height:1em}
+.pk-fish{width:64%;height:auto}
+.pk-v{font-size:.58rem;font-weight:800;color:#FFD35C;min-height:1em}
 .pk.got{background:#0f5a3a;border-color:#4FE0C0}
 .pk.boot{background:#3a2a12;border-color:#8a6a3a}
 .pk-foot{display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:#8fb8c8;padding-top:6px}
@@ -2492,7 +2492,7 @@ const Bonus = {
         '</svg>' +
         '<span class="pk-v"></span></button>';
     }
-    html += '</div><div class="pk-foot"><span>مجموعك <b id="pk-total">٠</b></span>' +
+    html += '</div><div class="pk-foot"><span>مجموعك <b id="pk-total">صفر</b></span>' +
             '<span>فاضل <b id="pk-left">' + ar(this.pickLeft) + '</b> اختيار</span></div>';
     box.innerHTML = html;
     byId('bonus-sheet').classList.remove('hidden');
@@ -2577,7 +2577,7 @@ const Bonus = {
           '<path d="M120 4 L132 26 L108 26 Z" fill="#FFD35C" stroke="#7a5410" stroke-width="2"/>' +
         '</svg>' +
         '<button class="wh-btn" id="wh-spin">لف العجلة</button>' +
-        '<div class="wh-tot">مجموعك <b id="wh-total">٠</b></div>' +
+        '<div class="wh-tot">مجموعك <b id="wh-total">صفر</b></div>' +
       '</div>';
     byId('bonus-sheet').classList.remove('hidden');
     byId('bonus-sheet').classList.remove('pick-mode');
