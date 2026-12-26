@@ -371,8 +371,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* في الصالة التوست في نص الشاشة، وفي الماكينات تحت الهيدر */
-body.hall-view .toast{top:50%;transform:translate(-50%,-40%)}
-body.hall-view .toast.show{transform:translate(-50%,-50%)}
+/* التوست دايمًا تحت الهيدر على كل الشاشات */
+@keyframes barShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bonus-bar.shake{animation:barShake .28s ease-in-out 2}
+@keyframes barFlash{0%{box-shadow:0 0 0 0 rgba(232,184,75,.7)}100%{box-shadow:0 0 0 14px rgba(232,184,75,0)}}
+.bonus-bar.flash{animation:barFlash .7s ease-out}
+@keyframes chipBump{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+.w-chip.bump{animation:chipBump .5s ease-out}
 .wl s{text-decoration:none;color:#8a7ab0;font-size:.56rem}
 .wl u.ln{
   text-decoration:none;font-weight:800;color:#160e24;background:#cfc2e2;
@@ -2315,7 +2320,12 @@ const App = {
     this.jp.mega += 3 * sec;
     this.jp.mini += 1 * sec;
     this.jp.fast += 0.4 * sec;
-    if(this.screen === 'hall'){ this.renderJackpots(); this.renderBonusBar(); }
+    this.renderBonusBar();
+    if(this.screen === 'hall'){
+      this.renderJackpots();
+      byId('w-coins').textContent = arNum(Save.d.coins);
+      byId('w-gems').textContent = arNum(Save.d.gems);
+    }
     if(this.vipLeft > 0){
       this.vipLeft -= sec;
       const h = Math.floor(this.vipLeft/3600), m = Math.floor((this.vipLeft%3600)/60), s = this.vipLeft%60;
@@ -2367,17 +2377,29 @@ const App = {
 
   claimBonus: function(){
     const st = this.bonusState();
-    if(st.mode === 'wait'){ this.toast('البونص لسه مش جاهز'); return; }
+    const bar = byId('bonus-bar');
+    const chip = byId('w-coins');
+    if(st.mode === 'wait'){
+      bar.classList.remove('shake');
+      void bar.offsetWidth;
+      bar.classList.add('shake');
+      return;
+    }
     if(st.mode === 'rescue'){
       Save.addCoins(BONUS.rescue);
-      this.toast('خد ' + arNum(BONUS.rescue) + ' كوين');
+      Sfx.coin();
     } else {
       Save.addCoins(BONUS.amount);
       Save.d.lastBonus = Date.now();
       Save.flush();
-      this.toast('تم · ' + arNum(BONUS.amount) + ' كوين');
       Sfx.special();
     }
+    chip.classList.remove('bump');
+    void chip.offsetWidth;
+    chip.classList.add('bump');
+    bar.classList.remove('flash');
+    void bar.offsetWidth;
+    bar.classList.add('flash');
     this.refresh();
   },
 
@@ -2396,8 +2418,8 @@ const App = {
   showStats: function(){
     const lvl = Save.d.level || 1;
     this.showInfo('الكؤوس والإحصائيات', 'كل حاجة جوه اللعبة', 
-      '<div class="stat"><span>اللفات</span><b>' + arNum(Save.d.spins || 0) + '</b></div>' +
-      '<div class="stat"><span>أعلى فوز</span><b>' + arNum(Save.d.best || 0) + '</b></div>' +
+      '<div class="stat"><span>اللفات</span><b>' + (Save.d.spins ? arNum(Save.d.spins) : 'صفر') + '</b></div>' +
+      '<div class="stat"><span>أعلى فوز</span><b>' + (Save.d.best ? arNum(Save.d.best) : 'صفر') + '</b></div>' +
       '<div class="stat"><span>الرصيد</span><b>' + arNum(Save.d.coins) + '</b></div>' +
       '<div class="stat"><span>اللفل</span><b>' + ar(lvl) + '</b></div>' +
       '<div class="stat-note">الكوينز دي جوه اللعبة بس — مفيش كاش أوت ولا فلوس حقيقية.</div>');
