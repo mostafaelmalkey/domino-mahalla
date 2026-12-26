@@ -115,37 +115,39 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .info__r i{width:15px;height:15px;flex:0 0 15px;border-radius:5px;display:grid;place-items:center;margin-top:1px;
   background:var(--grad-gold);color:var(--ink-700);font-size:8.5px;font-weight:900;font-style:normal}
 /* ================= game ================= */
-.game{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 var(--gutter) calc(7px + env(safe-area-inset-bottom));gap:6px}
-.game__spacer{flex:1;min-height:0}
-.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:0 0 auto}
-.seat{position:relative;display:flex;align-items:center;gap:5px;padding:4px 5px;border-radius:var(--r-sm);min-width:0;
-  background:linear-gradient(180deg,rgba(20,11,50,.8),rgba(10,5,28,.9));border:1px solid rgba(255,214,138,.18);
+.game{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 var(--gutter) calc(6px + env(safe-area-inset-bottom));gap:6px;justify-content:space-between}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:0 0 auto}
+.seat{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:5px 6px;border-radius:var(--r-sm);min-width:0;
+  text-align:center;
+  background:linear-gradient(180deg,rgba(26,15,63,.92),rgba(10,5,28,.94));border:1px solid rgba(255,214,138,.22);
   box-shadow:var(--bevel-deep)}
-.seat__dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
-.seat__n{font-size:9px;font-weight:800;color:rgba(248,241,228,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.seat__p{font-size:9.5px;font-weight:900;color:var(--gold-200);margin-inline-start:auto;flex:0 0 auto}
-.seat.is-turn{border-color:var(--gold-500);box-shadow:var(--ring-gold),0 0 12px rgba(255,190,70,.3),var(--bevel-deep)}
-.seat.is-turn::after{content:"";position:absolute;inset-inline-start:-1px;inset-block:-1px;width:3px;border-radius:var(--r-sm) 0 0 var(--r-sm)}
-/* the board: gold frame, deep purple surface */
+.seat__r{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+.seat__dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
+.seat__n{font-size:9.5px;font-weight:800;color:rgba(248,241,228,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;line-height:1.3}
+.seat__p{font-size:10.5px;font-weight:900;color:var(--gold-200);line-height:1.2}
+.seat.is-turn{border-color:var(--gold-500);background:linear-gradient(180deg,rgba(242,181,60,.16),rgba(34,19,79,.92));box-shadow:var(--ring-gold),0 0 12px rgba(255,190,70,.3),var(--bevel-deep)}
+.seat.is-turn::after{content:"";position:absolute;inset-inline-start:-1px;inset-block:-1px;width:3px;border-radius:var(--r-sm) 0 0 var(--r-sm);background:var(--gold-500)}
+/* the board: gold frame, near-black violet surface */
 .frame{position:relative;flex:0 0 auto;align-self:center;border-radius:var(--r-xl);padding:7px;
   background:linear-gradient(180deg,#4c37a3,#2a1a6e 55%,#22134f);
   border:2px solid var(--gold-800);box-shadow:var(--ring-gold),inset 0 6px 18px rgba(0,0,0,.5),var(--sh-3);
-  width:100%;max-width:min(100%,calc(100dvh - 218px))}
+  width:100%;max-width:100%}
 .board{position:relative;width:100%;aspect-ratio:1/1;border-radius:var(--r-lg);overflow:hidden;
-  background:#1a0f3f;box-shadow:inset 0 0 0 1px rgba(255,214,138,.25),inset 0 0 34px rgba(0,0,0,.6);
-  display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr)}
+  background:#150c33;box-shadow:inset 0 0 0 1px rgba(255,214,138,.25),inset 0 0 34px rgba(0,0,0,.6);
+  display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);
+  direction:ltr}
 .c{position:relative}
-.c--track{background:linear-gradient(180deg,#2c1d63,#22134f);box-shadow:inset 0 0 0 .5px rgba(255,214,138,.16)}
-.c--track::before{content:"";position:absolute;inset:1px;border-radius:3px;border:1px solid rgba(255,214,138,.14)}
-.c--start{background:linear-gradient(180deg,#3a2a8a,#2a1a6e)}
-.c--safe::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(circle at 50% 50%,rgba(255,214,138,.5) 0 18%,transparent 19%),
-  conic-gradient(from 0deg at 50% 50%,rgba(255,214,138,.28) 0 12%,transparent 12% 25%,rgba(255,214,138,.28) 25% 37%,transparent 37% 50%,rgba(255,214,138,.28) 50% 62%,transparent 62% 75%,rgba(255,214,138,.28) 75% 87%,transparent 87% 100%);
-  opacity:.75}
-.c--home{box-shadow:inset 0 0 0 1px rgba(255,214,138,.22)}
-.c--center{background:
-  conic-gradient(from 45deg at 50% 50%,#2fa88f 0 25%,#5b7be8 25% 50%,#f2b53c 50% 75%,#e0533f 75% 100%);
-  opacity:.9}
+/* the walking path: lifted well clear of the board, hairline per cell */
+.c--track{background:linear-gradient(180deg,#5b45b8 0%,#46319c 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.c--start{background:linear-gradient(180deg,#7a68d4,#5b45b8)}
+.c--home{box-shadow:inset 0 0 0 1px rgba(255,214,138,.35)}
+.c--home .hv{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.c--home .hv svg{width:52%;height:52%;display:block}
+.star{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.star svg{width:16px;height:16px;display:block;opacity:.85;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.c--center{background:#0d0722;box-shadow:inset 0 0 0 2px rgba(255,214,138,.9),inset 0 0 16px rgba(0,0,0,.65);border-radius:6px;overflow:hidden}
+.c--center svg{display:block;width:100%;height:100%}
 .yard{position:relative;border-radius:10px;margin:1px;box-shadow:inset 0 0 0 2px rgba(255,214,138,.3),inset 0 0 18px rgba(0,0,0,.5)}
 /* ---------- tokens ---------- */
 .tokens{position:absolute;inset:0;pointer-events:none}
@@ -168,54 +170,72 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
 .tok--home{opacity:1}
 /* ---------- dice: it lives in the middle of the board ---------- */
 .dice-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:clamp(52px,15.5cqw,64px);height:clamp(52px,15.5cqw,64px);z-index:8;border-radius:16px}
-.dice{width:100%;height:100%;border-radius:14px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;
-  padding:13%;gap:6%;
+  width:clamp(42px,12.6cqw,52px);height:clamp(42px,12.6cqw,52px);z-index:8;border-radius:13px}
+/* the gold diamond mount under the die: the centre gem of the board */
+.dice-wrap::before{content:"";position:absolute;left:50%;top:50%;width:88%;height:88%;transform:translate(-50%,-50%) rotate(45deg);
+  border-radius:4px;background:linear-gradient(160deg,#fff6da,#f2b53c 48%,#c88a1c 100%);
+  box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(138,90,16,.8)}
+.dice{position:relative;width:100%;height:100%;border-radius:12px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;
+  padding:14%;gap:6%;
   background:linear-gradient(160deg,#fff6da,#ffd479 55%,#e0a02a);border:2px solid var(--gold-900);
-  box-shadow:var(--bevel-gold),0 4px 0 var(--gold-900),0 8px 18px rgba(0,0,0,.55)}
+  box-shadow:var(--bevel-gold),0 3px 0 var(--gold-900),0 6px 14px rgba(0,0,0,.6)}
+.dice::after{content:"";position:absolute;inset:-10px;border-radius:18px}
 .dice:active{transform:translateY(2px);box-shadow:var(--bevel-top),0 1px 0 var(--gold-900)}
 .dice i{border-radius:50%;background:#3a2606;box-shadow:inset 0 1px 1px rgba(255,255,255,.3);opacity:0;transition:opacity .12s}
 .dice i.on{opacity:1}
 .dice.is-rolling{animation:roll .42s linear}
-.dice.is-empty::after{content:"؟";position:absolute;inset:0;display:grid;place-items:center;font-size:calc(clamp(52px,15.5cqw,64px)*.42);font-weight:900;color:#3a2606;opacity:.55}
+/* resting faces: "ارمي" when it is your turn, the rolled value otherwise */
+.dice__rest{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;overflow:hidden}
+.dice__rest svg{width:40%;height:40%;display:block;flex:0 0 auto}
+.dice__rest b{font-size:clamp(8px,2.4cqw,9.5px);font-weight:900;line-height:1;color:#3a2606;letter-spacing:0;white-space:nowrap}
+.dice.is-rest{background:linear-gradient(160deg,#fffbe8,#ffe08a 52%,#f2b53c)}
+.dice.is-rest i{opacity:0}
+.dice.is-rest .dice__rest{display:flex}
+.dice.is-rest::before{content:"";position:absolute;inset:-4px;border-radius:16px;border:2px solid rgba(255,236,170,.95);
+  animation:beacon 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes beacon{0%,100%{opacity:.18;transform:scale(1)}50%{opacity:.62;transform:scale(1.045)}}
+.dice.is-empty::after{content:"؟";position:absolute;inset:0;display:grid;place-items:center;font-size:calc(clamp(42px,12.6cqw,52px)*.44);font-weight:900;color:#3a2606;opacity:.55}
 @keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(190deg) scale(.86)}100%{transform:rotate(360deg) scale(1)}}
-.dice-idle{opacity:.82;filter:saturate(.85) brightness(.92)}
+.dice-idle{opacity:.86;filter:saturate(.8) brightness(.9)}
 
-/* ---------- status + moves ---------- */
-.status{display:flex;align-items:center;gap:7px;min-height:34px;padding:5px 10px;border-radius:var(--r-pill);
-  background:linear-gradient(180deg,rgba(76,55,163,.5),rgba(20,11,50,.75));border:1px solid rgba(255,214,138,.3);
+/* ---------- status + moves + the table tray ---------- */
+.status{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px;border-radius:var(--r-pill);
+  background:linear-gradient(180deg,rgba(76,55,163,.5),rgba(20,11,50,.78));border:1px solid rgba(255,214,138,.3);
   box-shadow:var(--bevel-deep);flex:0 0 auto}
-.status__dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
-.status__t{font-size:11.5px;font-weight:800;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status__dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.status__t{font-size:12px;font-weight:800;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .status__t b{color:var(--gold-200)}
-.moves{display:grid;gap:5px;flex:0 0 auto}
+/* the tray fills whatever height the board leaves: moves while you choose, table card otherwise */
+.tray{flex:0 0 auto;display:flex;flex-direction:column}
+.moves{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(50px,70px);gap:6px;align-content:start;justify-items:stretch;flex:0 0 auto}
 .moves[hidden]{display:none}
-.move{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:var(--r-md);text-align:start;
-  background:linear-gradient(180deg,rgba(255,246,218,.14),rgba(34,19,79,.75));border:1px solid var(--gold-600);
+.move{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:var(--r-md);text-align:start;min-width:0;
+  background:linear-gradient(180deg,rgba(255,246,218,.14),rgba(34,19,79,.78));border:1px solid var(--gold-600);
   box-shadow:var(--bevel-top),0 2px 8px rgba(0,0,0,.35)}
-.move:active{transform:translateY(2px);background:linear-gradient(180deg,rgba(255,246,218,.24),rgba(34,19,79,.8))}
-.move__tok{width:26px;height:26px;flex:0 0 26px;border-radius:50%;position:relative;
+.move:active{transform:translateY(2px);background:linear-gradient(180deg,rgba(255,246,218,.24),rgba(34,19,79,.85))}
+.move__tok{width:24px;height:24px;flex:0 0 24px;border-radius:50%;position:relative;
   background:radial-gradient(circle at 34% 26%,#fff,var(--mc) 52%,var(--md) 100%);box-shadow:inset 0 -1px 2px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.4)}
 .move__b{flex:1;min-width:0}
-.move__t{font-size:12.5px;font-weight:900;line-height:1.2}
-.move__s{font-size:10px;font-weight:700;color:rgba(248,241,228,.62);line-height:1.2;margin-top:1px}
-.move__go{font-size:11px;font-weight:900;color:var(--gold-300);flex:0 0 auto}
+.move__t{display:block;font-size:11.5px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.move__s{display:block;font-size:9.5px;font-weight:700;color:rgba(248,241,228,.66);line-height:1.25;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.move__go{display:none}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;padding-top:1px}
-.foot .btn-icon{width:48px;height:48px;flex:0 0 48px}
+.foot .btn-icon{width:44px;height:44px;flex:0 0 44px}
 .foot__l{font-size:9.5px;font-weight:700;color:rgba(248,241,228,.45);line-height:1.3}
-/* ---------- the table card: only on tall screens ---------- */
-.table-card{display:none;flex-direction:column;gap:4px;padding:7px 8px;border-radius:var(--r-md);
+/* the table card: fills the tray, rows share its height */
+.table-card{display:flex;flex-direction:column;gap:3px;padding:8px 9px;border-radius:var(--r-md);flex:0 0 auto;
   background:linear-gradient(180deg,rgba(76,55,163,.34),rgba(34,19,79,.55));
   border:1px solid rgba(255,214,138,.2);box-shadow:var(--bevel-deep)}
-@media (min-height:700px){.table-card{display:flex;flex:1;min-height:0;justify-content:space-evenly}}
-.table-card__t{font-size:10px;font-weight:900;color:rgba(255,214,138,.8);padding:0 2px}
-.trow{display:flex;align-items:center;gap:7px;min-height:22px}
-.trow__dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
-.trow__n{font-size:10.5px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-card[hidden]{display:none}
+.table-card__t{font-size:10px;font-weight:900;color:rgba(255,214,138,.8);padding:0 2px;flex:0 0 auto}
+#table-rows{display:flex;flex-direction:column;gap:2px}
+.trow{display:flex;align-items:center;gap:8px;min-height:24px}
+.trow__dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.trow__n{font-size:11px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .trow__pips{display:flex;gap:3px;flex:0 0 auto}
 .trow__pips i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,214,138,.45);display:block}
 .trow__pips i.on{background:var(--gold-400);border-color:var(--gold-900);box-shadow:0 0 5px rgba(255,196,60,.6)}
-.trow__c{font-size:9px;font-weight:800;color:rgba(248,241,228,.5);flex:0 0 auto;min-width:34px;text-align:end}
+.trow__c{font-size:9.5px;font-weight:800;color:rgba(248,241,228,.55);flex:0 0 auto;min-width:36px;text-align:end}
 /* ---------- sheets ---------- */
 .scrim{position:absolute;inset:0;background:rgba(6,3,18,.72);z-index:40;display:flex;align-items:flex-end;
   backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:fade .16s}
@@ -251,13 +271,27 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
   background:linear-gradient(180deg,rgba(242,181,60,.2),rgba(138,90,16,.16));border:1px solid var(--gold-700);
   font-size:12.5px;font-weight:900;color:var(--gold-100)}
 .res-note{font-size:9.5px;font-weight:700;color:rgba(248,241,228,.42);text-align:center;line-height:1.5}
+@media (min-height:760px){
+  .table-card{padding:10px 11px;gap:4px}
+  .trow{min-height:30px}
+  .trow__n{font-size:11.5px}
+  .seat{min-height:40px;padding:7px 6px}
+}
 @media (max-height:700px){
-  .game{gap:5px}.seat{padding:3px 4px}.status{min-height:30px}
-  .foot{display:none}                      /* level is in the header, rules are in the menu */
-  /* four choices in two columns so the board keeps its size on a short phone */
-  .moves{grid-template-columns:1fr 1fr;gap:5px}
-  .move{min-height:48px;padding:4px 8px;gap:6px}
-  .move__s,.move__go{display:none}
+  .game{gap:5px}
+  .foot{display:none}
+}
+@media (max-height:620px){
+  .moves{grid-auto-rows:minmax(46px,56px)}
+  .table-card{padding:6px 8px;gap:2px}
+  .table-card__t{font-size:9px}
+  .trow{min-height:18px;gap:6px}
+  .trow__n{font-size:10px}.trow__c{font-size:9px;min-width:30px}
+  .trow__pips i{width:8px;height:8px}
+  .seat{padding:5px 6px;min-height:28px}
+  .seat__n{font-size:9px}.seat__p{font-size:10px}
+  .status{min-height:32px}.status__t{font-size:11.5px}
+  .foot{display:none}
 }
 @media (max-height:660px){
   .hero{padding:8px 10px}.hero__art{width:50px;height:50px;flex-basis:50px}
@@ -265,7 +299,6 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
   .level{min-height:52px;padding:6px 9px}.level__ico{width:32px;height:32px;flex-basis:32px}
   .level__t{font-size:12px}.level__d{font-size:9.5px}
   .btn-gold{height:48px;font-size:15px}
-  .status{min-height:30px}.status__t{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -344,21 +377,24 @@ bdi,.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
   </header>
 
   <div class="game">
-    <div class="seats" id="seats"></div>
-
     <div class="frame">
       <div class="board" id="board">
         <div class="tokens" id="tokens"></div>
         <div class="dice-wrap">
-          <button class="dice" id="dice" aria-label="ارمي الزهر"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+          <button class="dice" id="dice" aria-label="ارمي الزهر"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="dice__rest" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.6" fill="none" stroke="#3a2606" stroke-width="2.1"/><circle cx="8.4" cy="8.4" r="1.45" fill="#3a2606"/><circle cx="15.6" cy="8.4" r="1.45" fill="#3a2606"/><circle cx="12" cy="12" r="1.45" fill="#3a2606"/><circle cx="8.4" cy="15.6" r="1.45" fill="#3a2606"/><circle cx="15.6" cy="15.6" r="1.45" fill="#3a2606"/></svg><b>ارمي</b></span></button>
         </div>
       </div>
     </div>
 
     <div class="status"><span class="status__dot" id="st-dot"></span><span class="status__t" id="status">دورك</span></div>
-    <div class="moves" id="moves" hidden></div>
-    <div class="table-card" id="table-card"><div class="table-card__t">الطاولة</div><div id="table-rows"></div></div>
-    <div class="game__spacer"></div>
+
+    <div class="seats" id="seats"></div>
+
+    <div class="tray">
+      <div class="moves" id="moves" hidden></div>
+      <div class="table-card" id="table-card"><div class="table-card__t">الطاولة</div><div id="table-rows"></div></div>
+    </div>
+
     <div class="foot">
       <span class="foot__l" id="foot-l">مستوى: عادي</span>
       <button class="btn-icon" id="btn-rules" aria-label="القواعد">
@@ -672,6 +708,16 @@ function cellDiv(x, y, cls, extra) {
   if (extra) d.setAttribute("data-role", extra);
   return d;
 }
+/* colour helpers for the board */
+function hexA(h, a) { var n = parseInt(h.slice(1), 16); return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")"; }
+var STAR = (function () {
+  var p = [], o = 11.2, q = 4.9;
+  for (var k = 0; k < 16; k++) {
+    var r = k % 2 ? q : o, a = -Math.PI / 2 + k * Math.PI / 8;
+    p.push((12 + r * Math.cos(a)).toFixed(2) + "," + (12 + r * Math.sin(a)).toFixed(2));
+  }
+  return '<span class="star"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="' + p.join(" ") + '" fill="#ffd479" stroke="#8a5a10" stroke-width=".8"/></svg></span>';
+})();
 function buildBoard() {
   var i, j, k, frag = document.createDocumentFragment();
   /* the four yards */
@@ -680,8 +726,8 @@ function buildBoard() {
     var yard = document.createElement("div");
     yard.className = "yard";
     yard.style.gridColumn = yx + " / span 6"; yard.style.gridRow = yy + " / span 6";
-    yard.style.background = "radial-gradient(circle at 50% 40%," + COL[i] + "33," + COL[i] + "14 60%," + COL[i] + "08)";
-    yard.style.border = "2px solid " + COL[i] + "66";
+    yard.style.background = "radial-gradient(circle at 50% 40%," + COL[i] + "38," + COL[i] + "16 60%," + COL[i] + "08)";
+    yard.style.border = "2px solid " + COL[i] + "77";
     yard.setAttribute("data-yard", i);
     frag.appendChild(yard);
   }
@@ -694,22 +740,36 @@ function buildBoard() {
     if (role === "track") {
       var cls = "c--track";
       var abs = E.TRACK.findIndex(function (t) { return t[0] === x && t[1] === y; });
-      if (E.SAFE[abs]) cls += " c--safe";
-      if (E.START.indexOf(abs) >= 0) cls += " c--start";
-      frag.appendChild(cellDiv(x, y, cls, "track"));
+      var startSeat = E.START.indexOf(abs);
+      if (startSeat >= 0) {
+        cls += " c--start";
+      }
+      var tc = cellDiv(x, y, cls, "track");
+      if (startSeat >= 0) tc.style.background = "linear-gradient(180deg," + COL[startSeat] + "cc," + COL[startSeat] + "99)";
+      if (E.SAFE[abs]) tc.insertAdjacentHTML("beforeend", STAR);
+      frag.appendChild(tc);
     } else {
       var seat = +role.slice(4);
       var d2 = cellDiv(x, y, "c--home", "home");
-      d2.style.background = "linear-gradient(180deg," + COL[seat] + "44," + COL[seat] + "22)";
+      d2.style.background = "linear-gradient(180deg," + hexA(COL[seat], .92) + "," + hexA(COL[seat], .78) + ")";
+      d2.style.boxShadow = "inset 0 0 0 1px rgba(255,214,138,.35)";
+      d2.insertAdjacentHTML("beforeend", '<span class="hv" style="transform:rotate(' + (seat === 0 ? 0 : seat === 1 ? 90 : seat === 2 ? 180 : 270) + 'deg)">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="rgba(20,10,40,.42)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
       frag.appendChild(d2);
     }
   }
-  /* the centre: four wedges, one per seat */
+  /* the centre: four-triangle pinwheel, one per seat, inside the gold ring */
   var ctr = document.createElement("div");
   ctr.className = "c c--center";
   ctr.style.gridColumn = "7 / span 3"; ctr.style.gridRow = "7 / span 3";
-  ctr.style.borderRadius = "8px"; ctr.style.opacity = ".55";
   ctr.setAttribute("data-cell", "center");
+  ctr.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+    '<polygon points="0,0 100,0 50,50" fill="' + COL[1] + '"/>' +
+    '<polygon points="100,0 100,100 50,50" fill="' + COL[2] + '"/>' +
+    '<polygon points="100,100 0,100 50,50" fill="' + COL[3] + '"/>' +
+    '<polygon points="0,100 0,0 50,50" fill="' + COL[0] + '"/>' +
+    '<polygon points="50,42.2 57.8,50 50,57.8 42.2,50" fill="#fff6da" opacity=".9"/>' +
+    '</svg>';
   frag.appendChild(ctr);
   BOARD.insertBefore(frag, TOKENS);
 }
@@ -730,11 +790,11 @@ function num(n) { return '<bdi class="num">' + n + '</bdi>'; }
 
 /* ---------- the dice face ---------- */
 var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-function paintDice(v) {
+function paintDice(v, cls) {
   var on = PIPS[v] || [], kids = DICE.children;
   for (var i = 0; i < 9; i++) kids[i].className = on.indexOf(i) >= 0 ? "on" : "";
+  DICE.className = "dice" + (cls ? " " + cls : "") + (v || cls === "is-rest" ? "" : " is-empty");
   DICE.setAttribute("data-value", v || 0);
-  DICE.classList.toggle("is-empty", !v);
   DICE.setAttribute("aria-label", v ? "الزهر " + v : "ارمي الزهر");
 }
 
@@ -742,13 +802,18 @@ function paintDice(v) {
 function fitBoard() {
   var game = document.querySelector(".game"), frame = document.querySelector(".frame");
   if (!game || !frame) return;
-  var avail = game.clientHeight, fixed = 0;
-  [".seats", ".status", ".moves", ".foot", ".table-card"].forEach(function (sel) {
-    var e = document.querySelector(sel);
-    if (e && !e.hidden && e.offsetParent !== null) fixed += e.getBoundingClientRect().height + 6;
+  var gap = parseFloat(getComputedStyle(game).rowGap) || 6;
+  var parts = [".status", ".seats", ".tray", ".foot"];
+  var chrome = 0, n = 1;                                   /* the frame always shows */
+  parts.forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (el && !el.hidden && el.offsetParent !== null && el.getBoundingClientRect().height > 0) {
+      chrome += el.getBoundingClientRect().height; n++;
+    }
   });
-  var maxW = Math.min(window.innerWidth - 22, Math.max(190, avail - fixed - 8));
-  frame.style.maxWidth = Math.floor(maxW) + "px";
+  var avail = game.clientHeight - 6;                       /* bottom padding */
+  var maxW = Math.min(game.clientWidth - 22, avail - chrome - gap * n);
+  frame.style.maxWidth = Math.max(180, Math.floor(maxW)) + "px";
 }
 window.addEventListener("resize", function () { if (S) fitBoard(); });
 
@@ -764,8 +829,8 @@ function render() {
   for (var i = 0; i < 4; i++) {
     var st = S.seats[i];
     sh += '<div class="seat' + (S.turn === i && !view.over ? " is-turn" : "") + '" data-seat="' + i + '" data-home="' + st.home + '" data-level="' + (i === 0 ? "human" : st.level) + '">' +
-      '<span class="seat__dot" style="background:' + COL[i] + '"></span>' +
-      '<span class="seat__n">' + SHORT[i] + '</span>' +
+      '<span class="seat__r"><span class="seat__dot" style="background:' + COL[i] + '"></span>' +
+      '<span class="seat__n">' + SHORT[i] + '</span></span>' +
       '<span class="seat__p"><bdi dir="ltr">' + num(st.home) + '/4</bdi></span></div>';
   }
   $("seats").innerHTML = sh;
@@ -810,10 +875,9 @@ function render() {
   }
   $("table-rows").innerHTML = tr;
 
-  /* dice */
-  paintDice(S.dice);
+  /* dice: a real resting face — "ارمي" when it is yours to roll, pips when the value is known */
   var myRoll = S.turn === 0 && S.phase === "roll" && !view.over && !view.busy;
-  DICE.className = "dice" + (myRoll ? "" : " dice-idle");
+  paintDice(S.dice, myRoll ? "is-rest" : (S.turn !== 0 || view.over ? "dice-idle" : ""));
   
 
   /* status line */
@@ -829,8 +893,8 @@ function render() {
     var mh = "";
     moves.forEach(function (m, k) {
       var label = m.kind === "enter" ? "يخرج" : (m.kind === "goal" ? "يدخل البيت" : (m.to >= 52 ? "الممر" : "يتحرك"));
-      var sub = m.kind === "enter" ? "محل " + num(S.dice) + " · أول مربع" :
-        ("+" + num(S.dice) + " · خلية " + num(m.to + 1));
+      var sub = m.kind === "enter" ? "بيطلع بـ" + num(S.dice) :
+        ("خلية " + num(m.to + 1));
       if (m.capture.length) sub += " · ياكل " + num(m.capture.length);
       mh += '<button class="move" data-move-idx="' + k + '" data-tok="' + m.tok + '">' +
         '<span class="move__tok" style="--mc:' + COL[0] + ';--md:' + COLD[0] + '"></span>' +
@@ -838,8 +902,8 @@ function render() {
         '<span class="move__s">' + sub + '</span></span>' +
         '<span class="move__go">حرّك</span></button>';
     });
-    mv.innerHTML = mh; mv.hidden = false;
-  } else { mv.innerHTML = ""; mv.hidden = true; }
+    mv.innerHTML = mh; mv.hidden = false; $("table-card").hidden = true;
+  } else { mv.innerHTML = ""; mv.hidden = true; $("table-card").hidden = false; }
 
   DICE.setAttribute("data-turn", S.turn);
   DICE.setAttribute("data-phase", S.phase);
