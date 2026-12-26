@@ -130,6 +130,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .cell:active .card{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
 .art{position:relative;flex:1 1 auto;min-height:0;display:block;overflow:hidden}
 .art-svg{display:block;width:100%;height:100%}
+.art-cv{display:block;width:100%;height:100%}
 .meta{
   flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 4px 7px;
   background:linear-gradient(180deg,rgba(8,5,15,.10) 0%,rgba(8,5,15,.92) 100%);
@@ -2727,206 +2728,6 @@ function symImgOf(sym, machineId){
   return (im && im.complete && im.naturalWidth) ? im : null;
 }
 
-/* ============================================================
-   فن الكروت — كل مشهد مرسوم SVG، مفيش صور
-   ============================================================ */
-const Art = (function(){
-
-  const W = 120, H = 78;
-
-  function wrap(id, defs, body){
-    return '<svg class="art-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<defs>' + defs + '</defs>' + body + '</svg>';
-  }
-
-  function lg(id, stops, x2, y2){
-    let s = '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (x2 || 0) + '" y2="' + (y2 === undefined ? 1 : y2) + '">';
-    for(let i=0;i<stops.length;i++){
-      s += '<stop offset="' + stops[i][0] + '" stop-color="' + stops[i][1] + '"/>';
-    }
-    return s + '</linearGradient>';
-  }
-  function rg(id, stops, cx, cy, r){
-    let s = '<radialGradient id="' + id + '" cx="' + (cx||.5) + '" cy="' + (cy||.5) + '" r="' + (r||.6) + '">';
-    for(let i=0;i<stops.length;i++){
-      s += '<stop offset="' + stops[i][0] + '" stop-color="' + stops[i][1] + '"' +
-        (stops[i][2] !== undefined ? ' stop-opacity="' + stops[i][2] + '"' : '') + '/>';
-    }
-    return s + '</radialGradient>';
-  }
-
-  /* ---------- HADES STRIKE : نار وجحيم ---------- */
-  function hades(k){
-    const bg = 'h-bg-' + k, gl = 'h-gl-' + k, em = 'h-em-' + k;
-    let d = lg(bg, [[0,'#3a0a12'],[.45,'#8c1c12'],[1,'#1a0508']], 0, 1) +
-            rg(gl, [[0,'#ffb347'],[.55,'#e0561f',.55],[1,'#e0561f',0]], .5, .78, .62) +
-            rg(em, [[0,'#ffd9a0',.9],[1,'#ffd9a0',0]], .5, .5, .5);
-    let b = '<rect width="' + W + '" height="' + H + '" fill="url(#' + bg + ')"/>';
-    // هالة النار
-    b += '<ellipse cx="60" cy="70" rx="52" ry="26" fill="url(#' + gl + ')"/>';
-    // ألسنة اللهب
-    b += '<path d="M46 78 C40 66 44 58 50 52 C50 60 54 61 55 55 C58 63 54 68 57 78 Z" fill="#ff7a2a"/>';
-    b += '<path d="M60 78 C52 64 56 54 62 44 C63 55 69 58 68 50 C74 60 70 70 70 78 Z" fill="#ffb347"/>';
-    b += '<path d="M72 78 C68 69 71 63 75 58 C76 64 79 65 80 61 C83 68 80 74 80 78 Z" fill="#ff7a2a"/>';
-    b += '<path d="M60 78 C56 70 58 64 62 58 C64 66 66 72 66 78 Z" fill="#ffe6a8"/>';
-    // شرر
-    b += '<circle cx="40" cy="44" r="2.6" fill="url(#' + em + ')"/>';
-    b += '<circle cx="78" cy="38" r="2" fill="url(#' + em + ')"/>';
-    b += '<circle cx="66" cy="30" r="1.6" fill="url(#' + em + ')"/>';
-    b += '<circle cx="52" cy="36" r="1.4" fill="#ffb347"/>';
-    // أرض مشقوقة
-    b += '<path d="M0 74 L18 71 L34 75 L52 72 L70 76 L88 72 L104 75 L120 72 L120 78 L0 78 Z" fill="#150408"/>';
-    b += '<path d="M34 74 L42 70 L48 74 M70 75 L76 71 L82 75" stroke="#7a2412" stroke-width="1.2" fill="none"/>';
-    return wrap(k, d, b);
-  }
-
-  /* ---------- OLYMPUS : سحاب وصواعق ---------- */
-  function olympus(k){
-    const bg = 'o-bg-' + k, cl = 'o-cl-' + k, sn = 'o-sn-' + k;
-    let d = lg(bg, [[0,'#0c2036'],[.5,'#2d6a9e'],[1,'#0a1726']], 0, 1) +
-            lg(cl, [[0,'#eaf4ff'],[.6,'#b9d4ec'],[1,'#7fa3c4']], 0, 1) +
-            rg(sn, [[0,'#fff3c4'],[.6,'#ffd35c',.75],[1,'#ffd35c',0]], .5, .5, .5);
-    let b = '<rect width="' + W + '" height="' + H + '" fill="url(#' + bg + ')"/>';
-    // شعاع
-    b += '<circle cx="60" cy="30" r="26" fill="url(#' + sn + ')"/>';
-    // سحاب خلفي
-    b += '<g fill="url(#' + cl + ')" opacity=".55">' +
-         '<ellipse cx="26" cy="24" rx="18" ry="8"/><ellipse cx="40" cy="20" rx="12" ry="7"/>' +
-         '<ellipse cx="94" cy="30" rx="20" ry="8"/><ellipse cx="82" cy="26" rx="11" ry="6"/></g>';
-    // صاعقة
-    b += '<path d="M64 12 L52 42 L60 42 L52 68 L72 34 L63 34 L70 12 Z" fill="#ffe08a" stroke="#b8862a" stroke-width="1"/>';
-    // سحاب أمامي
-    b += '<g fill="url(#' + cl + ')">' +
-         '<ellipse cx="30" cy="62" rx="24" ry="11"/><ellipse cx="52" cy="58" rx="16" ry="9"/>' +
-         '<ellipse cx="90" cy="64" rx="26" ry="11"/><ellipse cx="74" cy="59" rx="14" ry="8"/></g>';
-    b += '<path d="M0 70 C16 64 30 70 46 66 C62 62 74 70 90 66 C104 63 112 68 120 66 L120 78 L0 78 Z" fill="#0e2438" opacity=".85"/>';
-    return wrap(k, d, b);
-  }
-
-  /* ---------- SETH : صحراء ورموز مصرية ---------- */
-  function seth(k){
-    const bg = 's-bg-' + k, sn = 's-sn-' + k, dn = 's-dn-' + k;
-    let d = lg(bg, [[0,'#3a1c0c'],[.45,'#a05c1c'],[1,'#2a1408']], 0, 1) +
-            rg(sn, [[0,'#fff0b8'],[.55,'#f0b64a',.85],[1,'#f0b64a',0]], .5, .5, .5) +
-            lg(dn, [[0,'#c08034'],[1,'#7a4a18']], 0, 1);
-    let b = '<rect width="' + W + '" height="' + H + '" fill="url(#' + bg + ')"/>';
-    // شمس
-    b += '<circle cx="60" cy="34" r="30" fill="url(#' + sn + ')"/>';
-    b += '<circle cx="60" cy="34" r="14" fill="#ffd77a"/>';
-    // هرم
-    b += '<path d="M60 16 L92 66 L28 66 Z" fill="#2a1408" opacity=".55"/>';
-    b += '<path d="M60 16 L76 66 L28 66 Z" fill="#5a3410" opacity=".55"/>';
-    // رمال
-    b += '<path d="M0 58 C22 48 38 62 60 56 C82 50 100 62 120 54 L120 78 L0 78 Z" fill="url(#' + dn + ')"/>';
-    b += '<path d="M0 68 C24 62 44 72 66 66 C88 60 104 70 120 66 L120 78 L0 78 Z" fill="#8a5218"/>';
-    // عين حورس مبسطة
-    b += '<g stroke="#2a1408" stroke-width="2.4" fill="none" stroke-linecap="round">' +
-         '<path d="M16 34 C22 27 34 27 40 34 C34 41 22 41 16 34 Z"/>' +
-         '<circle cx="28" cy="34" r="3.4" fill="#2a1408" stroke="none"/>' +
-         '<path d="M22 42 L30 48"/><path d="M36 40 L40 46"/></g>';
-    return wrap(k, d, b);
-  }
-
-  /* ---------- KRATOS RAGE : غضب وأحمر ---------- */
-  function kratos(k){
-    const bg = 'k-bg-' + k, bl = 'k-bl-' + k, rd = 'k-rd-' + k;
-    let d = lg(bg, [[0,'#2a040c'],[.5,'#96101f'],[1,'#120206']], 0, 1) +
-            lg(bl, [[0,'#f2f2f8'],[.5,'#b9bccb'],[1,'#6f7385']], 0, 1) +
-            rg(rd, [[0,'#ff3b3b',.85],[1,'#ff3b3b',0]], .5, .5, .5);
-    let b = '<rect width="' + W + '" height="' + H + '" fill="url(#' + bg + ')"/>';
-    b += '<circle cx="60" cy="42" r="34" fill="url(#' + rd + ')" opacity=".55"/>';
-    // نصلة يمنى
-    b += '<g transform="rotate(28 60 40)">' +
-         '<path d="M58 6 L64 6 L66 56 L61 68 L56 56 Z" fill="url(#' + bl + ')" stroke="#2a040c" stroke-width="1.2"/>' +
-         '<rect x="52" y="56" width="16" height="4" rx="1.6" fill="#8a6420"/>' +
-         '<rect x="58" y="60" width="4" height="10" rx="1.6" fill="#5a3410"/></g>';
-    // نصلة يسرى
-    b += '<g transform="rotate(-30 60 40)">' +
-         '<path d="M58 8 L64 8 L65 54 L61 64 L57 54 Z" fill="url(#' + bl + ')" stroke="#2a040c" stroke-width="1.2" opacity=".9"/>' +
-         '<rect x="52" y="54" width="16" height="4" rx="1.6" fill="#8a6420"/>' +
-         '<rect x="58" y="58" width="4" height="9" rx="1.6" fill="#5a3410"/></g>';
-    // شقوق
-    b += '<path d="M8 72 L20 66 L26 71 M96 70 L106 64 L114 69" stroke="#ff6a4a" stroke-width="1.4" fill="none" opacity=".8"/>';
-    b += '<circle cx="24" cy="22" r="2.2" fill="#ff6a4a" opacity=".85"/>';
-    b += '<circle cx="100" cy="20" r="1.8" fill="#ff6a4a" opacity=".7"/>';
-    return wrap(k, d, b);
-  }
-
-  /* ---------- BIG BASS : سمك ومياه ---------- */
-  function bass(k){
-    const bg = 'b-bg-' + k, wt = 'b-wt-' + k, fi = 'b-fi-' + k;
-    let d = lg(bg, [[0,'#04202c'],[.5,'#0d5a68'],[1,'#04141c']], 0, 1) +
-            lg(wt, [[0,'#1f9aa8',.9],[1,'#0a4a58',.9]], 0, 1) +
-            lg(fi, [[0,'#9fe06a'],[.55,'#4f9e2a'],[1,'#2f6a18']], 0, 1);
-    let b = '<rect width="' + W + '" height="' + H + '" fill="url(#' + bg + ')"/>';
-    // أمواج
-    b += '<path d="M0 26 C18 18 30 34 48 26 C66 18 80 34 98 26 C108 22 114 26 120 24 L120 78 L0 78 Z" fill="url(#' + wt + ')" opacity=".5"/>';
-    // سمكة
-    b += '<g transform="translate(6 4)">' +
-         '<path d="M30 40 C44 24 76 24 90 40 C76 56 44 56 30 40 Z" fill="url(#' + fi + ')" stroke="#1d4210" stroke-width="1.4"/>' +
-         '<path d="M30 40 L12 26 L16 40 L12 54 Z" fill="#4f9e2a" stroke="#1d4210" stroke-width="1.4"/>' +
-         '<path d="M56 26 C60 18 70 18 74 26 Z" fill="#4f9e2a" stroke="#1d4210" stroke-width="1.2"/>' +
-         '<circle cx="80" cy="36" r="3.4" fill="#0a1a0a"/><circle cx="81" cy="35" r="1.1" fill="#dff5c8"/>' +
-         '<path d="M64 40 C68 36 74 36 78 40" stroke="#1d4210" stroke-width="1.4" fill="none"/></g>';
-    // فقاعات
-    b += '<circle cx="18" cy="16" r="3" fill="none" stroke="#9fe8f0" stroke-width="1.2" opacity=".8"/>';
-    b += '<circle cx="28" cy="10" r="1.8" fill="none" stroke="#9fe8f0" stroke-width="1.2" opacity=".7"/>';
-    b += '<circle cx="104" cy="18" r="2.4" fill="none" stroke="#9fe8f0" stroke-width="1.2" opacity=".6"/>';
-    // قاع
-    b += '<path d="M0 68 C20 62 34 72 54 66 C74 60 92 70 120 64 L120 78 L0 78 Z" fill="#0a2a22"/>';
-    return wrap(k, d, b);
-  }
-
-  /* ---------- EGYPT QUEEN : ملكة وذهبيات ---------- */
-  function egypt(k){
-    const bg = 'e-bg-' + k, gd = 'e-gd-' + k, tq = 'e-tq-' + k, nm = 'e-nm-' + k;
-    let d = lg(bg, [[0,'#2a1806'],[.5,'#8a6220'],[1,'#150c04']], 0, 1) +
-            lg(gd, [[0,'#ffe9a8'],[.5,'#e8b84b'],[1,'#a8792a']], 0, 1) +
-            lg(tq, [[0,'#5fe0d0'],[1,'#1f8a86']], 0, 1) +
-            lg(nm, [[0,'#f6d98a'],[.55,'#d8a33c'],[1,'#9a6c1e']], 0, 1);
-    let b = '<rect width="' + W + '" height="' + H + '" fill="url(#' + bg + ')"/>';
-    // أشعة
-    b += '<g opacity=".16" fill="#ffe9a8">';
-    for(let i=0;i<9;i++){
-      const a = -90 + i * 22.5;
-      b += '<rect x="59" y="2" width="2" height="36" transform="rotate(' + a + ' 60 40)"/>';
-    }
-    b += '</g>';
-    // كتف
-    b += '<path d="M32 78 C34 62 44 55 60 55 C76 55 86 62 88 78 Z" fill="url(#' + gd + ')"/>';
-    // غطاء الرأس (نمس) خلف الوش
-    b += '<path d="M47 30 C45 19 50 12 60 12 C70 12 75 19 73 30 L80 62 L66 57 L60 46 L54 57 L40 62 Z" fill="url(#' + nm + ')" stroke="#7a5410" stroke-width="1.2"/>';
-    // خطوط النمس
-    b += '<g stroke="url(#' + tq + ')" stroke-width="2.6" opacity=".95">' +
-         '<path d="M49 33 L44 58"/><path d="M53 31 L49 57"/>' +
-         '<path d="M71 33 L76 58"/><path d="M67 31 L71 57"/></g>';
-    // شريط دهبي على الجبهة
-    b += '<path d="M52 26 C55 23 65 23 68 26 L68 30 C65 27 55 27 52 30 Z" fill="url(#' + gd + ')"/>';
-    // وش
-    b += '<path d="M54 30 C54 24 56 22 60 22 C64 22 66 24 66 30 L66 42 C66 48 63 51 60 51 C57 51 54 48 54 42 Z" fill="#f2d6a8"/>';
-    // عينين صغيرين
-    b += '<ellipse cx="57.4" cy="36" rx="1.4" ry="1.7" fill="#3a2410"/>';
-    b += '<ellipse cx="62.6" cy="36" rx="1.4" ry="1.7" fill="#3a2410"/>';
-    // تاج
-    b += '<path d="M50 22 L53 12 L56.5 17 L60 9 L63.5 17 L67 12 L70 22 Z" fill="url(#' + gd + ')" stroke="#7a5410" stroke-width="1.1"/>';
-    // طوق
-    b += '<path d="M42 62 C50 68 70 68 78 62 L78 70 C70 77 50 77 42 70 Z" fill="url(#' + tq + ')"/>';
-    b += '<path d="M42 62 C50 68 70 68 78 62" stroke="#0f4a48" stroke-width="1.3" fill="none"/>';
-    // عنخ
-    b += '<g stroke="#ffe9a8" stroke-width="2" fill="none" opacity=".8">' +
-         '<circle cx="18" cy="32" r="4.6"/><path d="M18 37 L18 56"/><path d="M11 43 L25 43"/></g>';
-    b += '<g stroke="#ffe9a8" stroke-width="2" fill="none" opacity=".8">' +
-         '<circle cx="102" cy="32" r="4.6"/><path d="M102 37 L102 56"/><path d="M95 43 L109 43"/></g>';
-    return wrap(k, d, b);
-  }
-
-  const MAP = { hades: hades, olympus: olympus, seth: seth, kratos: kratos, bass: bass, egypt: egypt };
-
-  return {
-    of: function(id, k){ const f = MAP[id]; return f ? f(k || id) : ''; }
-  };
-})();
-
 /* ===================================================================
    محرك الخطوط: ٥ بكرات × ٣ صفوف، ١٠ خطوط، من الشمال لليمين.
    كل حاجة بتتقرا من إعدادات الماكينة (config.js).
@@ -4800,6 +4601,7 @@ const App = {
     Save.load();
     document.body.classList.add('hall-view');
     this.renderCards();
+    this.cardArtLoop();
     this.refresh();
     this.chatRows = [CHAT_POOL[0], CHAT_POOL[1], CHAT_POOL[2]];
     this.chatIdx = 2;
@@ -4975,6 +4777,7 @@ const App = {
     const n = Math.max(2, Math.floor((avail + gap) / (minRow + gap)));
     const h = (avail - gap * (n - 1)) / n;
     c.style.setProperty('--row-h', h.toFixed(2) + 'px');
+    this.drawCardArt();
     this.syncMore();
   },
 
@@ -5001,7 +4804,7 @@ const App = {
       html += '<button class="cell" data-game="' + g.id + '">' +
         '<span class="card">' +
           (g.hot ? '<span class="hot">HOT</span>' : '') +
-          '<span class="art">' + Art.of(g.id) + '</span>' +
+          '<span class="art"><canvas class="art-cv" data-g="' + g.id + '"></canvas></span>' +
           '<span class="meta"><b class="en">' + g.en + '</b><span class="ar">' + g.ar + '</span>' +
           '<span class="sub">' + (g.engine === 'cluster' ? 'تجميع حر' : 'خطوط') + ' · من ' + arNum(g.bets[0]) + '</span></span>' +
         '</span>' +
@@ -5034,6 +4837,104 @@ const App = {
       '</span>' +
       '<span class="meta"><b class="en">قريبًا</b><span class="ar">ألعاب جديدة</span></span></span></div>';
     byId('cards').innerHTML = html;
+    this.drawCardArt();
+  },
+
+  /* ---------- كارت الماكينة: صورة الرمز البطل على خلفية من عائلة لون الماكينة ---------- */
+  paintCard: function(cv){
+    const gid = cv.getAttribute('data-g');
+    const cfg = MACHINES[gid];
+    if(!cfg) return true;
+    const r = cv.getBoundingClientRect();
+    const w = Math.round(r.width), h = Math.round(r.height);
+    if(w < 8 || h < 8) return true;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if(cv.width !== pw || cv.height !== ph){ cv.width = pw; cv.height = ph; }
+    const ctx = cv.getContext('2d');
+    if(!ctx) return true;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const col = cfg.colors;
+    function rgba(hex, a){
+      const s = String(hex).replace('#','');
+      return 'rgba(' + parseInt(s.slice(0,2),16) + ',' + parseInt(s.slice(2,4),16) + ',' + parseInt(s.slice(4,6),16) + ',' + a + ')';
+    }
+    // خلفية غامقة من عائلة لون الماكينة
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, rgba(col.bg2, 0.85));
+    bg.addColorStop(0.6, col.bg1);
+    bg.addColorStop(1, '#060309');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+    // هالة لون الماكينة ورا الرمز
+    const gr = Math.max(w, h) * 0.62;
+    const glow = ctx.createRadialGradient(w/2, h*0.44, h*0.03, w/2, h*0.44, gr);
+    glow.addColorStop(0, rgba(col.accent, 0.34));
+    glow.addColorStop(0.5, rgba(col.accent, 0.10));
+    glow.addColorStop(1, rgba(col.accent, 0));
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+    // لمعة ذهبية خفيفة تحت الرمز
+    const fl = ctx.createRadialGradient(w/2, h*0.96, 1, w/2, h*0.96, w*0.44);
+    fl.addColorStop(0, rgba(col.gold, 0.14));
+    fl.addColorStop(1, rgba(col.gold, 0));
+    ctx.fillStyle = fl; ctx.fillRect(0, 0, w, h);
+    // تغميق الأطراف
+    const vg = ctx.createRadialGradient(w/2, h*0.45, h*0.12, w/2, h*0.45, Math.max(w, h)*0.78);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,.55)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+
+    const hero = cfg.symbols[0];
+    const img = (typeof symImgOf === 'function') ? symImgOf(hero, cfg.id) : null;
+    if(!img || !img.complete || !img.naturalWidth) return false; // الصورة لسه بتتحمل
+    const box = Math.min(w * 0.94, h * 0.99);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.6)';
+    ctx.shadowBlur = box * 0.13;
+    ctx.shadowOffsetY = box * 0.06;
+    if(img._box){
+      const b = img._box, sc = Math.min(box/b.w, box/b.h);
+      const dw = b.w*sc, dh = b.h*sc;
+      ctx.drawImage(img, b.x, b.y, b.w, b.h, (w-dw)/2, (h-dh)/2 - h*0.01, dw, dh);
+    } else {
+      ctx.drawImage(img, (w-box)/2, (h-box)/2 - h*0.01, box, box);
+    }
+    ctx.restore();
+    // تلاشي ناعم لتحت عشان الرمز يذوب في شريط الاسم
+    const fade = ctx.createLinearGradient(0, h*0.62, 0, h);
+    fade.addColorStop(0, 'rgba(7,4,11,0)');
+    fade.addColorStop(0.55, 'rgba(7,4,11,.55)');
+    fade.addColorStop(1, 'rgba(7,4,11,.97)');
+    ctx.fillStyle = fade; ctx.fillRect(0, h*0.62, w, h*0.38);
+    // ظل أرضي تحت الرمز
+    const sh = ctx.createRadialGradient(w/2, h*0.95, 1, w/2, h*0.95, w*0.38);
+    sh.addColorStop(0, 'rgba(0,0,0,.55)');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.ellipse(w/2, h*0.95, w*0.38, h*0.09, 0, 0, 6.2832); ctx.fill();
+    return true;
+  },
+
+  drawCardArt: function(){
+    const c = byId('cards');
+    if(!c) return;
+    const cvs = c.querySelectorAll('canvas.art-cv');
+    for(let i=0;i<cvs.length;i++) this.paintCard(cvs[i]);
+  },
+
+  // الصور بتتحمل بعد أول رسم، فبنعيد الرسم لحد ما كلها تجهز
+  cardArtLoop: function(){
+    const self = this;
+    let tries = 0;
+    (function step(){
+      const c = byId('cards');
+      if(!c) return;
+      const cvs = c.querySelectorAll('canvas.art-cv');
+      let pending = 0;
+      for(let i=0;i<cvs.length;i++) if(!self.paintCard(cvs[i])) pending++;
+      tries++;
+      if(pending && tries < 80) setTimeout(step, 120);
+    })();
   },
 
   renderChat: function(){
