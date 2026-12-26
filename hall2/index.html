@@ -1268,10 +1268,10 @@ const MACHINES = {
   'olympus': {
     id:'olympus', en:'ZEUS BOLT', ar:'صاعقة زيوس', tag:'جديد', hot:true,
     engine:'cluster', cols:6, rows:5, minMatch:8, diag:true,
-    bets:[100,250,500,1000,2500], scale:3.13,
+    bets:[100,250,500,1000,2500], scale:2.33,
     ladder:[1,2,3,5,8,12],
     free:{ trigger:4, spins:10, mult:3 },
-    bonus:{ type:'zeus', wilds:3, mults:[3,5,10] },
+    bonus:{ type:'zeus', wilds:3, mults:[3,5,10], retrigger:3, retriggerChance:0.35 },
     colors:{ bg1:'#1B1035', bg2:'#2E1B5E', reel:'#3B2A6B', gold:'#F5C542', accent:'#8A5CF6', win:'#FFD76A', cell:'#2A1B52', line:'#4B3580' },
     symbols:[
       { key:'zeus',  name:'زيوس',  shape:'statue',  m:'#F5C542', d:'#7a5410', a:'#3fae6a', pay:[1.5,3,6,12], w:3 },
@@ -1314,7 +1314,7 @@ const MACHINES = {
   'kratos': {
     id:'kratos', en:'SPARTAN RAGE', ar:'غضب الإسبرطي',
     engine:'cluster', cols:6, rows:5, minMatch:7, diag:true,
-    bets:[100,250,500,1000,2500], scale:5.83,
+    bets:[100,250,500,1000,2500], scale:5.81,
     ladder:[1,2,3,5,8],
     free:{ trigger:4, spins:10, mult:3 },
     bonus:{ type:'rage', need:100, gain:3, spins:3, mult:5 },
@@ -1337,7 +1337,7 @@ const MACHINES = {
   'seth': {
     id:'seth', en:'STORM OF SET', ar:'عاصفة ست',
     engine:'cluster', cols:6, rows:5, minMatch:9, diag:true,
-    bets:[100,250,500,1000,2500], scale:1.75,
+    bets:[100,250,500,1000,2500], scale:1.78,
     ladder:[1,2,3,5,8,12],
     free:{ trigger:4, spins:10, mult:3 },
     bonus:{ type:'storm', every:4 },
@@ -1923,6 +1923,7 @@ const Cluster = {
     this.cascade = 0; this.lastLines = []; this.winSet = {}; this.timer = 0;
     this.rage = 0; this.rageSpins = 0; this.spinCount = 0; this.multIdx = 0;
     this.marks = {}; this.sticky = {}; this.struck = {}; this.stormNext = false;
+    this.rageFired = false;
     this.cv = byId('c-reels');
     this.ctx = this.cv.getContext('2d');
     byId('c-lines').innerHTML = '';
@@ -2004,8 +2005,9 @@ const Cluster = {
     if(b.type === 'storm' && this.spinCount % b.every === 0) this.stormNext = true;
 
     // المضاعف: RAGE ← لفات مجانية ← عادي
-    if(this.rage >= (b.need || 999) && b.type === 'rage' && this.free === 0){
-      this.rage = 0; this.rageSpins = b.spins;
+    if(this.rage >= (b.need || 999) && b.type === 'rage' && this.free === 0 && this.rageSpins === 0){
+      // الشريط بيتقفل على ١٠٠٪ طول لفات الغضب، وبعدها بس بيرجع صفر
+      this.rage = b.need; this.rageSpins = b.spins; this.rageFired = true;
     }
     if(this.rageSpins > 0){
       this.rageSpins--;
@@ -2191,13 +2193,26 @@ const Cluster = {
       Save.addCoins(add);
       Save.flush();
       const b = this.cfg.bonus || {};
-      if(b.type === 'rage'){
+      if(b.type === 'rage' && this.rageSpins === 0){
         this.rage = Math.min(b.need, this.rage + b.gain);
       }
       this.state = 'flash';
       this.timer = 0.55;
       this.syncUI();
       if(this.onWin) this.onWin(this.spinWin, this.lastLines);
+      return;
+    }
+    // إعادة تحفيز زيوس: عدد سكاتر أقل جوه اللفات المجانية
+    const bz = this.cfg.bonus || {};
+    const rNeed = bz.retrigger || this.cfg.free.trigger;
+    // إعادة التحفيز: ٣ سكاتر بفرصة، و٤+ مضمونة — عشان الترقية تيجي كل ٣-٥ جولات
+    const rChance = (res.scatters > rNeed) ? 1 : (bz.retriggerChance === undefined ? 1 : bz.retriggerChance);
+    if(this.free > 0 && bz.type === 'zeus' && res.scatters >= rNeed && Math.random() < rChance){
+      this.free += this.cfg.free.spins;
+      this.multIdx = Math.min(this.multIdx + 1, (bz.mults || [3]).length - 1);
+      this.state = 'idle';
+      this.syncUI();
+      if(this.onFree) this.onFree(this.free, true);
       return;
     }
     if(res.bonus){
@@ -2228,6 +2243,8 @@ const Cluster = {
   finishSpin: function(){
     this.state = 'idle';
     const bb = this.cfg.bonus || {};
+    // الشريط بيرجع صفر بعد ما لفات الغضب تخلص، مش أول ما يتملى
+    if(bb.type === 'rage' && this.rageFired && this.rageSpins === 0){ this.rage = 0; this.rageFired = false; }
     if(this.free > 0 && bb.type === 'zeus') this.mult = bb.mults[Math.min(this.multIdx, bb.mults.length-1)];
     else if(this.free > 0) this.mult = this.cfg.free.mult || 1;
     else this.mult = 1;
