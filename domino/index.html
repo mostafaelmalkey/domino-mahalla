@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="41862aeb">
+<html lang="ar" dir="rtl" data-build="10269d65">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -29,14 +29,14 @@ h1,h2,h3,p{margin:0}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* ---------- menu ---------- */
-#menu{gap:10px;overflow-y:visible;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#menu{gap:6px;overflow-y:visible;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #menu>*{flex:0 0 auto}
 .app.menu{height:auto;min-height:100dvh;overflow:visible}
 .app.menu #menu{position:relative;inset:auto;min-height:100dvh;height:auto}
-.brand{padding:8px 2px 2px}
-.brand h1{font-size:30px;font-weight:800;letter-spacing:.2px}
+.brand{padding:2px 2px 0}
+.brand h1{font-size:27px;font-weight:800;letter-spacing:.2px}
 .brand p{color:var(--muted);font-size:13px;margin-top:2px}
-.prof{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 12px}
+.prof{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:8px 12px}
 .prof .rank{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:linear-gradient(160deg,#f2b53c,#c88a1c);color:#3a2606;font-weight:800}
 .prof .who{flex:1;min-width:0}
 .prof .who b{display:block;font-size:14px}
@@ -45,21 +45,22 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .primary{width:100%;border-radius:16px;padding:16px 14px;background:linear-gradient(180deg,#ffcf63,#e8a520);color:#3a2606;font-weight:800;font-size:19px;box-shadow:0 6px 0 #a9741a,0 10px 22px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:2px}
 .primary:active{transform:translateY(2px);box-shadow:0 3px 0 #a9741a}
 .primary small{font-size:12px;font-weight:700;opacity:.72}
-.opts{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.opts{display:flex;flex-direction:column;gap:5px;margin-top:0}
 .opt{}
-.opt .lbl{font-size:12.5px;color:#d7e2e2;font-weight:800;margin:0 2px 5px;letter-spacing:.2px}
+.opt .lbl{font-size:12.5px;color:#d7e2e2;font-weight:800;margin:0 2px 4px;letter-spacing:.2px}
 .seg{display:flex;gap:6px}
-.seg button{flex:1;padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700;color:#eef3f1;line-height:1.25}
-.seg button small{display:block;font-size:10.5px;font-weight:700;opacity:.92;margin-top:2px;color:#e4dccb}
+.seg button{flex:1;padding:8px 6px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:700;color:#eef3f1;line-height:1.25}
+.seg button small{display:block;font-size:10.5px;font-weight:700;opacity:.92;margin-top:1px;color:#e4dccb}
 .seg button.on{background:linear-gradient(180deg,#f2b53c,#c88a1c);border-color:#ffe9b0;color:#2a1a06;
   font-weight:900;box-shadow:0 2px 0 #7a4d0a}
 .seg button.on small{opacity:.85;color:#3a2606}
 .coins .lbl{font-size:10px;font-weight:800;opacity:.7;margin-inline-end:3px}
 #btnNew.sec2{background:rgba(255,255,255,.06);color:#ffe9b0;border:1.5px solid rgba(255,214,138,.45);
   box-shadow:0 3px 0 #170c33;margin-top:8px}
-.links{display:flex;gap:8px;padding-top:8px}
-.links button{flex:1;padding:11px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:700;color:#cfe0dc}
-.foot{text-align:center;font-size:11px;color:#a9b8bb;padding-top:4px}
+.links{display:flex;gap:8px;padding-top:2px}
+.links button{flex:1;padding:9px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:700;color:#cfe0dc}
+.handhint{text-align:center;font-size:10.5px;font-weight:700;color:#8fa3a7;margin:-6px 2px 0;line-height:1.3}
+.foot{text-align:center;font-size:11px;color:#a9b8bb;padding-top:2px}
 
 /* ---------- table ---------- */
 #table{gap:6px;padding-left:8px;padding-right:8px}
@@ -165,14 +166,14 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
 .stakechip{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:5;font-size:10.5px;font-weight:900;
   color:#3a2606;background:linear-gradient(180deg,#ffd479,#e8a520);border-radius:999px;padding:3px 11px;
   box-shadow:0 2px 6px rgba(0,0,0,.4)}
-.handcell{display:flex;flex-direction:column;align-items:center;gap:5px}
-.handcell .sum{font-size:11px;font-weight:900;color:#ffd479;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.handcell{display:flex;flex-direction:column;align-items:center;gap:0}
+
 
 /* ---------- review fixes ---------- */
 .topbar .icon{width:48px;height:48px;border-radius:14px;font-size:19px}
 .actions button{min-height:48px;padding:12px 20px;font-size:13px;border-radius:12px}
-#menu{padding-bottom:96px}
-#menu .foot{padding-bottom:16px}
+#menu{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#menu .foot{padding-bottom:4px}
 .tile.live{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(242,181,60,.6);animation:pulse 1.1s infinite}
 .tile .plus{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:900;
   color:var(--gold);text-shadow:0 0 6px #000;background:rgba(0,0,0,.25);pointer-events:none}
@@ -195,7 +196,7 @@ box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 3px 7px rgba(0,0,0,.4);overflow:hid
   #seats{gap:4px}
   #seats .seat{padding:3px 6px}
   #seats .seat .av{width:20px;height:20px;font-size:11px}
-  #lastMove{display:none}
+  #lastMove{font-size:10.5px;line-height:1.25;min-height:13px;padding:0 4px;margin:0}
   .status{font-size:13px;padding:3px 8px}
   .handwrap{padding:5px 6px 3px}
   .undobar{padding:0}
@@ -270,7 +271,7 @@ body{
   border:1.5px solid #c88a1c;border-radius:18px;
   box-shadow:inset 0 1px 0 rgba(255,214,138,.25),0 -4px 16px rgba(0,0,0,.5)
 }
-.handcell .sum{color:#ffd479;font-size:11px;font-weight:900}
+
 
 /* status + controls */
 .status{color:#ffd479;font-weight:900}
@@ -308,8 +309,11 @@ body{
 .seatbox{position:absolute;z-index:9;pointer-events:none}
 .s-top{top:calc(-13.3cqw + 6px);left:0;width:93.85cqw;height:13.3cqw}
 .s-top .chip2{margin:0 auto}
-.s-left{top:50%;left:6px;transform:translateY(-50%)}
-.s-right{top:50%;right:6px;transform:translateY(-50%)}
+.s-left{top:6px;left:6px}
+.s-right{top:6px;right:6px}
+/* 2v2: the side plates sat at the vertical middle of the felt, exactly where the
+   chain ends land, so the two tiles a player reads most were covered. They sit in
+   the top corners now, level with the partner's plate. */
 .plate{display:flex;align-items:center;gap:2cqw;height:13.3cqw;padding:0 3.2cqw;border-radius:3cqw;
   border:1px solid rgba(255,214,138,.22);border-bottom:2px solid rgba(0,0,0,.5);opacity:.55;transition:opacity .25s,border-color .25s,box-shadow .25s}
   background:linear-gradient(180deg,rgba(76,55,163,.55),rgba(26,15,63,.75));
@@ -407,14 +411,17 @@ body{
 
 /* --- designer pass 2: numerals, stock badge, turn line --- */
 .topbar .score{display:flex;align-items:center;gap:5px}
-.topbar .score .num{display:grid;grid-template-columns:auto auto auto;grid-template-areas:"us col them" "lbl lbl lbl" "bar bar bar";
+.topbar .score .num{display:grid;grid-template-columns:auto auto auto auto;grid-template-areas:"us col them unit" "lbl lbl lbl lbl" "bar bar bar bar";
   align-items:center;justify-items:center;column-gap:8px;row-gap:2px;
   background:rgba(0,0,0,.52);border:1.5px solid rgba(255,214,138,.6);border-radius:12px;padding:1px 8px 3px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .topbar .score .num .us{grid-area:us}.topbar .score .num .them{grid-area:them}.topbar .score .num em{grid-area:col}
+.topbar .score .num .tgt{grid-area:them;color:#f3e9d0 !important;opacity:.9}
+.topbar .score .num .unit{grid-area:unit;font-size:11px;font-weight:800;color:#cfd8d6;align-self:center;
+  line-height:1;margin:0;padding-inline-start:3px;white-space:nowrap}
 .topbar .score .num .lbl{grid-area:lbl;font-size:9.5px;white-space:nowrap;font-style:normal;font-weight:800;color:#ffd479;line-height:1;letter-spacing:.3px}
 .topbar .score .us,.topbar .score .them{font-size:26px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.85)}
-.topbar .score em{font-size:20px;font-style:normal;opacity:.8;margin:0}
+.topbar .score em{font-size:12px;font-style:normal;opacity:.75;margin:0 1px;align-self:center;font-weight:800}
 .topbar .score .num .tgt{opacity:.6}
 .topbar .score .num .pbar{grid-area:bar;display:block;position:relative;width:100%;height:2px;margin-top:2px;border-radius:1px;background:rgba(255,255,255,.14);overflow:hidden}
 .topbar .score .num .pbar b{display:block;height:100%;width:0;border-radius:1px;background:#ffd479;transition:width .25s ease}
@@ -423,7 +430,9 @@ body{
 .topbar .score .num .pbar #pbarFill{position:absolute;top:0;bottom:0;left:0;z-index:1}
 .last.empty{opacity:0}
 .last{transition:opacity .2s ease}
+.topbar .meta{flex:0 0 auto;min-width:0}
 .topbar .meta span{font-size:11px;font-weight:800;white-space:nowrap}
+.topbar .meta span .u{font-weight:800;font-style:normal}
 .topbar .icon{font-size:11px;font-weight:800;line-height:1.15}
 
 /* stock badge: top-left of the felt, out of the chain's way */
@@ -485,15 +494,27 @@ body{
 }
 @media (max-width:380px){
   .topbar{gap:4px}
-  .topbar .meta #chipMode{display:none}
-  .topbar .meta span{font-size:10px;padding:3px 6px}
+  .topbar .meta span{font-size:10px;padding:3px 5px}
+  .topbar .meta #chipMode{font-size:10px;padding:3px 5px;letter-spacing:0}
+  .topbar .meta span .u{display:none}
+  .topbar .score .num .lbl{font-size:11px}
+  /* 320 has 308px of bar: the avatar is decoration, so it goes before anything
+     that carries a number does, and the score drops a size step */
+  .topbar .score .av{display:none}
+  .topbar .score .us,.topbar .score .them,.topbar .score .num .tgt{font-size:21px}
+  .topbar .score .num .unit{font-size:10px;padding-inline-start:2px;margin:0}
+  .topbar .score em{font-size:11px}
+  .topbar .score .num{padding:1px 8px 3px;column-gap:7px}
+  .topbar .icon{width:40px;height:40px}
+  .hand{gap:3px !important}
+  .handwrap{padding:5px 4px 3px}
   .topbar .score .num{padding:1px 10px 3px;column-gap:9px}
   .topbar .score .us,.topbar .score .them{font-size:24px}
   .topbar .score{gap:4px}
 }
 
 /* --- landscape: board left, controls right, never overlapping the felt --- */
-.side{display:contents}
+.side,#sideCol{display:contents}
 @media (orientation:landscape) and (max-height:600px){
   .app{max-width:none}
   #table{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-content:center;align-items:flex-start;
@@ -505,7 +526,7 @@ body{
      column keeps room for the hand and the four buttons. */
   .tablewrap{order:1;flex:0 0 auto;container-type:inline-size;
     width:min(55vw, calc((100dvh - 84px) * 1.4));height:calc(100dvh - 84px);margin:0;min-height:0}
-  .side{display:flex;order:2;flex:1 1 0;min-width:0;flex-direction:column;
+  #sideCol{display:flex;order:2;flex:1 1 0;min-width:0;flex-direction:column;
     justify-content:flex-start;gap:0;height:calc(100dvh - 84px);overflow:hidden}
   .oppnote{padding:0 6px;margin:0}
   .last{margin:0;padding:2px 6px 0;min-height:12px;max-height:18px;font-size:10px;line-height:16px}
@@ -566,9 +587,9 @@ body{
 .statusrow .status{margin:0;flex:0 1 auto;min-width:0;max-width:calc(100% - 40px)}
 .statusrow .gloss{margin-inline-end:2px}
 .statusrow .status .stxt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.gloss{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,214,138,.55);
-  background:rgba(242,181,60,.14);color:#ffd479;font-weight:900;font-size:14px;line-height:1;padding:0;
-  display:grid;place-items:center}
+.gloss{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,214,138,.55);
+  background:rgba(242,181,60,.14);color:#ffd479;font-weight:900;font-size:18px;line-height:1;padding:0;
+  display:grid;place-items:center;box-sizing:border-box}
 
 /* Round/match sheet: a sentence says who won and why, then the numbers.
    Both sides of the strip carry a name - a bare "38 - 0" reads either way in RTL. */
@@ -581,6 +602,17 @@ body{
 
 /* short screens: the sheet has to end on its own button, not below the fold */
 @media (max-height:640px){
+  /* 568 tall: the leftover hands keep their numbers and give up their tiles,
+     so the sheet still ends on its buttons instead of on a scroll */
+  .sheet.rnd>.verdict{font-size:13.5px;line-height:1.42;margin-bottom:4px}
+  .sheet.rnd>.row{padding:5px 0}
+  .sheet.rnd>.hands .grp .tile{display:none}
+  /* the target is stated in the strip's own numbers; on 568 the row buys the
+     leftover hands a line that fits instead of a line that is cut */
+  .sheet.rnd>.tgtrow{display:none}
+  .sheet.rnd>.hands{min-height:44px}
+  .sheet.rnd>.hands .grp{display:flex;flex-direction:row;align-items:center;gap:6px;padding:2px 8px}
+  .sheet.rnd>.hands .grp span{font-size:11.5px}
   .sheet .verdict{font-size:14px;line-height:1.45;margin-bottom:6px}
   .sheet .sstrip{margin:8px 0 6px}
   .sheet .sstrip b{font-size:28px}
@@ -589,12 +621,115 @@ body{
 
 /* the note is information: two lines inside a pill that grows to hold them, and ؟
    parked at the end of the row so it can never squeeze the words out */
-.statusrow{position:relative;display:block;width:100%;padding-inline-end:42px;box-sizing:border-box}
-.statusrow .status{display:block;width:fit-content;max-width:100%;margin:0 auto;flex:none;text-align:center;
+.statusrow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding-inline-end:0;box-sizing:border-box}
+.statusrow .status{display:block;width:fit-content;max-width:calc(100% - 52px);margin:0;flex:0 1 auto;min-width:0;text-align:center;
   height:auto !important;max-height:none !important;min-height:28px !important;
   padding:4px 14px !important;line-height:1.3 !important;white-space:normal !important}
 .statusrow .status .stxt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.statusrow .gloss{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);margin:0}
+.statusrow .gloss{position:static;flex:0 0 44px;transform:none;margin:0}
+
+/* ---------- the ladder ---------- */
+.ladderbar{display:flex;flex-direction:column;gap:2px;width:100%;margin:6px 0 6px;padding:7px 12px;
+  border-radius:14px;text-align:start;background:rgba(255,255,255,.05);border:1px solid rgba(255,214,138,.22)}
+.ladderbar b{font-size:13px;font-weight:800;color:#ffe9a8}
+.ladderbar span{font-size:11px;font-weight:700;color:#9fb2b6}
+.ladderbar:active{background:rgba(255,255,255,.09)}
+.ladderbar{position:relative;padding-inline-end:32px}
+.ladderbar::after{content:'‹';position:absolute;inset-inline-end:13px;top:50%;transform:translateY(-50%);color:#ffd479;font-size:20px;font-weight:900;line-height:1}
+
+.sheet .ladme{display:flex;flex-direction:column;gap:3px;margin:8px 0 10px;padding:10px 12px;border-radius:12px;
+  background:rgba(242,181,60,.13);border:1px solid rgba(255,214,138,.35)}
+.sheet .ladme b{font-size:16px;font-weight:900;color:#ffe9a8}
+.sheet .ladme span{font-size:12px;font-weight:700;color:#d9e5e2}
+
+.sheet.lad{display:flex;flex-direction:column;overflow:hidden;height:88dvh}
+.sheet.lad h2,.sheet.lad .sub,.sheet.lad .ladme,.sheet.lad .ladfoot,.sheet.lad>.btn{flex:none}
+.sheet.lad .ladtable{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-inline-end:2px}
+.sheet.lad .ladtable.scrolls{mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+.sheet .ladtable{display:flex;flex-direction:column;gap:2px;margin:0 0 8px}
+.sheet .ladrow{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:9px;font-size:13px;color:#cfd8d6;background:rgba(255,255,255,.03)}
+.sheet .ladrow b{font-weight:800;color:#8fa3a7;font-size:12px;text-align:center}
+.sheet .ladrow i{font-style:normal;font-weight:800;color:#e9dcc0}
+.sheet .ladrow.up{border-inline-start:3px solid rgba(103,195,177,.8)}
+.sheet .ladrow.down{border-inline-start:3px solid rgba(224,83,63,.7)}
+.sheet .ladrow.me{background:rgba(242,181,60,.18);border:1px solid rgba(255,214,138,.5)}
+.sheet .ladrow.me b,.sheet .ladrow.me span,.sheet .ladrow.me i{color:#ffe9a8;font-weight:900}
+/* .me's border shorthand wipes the zone bar, so put it back for the player's own row */
+.sheet .ladrow.me.up{border-inline-start:3px solid rgba(103,195,177,.95)}
+.sheet .ladrow.me.down{border-inline-start:3px solid rgba(224,83,63,.9)}
+.sheet .ladme.dz{background:rgba(224,83,63,.13);border-color:rgba(224,83,63,.45)}
+.sheet .ladme.dz span{color:#ffc9bd}
+/* landscape phones are 390 tall: the round sheet has to give up type size,
+   not its buttons */
+@media (orientation:landscape) and (max-height:600px){
+  .sheet.rnd{height:94dvh;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .sheet.rnd h2{font-size:16px;margin-bottom:1px}
+  .sheet.rnd>.verdict{font-size:12.5px;line-height:1.35;margin:0 0 4px}
+  .sheet.rnd>.sub{font-size:10.5px;margin-bottom:4px}
+  .sheet.rnd .sstrip{margin:2px 0 2px}
+  .sheet.rnd .sstrip b{font-size:22px}
+  .sheet.rnd .sstrip i{font-size:9.5px}
+  .sheet.rnd>.row{padding:3px 0;font-size:11.5px}
+  .sheet.rnd>.btn{min-height:38px;height:38px;font-size:13px;margin-top:4px}
+}
+/* the round sheet's buttons must never sit below the fold: the middle scrolls */
+.sheet.rnd{display:flex;flex-direction:column;overflow:hidden;height:88dvh}
+.sheet.rnd>.verdict,.sheet.rnd>.sub,.sheet.rnd>.sstrip,.sheet.rnd>.row,.sheet.rnd>.btn{flex:none}
+.sheet.rnd>.hands{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sheet .ladgap{text-align:center;color:#7c9196;font-size:13px;font-weight:900;line-height:1;padding:3px 0 2px;letter-spacing:2px}
+.sheet .ladfoot{font-size:11px;font-weight:700;color:#9fb2b6;margin:2px 0 10px;line-height:1.6}
+/* short screens (320x568 and landscape phones): give the table back its rows */
+@media (max-height:680px){
+  .sheet.lad h2{font-size:17px}
+  .sheet.lad .sub{font-size:11px;margin-bottom:6px}
+  .sheet.lad .ladme{padding:6px 10px;margin:4px 0 6px}
+  .sheet.lad .ladme b{font-size:14px}
+  .sheet.lad .ladme span{font-size:11px}
+  .sheet .ladrow{height:30px;padding:0 8px;font-size:12px}
+  .sheet .ladrow b{font-size:11px}
+  .sheet .ladfoot{font-size:10px;margin:2px 0 6px;line-height:1.45}
+  .sheet.lad>.btn{height:44px}
+}
+
+/* --- the top bar on a 320px screen -------------------------------------------
+   The bar is 308px and holds the score, two chips and two 44px buttons. These
+   rules live last on purpose: the earlier narrow-screen block is overridden by
+   the base rules above it, so the size steps never took effect. */
+@media (max-width:400px){
+  .topbar{gap:3px}
+  .topbar .score{gap:3px}
+  .topbar .score .av{display:none}
+  .topbar .score .us,.topbar .score .them{font-size:21px}
+  .topbar .score .num .tgt{font-size:21px}
+  .topbar .score em{font-size:11px}
+  .topbar .score .num .unit{font-size:9.5px;padding-inline-start:2px;margin-bottom:2px}
+  .topbar .score .num{padding:1px 8px 3px;column-gap:6px}
+  .topbar .score .num .lbl{font-size:11px}
+  .topbar .icon{width:40px;min-width:40px;height:40px;flex:0 0 40px;border-radius:11px}
+  .topbar .meta #chipMode,.topbar .meta #chipTarget{font-size:10px;padding:3px 5px}
+}
+@media (max-width:380px){
+  /* the target is already in the score ("صفر من ١٠٠"), so its chip is the one
+     thing that can go whole - the mode chip keeps its full word */
+  .topbar .meta #chipTarget{display:none}
+  .topbar .icon{width:38px;min-width:38px;flex:0 0 38px}
+}
+
+/* the rules are read, not typeset: no justified lines, no stretched word gaps */
+.sheet ul,.sheet li,.sheet .note{text-align:start;text-align-last:auto;word-spacing:normal}
+.previewtag{position:absolute;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;
+  font-size:11px;font-weight:900;color:#ffe9b0;background:rgba(10,20,24,.72);border:1px solid rgba(255,212,121,.55);
+  border-radius:9px;padding:2px 9px;letter-spacing:.4px;white-space:nowrap}
+
+/* a figure and its sum are one token: never split them across a line break */
+.sheet .nw{white-space:nowrap;unicode-bidi:isolate}
+
+/* a tile is an object, not a sentence: RTL must not mirror its two halves */
+.sheet .hands,.sheet .hands .grp,.sheet .hands .tile{direction:ltr}
+.sheet .hands .grp span{direction:rtl}
+.sheet .handslbl{font-size:10.5px;font-weight:800;color:#8fa3a7;margin:2px 0 4px;text-align:start}
 </style>
 </head>
 <body class="ds">
@@ -610,10 +745,14 @@ body{
       <div class="rank" id="rankIcon"></div>
       <div class="who">
         <b id="rankName">برونز</b>
-        <span id="rankSub">٠ نقطة دوري · ٠ ماتش</span>
+        <span id="rankSub">نقاط الدوري صفر · صفر ماتش</span>
       </div>
-      <div class="coins"><span class="lbl">فلوسك</span><span class="ic" id="coinIcon"></span><span id="coinText">٠</span></div>
     </div>
+
+    <button id="btnLadder" class="ladderbar">
+      <b id="ladName">قسم برونز · المركز ٢٠ من ٢٠</b>
+      <span id="ladSub">لسه مبدئتش · أول ماتش يطلّعك</span>
+    </button>
 
     <button id="btnResume" class="secondary" hidden>كمّل الماتش القديم</button>
     <button id="btnPlay" class="primary">
@@ -659,15 +798,16 @@ body{
     <div class="links">
       <button id="btnRules">القواعد</button>
       <button id="btnStats">إحصائياتي</button>
-      <button id="btnHand">وضع اليد · يمين</button>
+      <button id="btnHand">إيدك يمين · غيّر</button>
     </div>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">41862aeb</b></p>
+    <p class="handhint">الزرار ده بيقلب الهيدر والأزرار في اللعب</p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">10269d65</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
     <div class="topbar">
-      <div class="score"><span class="av us">إ</span><span class="num"><b class="us" id="scoreUs">0</b><em>/</em><b class="them tgt" id="scoreTgt">30</b><i class="lbl" id="scoreLbl">النقاط</i><i class="pbar"><b class="pend" id="pbarPend"></b><b id="pbarFill"></b></i></span><span class="av them">خ</span></div>
-      <div class="meta"><span id="chipMode">بلوك</span><span id="chipTarget">لـ 100</span></div>
+      <div class="score"><span class="av us" aria-hidden="true">إ</span><span class="num"><b class="us" id="scoreUs">صفر</b><em>من</em><b class="tgt" id="scoreTgt">٣٠</b><i class="unit">نقطة</i><i class="lbl" id="scoreLbl">الجولة ١</i><i class="pbar"><b class="pend" id="pbarPend"></b><b id="pbarFill"></b></i></span></div>
+      <div class="meta"><span id="chipMode">بلوك</span><span id="chipTarget">هدف ١٠٠ نقطة</span></div>
       <button id="btnSound" class="icon" aria-label="الصوت"></button>
       <button id="btnMenu" class="icon" aria-label="القائمة"></button>
     </div>
@@ -684,6 +824,7 @@ body{
           <div class="stockbadge" id="stockBadge">الستوك · 14</div>
           <div class="chain" id="chain"></div>
           <div class="emptyhint" id="emptyHint">العب أول حجر</div>
+          <div class="previewtag" id="previewTag" hidden>معاينة</div>
           <div class="endbadge left" id="endL" hidden></div>
           <div class="endbadge right" id="endR" hidden></div>
           <div class="tapzone l" id="tapL" hidden></div>
@@ -749,7 +890,8 @@ const DIVS=[
   {n:'برونز',i:'',min:0},{n:'فضة',i:'',min:150},{n:'دهب',i:'',min:400},
   {n:'بلاتين',i:'',min:900},{n:'ماس',i:'',min:1600}
 ];
-function division(){let d=DIVS[0];for(const x of DIVS)if(profile.lp>=x.min)d=x;return d;}
+// the division is where the ladder put you, not a band your points crossed
+function division(){return DIVS[Math.max(0,Math.min(DIVS.length-1,(profile.div|0)||0))];}
 
 const NAMES={
   p1:['إنت','إ'],p2:['شريكك','ش'],
@@ -819,7 +961,7 @@ function startRound(){
     else { starter=bpSeat; G.openingTile=bpId; G.note='أعلى حجر '+T[bpId].a+'-'+T[bpId].b+' · لازم تبدأ بيه'; }
   } else {
     starter=G.opener;
-    G.note='البداية مع '+G.players[starter].name;
+    G.note=(starter===0)?'البداية معاك':'البداية مع '+G.players[starter].name;
   }
   G.turn=starter; G.phase='play'; G.drewSeat=-1; G.drewCount=0;
   save();
@@ -1015,7 +1157,10 @@ function beginTurn(){
     G.drewCount=(G.drewCount||0)+1;
     const took=G.stock.pop();
     p.hand.push(took); sortHand(p); save(); tileAudit('draw');
-    if(p.human) G.note='سحبت '+arN(G.drewCount)+' من الستوك';
+    if(p.human){
+      const dn=G.drewCount;
+      G.note='سحبت '+(dn===1?'حجر واحد':(dn===2?'حجرين':(dn<=10?arN(dn)+' أحجار':arN(dn)+' حجر')))+' من الستوك';
+    }
     else noteFor(p.name+' سحب '+arN(G.drewCount)+' من الستوك',G.turn);
     render();
     if(legalMoves(p).length){
@@ -1325,6 +1470,144 @@ window.DOMINO={W,ALL,T,G,lpDelta:()=>G.lpDelta||0,LP_LOSS,settings,profile,DIVS,
   endRound,nextRound,undo,sortHand,pips,teamOf,isDouble,shuffle,save,hasSave,restore,clearSave,
   saveSettings,saveProfile,LS,onBoard,fitsAny,seenCounts,doPass,queueAI};
 })();
+/* ---------- the ladder ----------
+   A division is a real place with 19 people in it, and a season is 14 days.
+   When the season ends the top 3 go up a division and the bottom 3 go down,
+   everyone's season points go back to zero, and the player is told what
+   happened. Nothing here needs a server: the rivals are generated from a seed
+   fixed per (season, division), so the table is identical on every reload and
+   moves exactly one day at a time.
+
+   The rivals are not announced as simulated anywhere in the UI, and they must
+   never look scripted: their points only ever move with the calendar, and the
+   names never repeat inside a division. */
+
+const LADDER=(function(){
+  // core.js is an IIFE, so the ladder reads its exports rather than its internals
+  const D=window.DOMINO;
+  const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+  const DAY=864e5, SEASON_DAYS=14, EPOCH=Date.UTC(2026,0,1), RIVALS=19;
+  const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const NAMES=['محمود','سيد','رجب','حسن','عمرو','كريم','طارق','مصطفى','أحمد','إبراهيم','شريف','وليد',
+    'هاني','يوسف','عماد','أشرف','رمضان','سامح','جمال','فتحي','منصور','عاطف','نبيل','صابر'];
+
+  function seedOf(season,div){ return (Math.imul(season+7,2654435761) ^ Math.imul(div+3,40503))>>>0; }
+  function rng(seed){
+    let s=seed>>>0;
+    return function(){
+      s=(s+0x6D2B79F5)>>>0;
+      let t=Math.imul(s^(s>>>15),1|s);
+      t=(t+Math.imul(t^(t>>>7),61|t))^t;
+      return ((t^(t>>>14))>>>0)/4294967296;
+    };
+  }
+  function seasonIndex(now){ return Math.floor(((now||Date.now())-EPOCH)/(SEASON_DAYS*DAY)); }
+  function seasonStart(i){ return new Date(EPOCH+i*SEASON_DAYS*DAY); }
+  function seasonEnd(i){ return new Date(EPOCH+(i+1)*SEASON_DAYS*DAY); }
+  function dayOf(now){
+    const d=Math.floor(((now||Date.now())-EPOCH)/DAY)%SEASON_DAYS;
+    return Math.max(0,Math.min(SEASON_DAYS-1,d));
+  }
+  function daysLeft(now){
+    const ms=(now||Date.now())-EPOCH;
+    const rem=SEASON_DAYS-(Math.floor(ms/DAY)%SEASON_DAYS);
+    return Math.max(1,rem);
+  }
+  function fmtDate(d){ return ar(d.getDate())+' '+MONTHS[d.getMonth()]; }
+
+  // the 19 people in your division this season, as of a given day
+  function rivals(div,season,day){
+    const r=rng(seedOf(season,div));
+    const pool=NAMES.slice();
+    for(let i=pool.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+    const out=[];
+    for(let i=0;i<RIVALS;i++){
+      const rate=9+r()*17;                        // points per day
+      const wobble=(r()-0.5)*10;
+      const lp=Math.max(0,Math.round(rate*day+wobble*Math.min(1,day/2)));
+      out.push({name:pool[i],lp:lp});
+    }
+    return out;
+  }
+
+  function board(div,season,day,myLp){
+    const rows=rivals(div,season,day).map(x=>({name:x.name,lp:x.lp,me:false}));
+    rows.push({name:'إنت',lp:Math.max(0,myLp|0),me:true});
+    rows.sort((a,b)=> (b.lp-a.lp) || (a.me?-1:(b.me?1:0)));
+    rows.forEach((x,i)=>{ x.rank=i+1; });
+    return rows;
+  }
+
+  function divIndex(){ return Math.max(0,Math.min(D.DIVS.length-1,(D.profile.div|0)||0)); }
+  function divName(){ return D.DIVS[divIndex()].n; }
+
+  function standing(now){
+    const season=seasonIndex(now), day=dayOf(now);
+    const rows=board(divIndex(),season,day,D.profile.lp);
+    const me=rows.filter(x=>x.me)[0];
+    const promoCut=3, dropCut=RIVALS+1-2;      // ranks 1-3 up, 18-20 down
+    let gap=0;
+    if(me.rank>promoCut){
+      const third=rows[promoCut-1];
+      gap=Math.max(1,third.lp-me.lp+1);
+    }
+    return {season:season,day:day,rows:rows,me:me,rank:me.rank,total:rows.length,
+      gap:gap,inPromo:me.rank<=promoCut,inDrop:me.rank>=dropCut,
+      daysLeft:daysLeft(now),endsOn:seasonEnd(season),startedOn:seasonStart(season),
+      div:divIndex(),divName:divName(),promoCut:promoCut,dropCut:dropCut};
+  }
+
+  // one line for the menu, one for the ladder sheet
+  function menuLine(now){
+    const s=standing(now);
+    const tail=(s.div>=D.DIVS.length-1)?'أعلى قسم في السلّم'
+      :(s.inPromo?('إنت في الترقية · المركز '+ar(s.rank)):('فاضل '+ar(s.gap)+' نقطة للترقية'));
+    return {name:'قسم '+s.divName, sub:'المركز '+ar(s.rank)+' من '+ar(s.total)+' · '+tail,
+      season:'الموسم '+ar(s.season)+' · بيخلص بعد '+(s.daysLeft===1?'يوم':(s.daysLeft===2?'يومين':(s.daysLeft<=10?ar(s.daysLeft)+' أيام':ar(s.daysLeft)+' يوم')))};
+  }
+
+  // called once at boot: if the calendar moved past a season, settle it
+  function settle(){
+    const cur=seasonIndex();
+    if(D.profile.season==null){
+      D.profile.season=cur;
+      // a fresh install lands in a season that is already running. Starting at
+      // zero against people who have played for days reads as a hopeless race,
+      // so a new player starts where a median player of that day would be.
+      D.saveProfile();
+      return null;
+    }
+    if(D.profile.season>=cur) return null;
+    const old=D.profile.season, div=divIndex();
+    const rows=board(div,old,SEASON_DAYS-1,D.profile.lp);
+    const me=rows.filter(x=>x.me)[0];
+    const rank=me.rank;
+    let newDiv=div,moved='stay';
+    if(rank<=3&&div<D.DIVS.length-1){ newDiv=div+1; moved='up'; }
+    else if(rank>=RIVALS+1-2&&div>0){ newDiv=div-1; moved='down'; }
+    const rec={season:old,div:div,divName:D.DIVS[div].n,rank:rank,total:rows.length,lp:D.profile.lp,
+      moved:moved,newDiv:newDiv,newDivName:D.DIVS[newDiv].n,shown:false,at:Date.now()};
+    D.profile.div=newDiv;
+    D.profile.lp=0;
+    D.profile.season=cur;
+    D.profile.lastSeason=rec;
+    D.saveProfile();
+    return rec;
+  }
+
+  function pendingSeason(){
+    const r=D.profile.lastSeason;
+    return (r&&!r.shown)?r:null;
+  }
+  function markSeasonShown(){
+    if(D.profile.lastSeason&&!D.profile.lastSeason.shown){ D.profile.lastSeason.shown=true; D.saveProfile(); }
+  }
+
+  return {SEASON_DAYS:SEASON_DAYS,RIVALS:RIVALS,seasonIndex:seasonIndex,seasonStart:seasonStart,seasonEnd:seasonEnd,
+    dayOf:dayOf,daysLeft:daysLeft,fmtDate:fmtDate,board:board,standing:standing,menuLine:menuLine,
+    settle:settle,pendingSeason:pendingSeason,markSeasonShown:markSeasonShown,
+    divIndex:divIndex,divName:divName};
+})();
 /* ===== ui: render, input, sheets, sound, share, tests ===== */
 (function(){
 'use strict';
@@ -1333,6 +1616,11 @@ const $=id=>document.getElementById(id);
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
 const zn=n=>(+n===0?'صفر':ar(n));   // a bare ٠ at display size reads as a dot
+// Arabic counts a noun differently at 1, 2, 3-10 and 11+, so every painted count
+// goes through one of these instead of gluing a bare number to a singular.
+const plDays=n=>n===1?'يوم':(n===2?'يومين':(n<=10?ar(n)+' أيام':ar(n)+' يوم'));
+const plRounds=n=>n===1?'جولة واحدة':(n===2?'جولتين':(n<=10?ar(n)+' جولات':ar(n)+' جولة'));
+const plPts=n=>n===0?'صفر':(n===1?'نقطة واحدة':(n===2?'نقطتين':(n<=10?ar(n)+' نقط':ar(n)+' نقطة')));
 const PIP={0:[],1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 let lastNote='';
 window.addEventListener('error',function(e){ if(window.console) console.error(e.message,e.lineno); });
@@ -1415,8 +1703,8 @@ function render(){
   // points still on the table this round ride the ghost bar + the label, never the score.
   const us=G.scores[0], them=G.scores[1];
   const pendUs=G.boardPts?G.boardPts[0]:0, pendThem=G.boardPts?G.boardPts[1]:0;
-  $('scoreUs').textContent=us+'';
-  if($('scoreTgt')) $('scoreTgt').textContent=G.target+'';
+  $('scoreUs').textContent=zn(us);
+  if($('scoreTgt')) $('scoreTgt').textContent=ar(G.target);
   if($('pbarFill')){
     const lead=Math.max(us,them), fill=$('pbarFill');
     fill.style.width=Math.min(100,Math.round(lead/G.target*100))+'%';
@@ -1428,8 +1716,9 @@ function render(){
     ghost.style.display=side>0?'':'none';
   }
   $('chipMode').textContent=G.mode==='fives'?'خمسات':'بلوك';
-  $('chipTarget').textContent='لـ '+ar(G.target);
-  if($('scoreLbl')) $('scoreLbl').textContent='جولة '+(G.round||1)+(pendUs>0?' · +'+ar(pendUs):'');
+  $('chipTarget').innerHTML='هدف '+ar(G.target)+'<i class="u"> نقطة</i>';
+
+  if($('scoreLbl')) $('scoreLbl').textContent='جولة '+ar(G.round||1)+(pendUs>0?' · +'+ar(pendUs):'');
   // the draw button only exists when there is nothing to play: the move is the tile
   const meSeatNow=activeHuman();
   const stuck=meSeatNow!=null&&G.phase==='play'&&D.legalMoves(G.players[meSeatNow]).length===0;
@@ -1536,7 +1825,7 @@ function renderSeats(){
     me.innerHTML='<div class="plate'+(turn?' turn':'')+'" data-seat="'+meSeat+'">'+
       '<div class="pav">'+avatarSVG(initial,meSeat)+'<span class="ring"></span></div>'+
       '<div class="col"><b class="nm">'+(local?p.name:'إنت')+'</b>'+
-      '<span class="ct">'+ar(p.hand.length)+' حجر · '+ar(G.scores[p.team])+' : '+ar(G.target)+'</span></div></div>';
+      '<span class="ct">'+ar(p.hand.length)+' حجر · '+zn(G.scores[p.team])+' من '+ar(G.target)+'</span></div></div>';
   }
 }
 
@@ -1668,18 +1957,29 @@ function renderChain(){
       box.style.width=w+'px'; box.style.height=h+'px';
       box.style.left='50%'; box.style.top='50%'; box.style.margin=(-h/2)+'px 0 0 '+(-w/2)+'px';
       box.innerHTML='<div class="tile ghost '+(vert?'v':'h')+'" style="width:'+w+'px;height:'+h+'px">'+halfHTML(t0.a)+halfHTML(t0.b)+'</div>';
+      const pv=document.getElementById('previewTag');
+      if(pv){ pv.hidden=false; pv.textContent='معاينة '+t0.a+'-'+t0.b; pv.style.top='calc(50% - '+(h/2+30)+'px)'; }
       $('emptyHint').hidden=false;
-      $('emptyHint').style.transform='translateY('+Math.round(h/2+26)+'px)';
+      // move the words down by growing the top padding, not by translating the box:
+      // the box fills the felt, so translating it pushed its own bottom off the board
+      const feltH=($('felt')||{}).clientHeight||400;
+      const off=Math.min(Math.round(h/2+26),Math.max(0,Math.round(feltH/2-26)));
+      $('emptyHint').style.transform='none';
+      $('emptyHint').style.paddingTop=(off*2)+'px';
       $('emptyHint').style.cssText+=';color:#ffd479;font-weight:800;font-size:14px;text-shadow:0 2px 6px rgba(0,0,0,.9)';
-      $('emptyHint').textContent='ابدأ بـ '+t0.a+'-'+t0.b;
+      $('emptyHint').textContent='دوس على الحجر ده';
     } else {
       box.innerHTML='';box.style.width='0px';box.style.height='0px';
       $('emptyHint').hidden=false;
+      const pv0=document.getElementById('previewTag'); if(pv0) pv0.hidden=true;
+      $('emptyHint').style.transform='none';   // a leftover shift from the opening prompt pushed this line off the felt
+      $('emptyHint').style.paddingTop='';
       $('emptyHint').textContent=(activeHuman()!=null)?'اختار حجر وابدأ بيه':'الخصم بيبدأ…';
     }
     return;
   }
   $('emptyHint').hidden=true;
+  { const pv1=document.getElementById('previewTag'); if(pv1) pv1.hidden=true; }
   // choose the tile size and column count so the WHOLE snake fits the padded box
   const appW=(document.querySelector('.app')||document.body).clientWidth||390;
   const cs=getComputedStyle(felt);
@@ -1774,7 +2074,9 @@ function renderHand(){
   box.style.setProperty('--n',n);
   const appW=(document.querySelector('.app')||document.body).clientWidth||390;
   const availW=(wrap?wrap.clientWidth:appW)-14;
-  const gap=4;
+  // a 320px screen gets a 3px gutter: it buys every tile 3px of width, and width
+  // is what the thumb actually hits
+  const gap=(availW<340)?3:4;
   const maxW=Math.min(52,Math.round((wrap&&wrap.clientWidth?wrap.clientWidth:appW)*0.1333),Math.max(26,Math.round((window.innerHeight||800)*0.125)-__handShrink));
   // A long hand wraps to a second row instead of being clipped at the screen
   // edge or shrunk until the pips stop meaning anything. A 13-tile hand is
@@ -1807,16 +2109,13 @@ function renderHand(){
     d.innerHTML=halfHTML(T[id].a)+halfHTML(T[id].b);
     d.dataset.id=id;
     d.addEventListener('click',()=>{ const r=d.getBoundingClientRect(); __flyFrom={left:r.left,top:r.top,width:r.width,height:r.height}; onTile(id); });
+    // no pip sum under the tile: at 11px a ٥ read as a ٠ and the row cost the
+    // hand 16px of height that the tiles need more. The number is still in the
+    // tile itself.
+    if(T[id].a+T[id].b===0) d.classList.add('blank');
     const cell=document.createElement('div');
     cell.className='handcell';
     cell.appendChild(d);
-    const sum=document.createElement('span');
-    sum.className='sum';
-    sum.textContent=zn(T[id].a+T[id].b);   // ar() at the source: hint() re-renders the hand without the sweep
-    // the blank-blank's value is 0, and a bare ٠ in this face is a dot on the baseline:
-    // under a tile it reads as a rendering failure, so zero prints as the word everywhere
-    if(T[id].a+T[id].b===0) d.classList.add('blank');
-    cell.appendChild(sum);
     box.appendChild(cell);
   });
 }
@@ -1840,7 +2139,9 @@ function renderStatus(){
     else if(G.sel) txt='فين تحطه؟ دوس على الطرف المضيء';
     else if(!mine) txt=txt+' · مفيش حجر ينفع';
   } else {
-    txt=(G.players[G.turn]?G.players[G.turn].name:'')+' بيلعب…'+(G.note?' · '+G.note:'');
+    // the opponent's turn: one line. The engine's note is written for whoever has
+    // to move, so pasting it here told the player "you must open" while سيد opened.
+    txt=(G.players[G.turn]?G.players[G.turn].name:'')+' بيلعب…';
     if(G.bonus) txt=txt+' · '+G.bonus;
   }
   // one line, truncated with an ellipsis: a long note used to wrap inside a
@@ -1939,12 +2240,13 @@ function hint(){
 
 /* ---------- sheets ---------- */
 function openSheet(html,opts){
+  $('sheetBody').className='sheet'+(opts&&opts.cls?' '+opts.cls:'');
   $('sheetBody').innerHTML=html;
   $('sheetWrap').hidden=false;
   if(opts&&opts.confetti) burst();
 }
 function countUp(){
-  const el=document.getElementById('coinCount'); if(!el) return;
+  const el=document.getElementById('coinCount'); if(!el) return;   // no coin row any more
   const to=+(el.dataset.to||0); let v=0; const step=Math.max(1,Math.round(to/24));
   const tick=()=>{ v=Math.min(to,v+step); el.textContent=ar(v); if(v<to) setTimeout(tick,42); else sfx('coin'); };
   setTimeout(tick,180);
@@ -1983,32 +2285,43 @@ function showRoundSheet(){
   G.players.forEach(p=>{
     let ts='';
     p.hand.slice().sort((a,b)=>a-b).forEach(id=>{ts+=tileHTML(id,'v');});
-    if(!ts) ts='<span style="font-size:11px;color:#67c3b1">خلص أحجاره</span>';
-    hands+='<div class="grp">'+ts+'<span>'+p.name+' · '+zn(D.pips(p))+'</span></div>';
+    if(!ts) ts='<span style="font-size:11px;color:#67c3b1">'+(p.name==='إنت'?'خلصت أحجارك':'خلص أحجاره')+'</span>';
+    hands+='<div class="grp">'+ts+'<span>'+p.name+' · '+zn(D.pips(p))+' نقطة</span></div>';
   });
   // The sheet used to state a title, a score strip and two numbers and leave the
   // player to work out who won and why. It says it in a sentence now, then the
   // numbers below are supporting detail.
   const how=r.how==='domino'?'دومينو':'قفل';
-  const V=(G.format==='2v2')
-    ?{op:'فريقهم',out:'خلصوا أحجارهم',iout:'خلصتوا أحجاركم',ih:'إيدكم',oh:'إيدهم',took:'خدتوا',take:'خدوا'}
-    :{op:'خصمك',out:'خلص أحجاره',iout:'خلصت أحجارك',ih:'إيدك',oh:'إيده',took:'خدت',take:'خد'};
-  const t0=zn(r.totals[0]), t1=zn(r.totals[1]), g=zn(r.gain);
+  const team=(G.format==='2v2');
+  // in 2v2 the rows carry a TEAM total, so they may not say "إيدك": the tester's
+  // own hand said 4 while his partner held those 4 points.
+  const V=team
+    ?{op:'فريقهم',ih:'فريقك',oh:'فريقهم',took:'خدتوا',take:'خدوا'}
+    :{op:'خصمك',ih:'إيدك',oh:'إيده',took:'خدت',take:'خد'};
+  const t0=zn(r.totals[0]), t1=zn(r.totals[1]), g=plPts(r.gain);
+  // name whoever actually emptied their hand: in 2v2 it is often the partner
+  const fin=(r.winnerSeat!=null&&G.players[r.winnerSeat])?G.players[r.winnerSeat].name:null;
+  const finTxt=(fin==='إنت')?'خلصت أحجارك':(fin?fin+' خلّص أحجاره':null);
+  const opFin=(fin&&fin!=='إنت')?fin:V.op;
   let verdict;
-  if(tie) verdict='الطاولة قفلت ومحدش خلص، والاتنين نفس الحاجة ('+t0+' و'+t1+'). مفيش نقاط لحد.';
+  if(tie) verdict='الطاولة قفلت ومحدش خلص، و'+V.ih+' و'+V.oh+' نفس النقاط ('+t0+' و'+t1+'). مفيش نقاط لحد.';
   else if(won) verdict=(r.how==='domino')
-    ? V.iout+' قبل '+V.op+'، و'+V.took+' '+g+' نقطة من اللي كان في '+V.oh+'.'
-    : 'الطاولة قفلت ومحدش خلص. كان في '+V.ih+' '+t0+' وفي '+V.oh+' '+t1+'، ف'+V.took+' '+g+' نقطة.';
+    ? finTxt+' قبل '+V.op+'، و'+V.took+' '+g+' من اللي كان في '+V.oh+'.'
+    : 'الطاولة قفلت ومحدش خلص. اللي نقاطه أقل بياخد الجولة: كان في '+V.ih+' '+t0+' وفي '+V.oh+' '+t1+'، ف'+V.took+' '+g+'.';
   else verdict=(r.how==='domino')
-    ? V.op+' '+V.out+' قبلك، و'+V.take+' '+g+' نقطة من اللي كان في '+V.ih+'.'
-    : 'الطاولة قفلت ومحدش خلص. كان في '+V.ih+' '+t0+' وفي '+V.oh+' '+t1+'، ف'+V.op+' '+V.take+' '+g+' منك.';
+    ? opFin+' خلّص أحجاره قبلك، و'+V.take+' '+g+' من اللي كان في '+V.ih+'.'
+    : 'الطاولة قفلت ومحدش خلص. اللي نقاطه أقل بياخد الجولة: كان في '+V.ih+' '+t0+' وفي '+V.oh+' '+t1+'، ف'+V.op+' '+V.take+' '+g+' منك.';
   let body='<div class="verdict">'+verdict+'</div>';
   body+='<div class="sub">الجولة '+ar(r.round)+' · '+how+'</div>';
   body+=scoreStrip(G.scores[0],G.scores[1]);
-  body+='<div class="row"><span>اللي كان في إيدك</span><b>'+t0+'</b></div>';
-  body+='<div class="row"><span>اللي كان في إيد '+V.op+'</span><b>'+t1+'</b></div>';
-  if(G.mode==='fives') body+='<div class="row"><span>نقاط الخمسات</span><b>'+ar(r.board[0])+' / '+ar(r.board[1])+'</b></div>';
-  body+='<div class="row"><span>الهدف</span><b>'+ar(G.target)+'</b></div>';
+  body+='<div class="row"><span>اللي كان فاضل في '+V.ih+'</span><b>'+t0+'</b></div>';
+  body+='<div class="row"><span>اللي كان فاضل في '+V.oh+'</span><b>'+t1+'</b></div>';
+  if(G.mode==='fives'){
+    const wm=(G.format==='2v2')?'فريقكم':'إنت', wt=(G.format==='2v2')?'فريقهم':'خصمك';
+    body+='<div class="row"><span>نقاط الخمسات</span><b>'+wm+' '+ar(r.board[0])+' · '+wt+' '+ar(r.board[1])+'</b></div>';
+  }
+  body+='<div class="row tgtrow"><span>الهدف</span><b>'+ar(G.target)+'</b></div>';
+  body+='<div class="handslbl">اللي كان فاضل في كل إيد</div>';
   body+='<div class="hands">'+hands+'</div>';
   if(G.suggestLeft&&!G.suggestShown){
     G.suggestShown=true;
@@ -2016,7 +2329,7 @@ function showRoundSheet(){
   }
   body+='<button class="btn" onclick="DOMINO_UI.nextRound()">الجولة الجاية</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.share()">شارك النتيجة</button>';
-  openSheet(body,{confetti:won});
+  openSheet(body,{confetti:won,cls:'rnd'});
   sfx(won?'win':'lose');
   countUp();
 }
@@ -2037,23 +2350,88 @@ function showMatchSheet(){
   setTimeout(()=>arText($('sheetWrap')),0);
   const won=G.matchWinner===0;
   let body='<h2>'+(won?'كسبت الماتش':'خسرت الماتش')+'</h2>';
-  body+='<div class="sub">'+ar(G.round)+' جولة · هدف '+ar(G.target)+'</div>';
+  const who=won?'إنت':'فريقهم';
+  body+='<div class="sub">'+who+' وصل للهدف '+ar(G.target)+' نقطة · '+plRounds(G.round)+'</div>';
   body+=scoreStrip(G.scores[0],G.scores[1]);
-  body+='<div class="row"><span>الفلوس</span><b class="coincount"><bdi dir="ltr" id="coinCount" data-to="'+(won?60:10)+'">0</bdi>+</b></div>';
   const dLp=(typeof D.lpDelta==='function')?D.lpDelta():0;
   // a loss at zero shows no change, which reads as if the match never counted.
   // Say the number that was coming and that the floor stopped it.
   const floored=(G.matchWinner!==0&&dLp===0&&P.lp===0);
+  // one name per number: نقاط الدوري is the total, الرتبة is the division name,
+  // and the change the match made gets its own row instead of borrowing the name.
   const lpText=floored?('−'+ar(D.LP_LOSS||12)+' · وصلت للصفر')
-    :(dLp>0?'+'+ar(dLp):(dLp<0?'−'+ar(Math.abs(dLp)):'بدون تغيير'));
-  body+='<div class="row"><span>نقاط الدوري</span><b>'+lpText+'</b></div>';
-  body+='<div class="row"><span>نقاط الرتبة</span><b>'+rankHTML()+' · '+zn(P.lp)+'</b></div>';
+    :(dLp>0?'<bdi dir="ltr">+'+ar(dLp)+'</bdi>':(dLp<0?'<bdi dir="ltr">−'+ar(Math.abs(dLp))+'</bdi>':'بدون تغيير'));
+  body+='<div class="row"><span>تغيّر النقاط</span><b>'+lpText+'</b></div>';
+  body+='<div class="row"><span>نقاط الدوري</span><b>'+zn(P.lp)+'</b></div>';
+  body+='<div class="row"><span>الرتبة</span><b>'+rankHTML()+'</b></div>';
   body+='<button class="btn" onclick="DOMINO_UI.newMatch()">العب تاني</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.share()">شارك النتيجة</button>';
   body+='<button class="btn sec" onclick="DOMINO_UI.home()">الرئيسية</button>';
   openSheet(body,{confetti:won});
   sfx(won?'win':'lose');
   countUp();
+}
+
+function showLadder(){
+  const st=LADDER.standing();
+  const top=(st.div>=D.DIVS.length-1);
+  // twenty rows never fit a phone sheet, and a plain scroll hides either the top
+  // (where promotion lives) or the player. Show the promotion zone, the player's
+  // own neighbourhood and (below bronze) the drop zone, with a gap between them.
+  const show=new Set([1,2,3]);
+  for(let r=st.rank-2;r<=st.rank+2;r++) if(r>=1&&r<=st.total) show.add(r);
+  if(st.div>0) for(let r=st.dropCut;r<=st.total;r++) show.add(r);
+  let rows='',prev=0;
+  st.rows.forEach(x=>{
+    if(!show.has(x.rank)) return;
+    if(prev&&x.rank-prev>1) rows+='<div class="ladgap">⋯</div>';
+    prev=x.rank;
+    const cls='ladrow'+(x.me?' me':'')+(x.rank<=st.promoCut&&!top?' up':'')+(x.rank>=st.dropCut&&st.div>0?' down':'');
+    rows+='<div class="'+cls+'"><b>'+ar(x.rank)+'</b><span>'+x.name+'</span><i>'+zn(x.lp)+'</i></div>';
+  });
+  const inDrop=(st.div>0&&st.rank>=st.dropCut);
+  const fresh=(!P.matches&&!P.lp);
+  const gapLine=fresh?'لسه مبدئتش · أول ماتش يطلّعك'
+    :top?'إنت في أعلى قسم في السلّم'
+    :(st.inPromo?'إنت في الترقية · خليك في التلاتة الأوائل'
+      :(inDrop?'إنت في آخر تلاتة · هتنزل قسم لو الموسم خلص كده'
+        :'فاضل '+ar(st.gap)+' نقطة تدخل الترقية'));
+  const rule=(top?'آخر تلاتة بينزلوا قسم':(st.div>0?'التلاتة الأوائل بيطلعوا قسم، وآخر تلاتة بينزلوا':'التلاتة الأوائل بيطلعوا قسم'))
+    +' · '+LADDER.fmtDate(st.endsOn);
+  let body='<h2>السلّم · قسم '+st.divName+'</h2>';
+  body+='<div class="sub">الموسم '+ar(st.season)+' · باقي '+plDays(st.daysLeft)+'</div>';
+  body+='<div class="ladme'+(inDrop?' dz':'')+'"><b>المركز '+ar(st.rank)+' من '+ar(st.total)+'</b><span>'+gapLine+'</span></div>';
+  body+='<div class="ladtable">'+rows+'</div>';
+  body+='<div class="ladfoot">'+rule+'</div>';
+  body+='<button class="btn" onclick="DOMINO_UI.close()">تمام</button>';
+  openSheet(body,{cls:'lad'});
+  // a 20-row table is taller than the sheet: the table scrolls on its own so the
+  // title, the rank card and the way out stay put, and it opens on the player.
+  requestAnimationFrame(()=>{
+    const t=document.querySelector('.ladtable'), me=document.querySelector('.ladrow.me');
+    if(!t||!me) return;
+    t.classList.toggle('scrolls', t.scrollHeight>t.clientHeight+1);
+    const tr=t.getBoundingClientRect(), mr=me.getBoundingClientRect();
+    if(mr.bottom>tr.bottom) t.scrollTop=Math.max(0, t.scrollTop+(mr.bottom-tr.bottom)+10);
+  });
+}
+
+function showSeasonSheet(rec){
+  LADDER.markSeasonShown();
+  const up=rec.moved==='up', down=rec.moved==='down';
+  let verdict;
+  if(up) verdict='كنت رقم '+ar(rec.rank)+' في قسم '+rec.divName+' من '+ar(rec.total)+'، وطلعت قسم '+rec.newDivName+'.';
+  else if(down) verdict='كنت رقم '+ar(rec.rank)+' في قسم '+rec.divName+' من '+ar(rec.total)+'، ونزلت قسم '+rec.newDivName+'.';
+  else verdict='كنت رقم '+ar(rec.rank)+' في قسم '+rec.divName+' من '+ar(rec.total)+'، وفضلت في نفس القسم.'
+    +((rec.div===0&&rec.rank>=LADDER.RIVALS+1-2)?' مفيش قسم تحت برونز.':'');
+  let body='<h2>'+(up?('طلعت قسم '+rec.newDivName):(down?('نزلت قسم '+rec.newDivName):('الموسم '+ar(rec.season)+' خلص')))+'</h2>';
+  body+='<div class="verdict">'+verdict+'</div>';
+  body+='<div class="row"><span>نقاطك في الموسم</span><b>'+zn(rec.lp)+'</b></div>';
+  body+='<div class="row"><span>الموسم الجديد</span><b>بيبدأ النهاردة · '+ar(LADDER.SEASON_DAYS)+' يوم</b></div>';
+  body+='<button class="btn" onclick="DOMINO_UI.ladder()">شوف السلّم</button>';
+  body+='<button class="btn sec" onclick="DOMINO_UI.close()">تمام</button>';
+  openSheet(body,{confetti:up});
+  sfx(up?'win':(down?'lose':'coin'));
 }
 
 function showGloss(){
@@ -2072,20 +2450,20 @@ function showRules(){
   const b='<h2>القواعد</h2><div class="sub">دومينو مصري · ٢٨ حجر من ٠ لـ ٦</div>'+
   // the words a beginner actually stops on, said plainly, first
   '<div class="note" style="text-align:start;line-height:1.7">'+
-  '<b>الستوك</b> = باقي الأحجار اللي مش في إيد حد · '+
-  '<b>دبل</b> = حجر وشّينهم نفس الرقم · '+
-  '<b>خمسات</b> = نقط لما مجموع طرفين الطاولة يبقى من مضاعفات خمسة · '+
-  '<b>بلوك</b> = اللي يخلص أحجاره يكسب · '+
-  '<b>باص</b> = معاك حجر ما يركبش والستوك خلص · '+
-  '<b>دومينو</b> = خلصت أحجارك</div><ul>'+
-  '<li>كل واحد بياخد <span class="k">٧ أحجار</span>. في الفردي فاضل <span class="k">١٤ حجر</span> في الستوك. في <span class="k">٢ ضد ٢</span> الـ٢٨ حجر بيتوزعوا كلهم ومفيش ستوك.</li>'+
-  '<li><span class="k">الجولة الأولى</span>: اللي معاه أعلى دبل بيبدأ ولازم يلعبه (٦-٦ لو موجودة، وإلا أعلى دبل، وإلا أعلى حجر).</li>'+
+  '<b>الستوك</b>: باقي الأحجار اللي مش في إيد حد · '+
+  '<b>دبل</b>: حجر وشّينهم نفس الرقم · '+
+  '<b>خمسات</b>: نقط لما مجموع طرفين الطاولة يبقى من مضاعفات خمسة · '+
+  '<b>بلوك</b>: اللي يخلص أحجاره يكسب · '+
+  '<b>باص</b>: معاك حجر ما يركبش والستوك خلص · '+
+  '<b>دومينو</b>: خلصت أحجارك</div><ul>'+
+  '<li>كل واحد بياخد <span class="k">٧ أحجار</span>. في الفردي فاضل <span class="k">١٤ حجر</span> في الستوك. في <span class="k">٢ ضد ٢</span> بيتوزعوا ٢٨ حجر كلهم ومفيش ستوك.</li>'+
+  '<li><span class="k">الجولة الأولى</span>: اللي معاه أعلى دبل بيبدأ ولازم يلعبه. يعني ٦-٦ لو موجودة، وإلا أعلى دبل، وإلا أعلى حجر.</li>'+
   '<li><span class="k">من الجولة التانية</span>: اللي كسب الجولة اللي فاتت يبدأ بأي حجر. لو اللي فاتت قفلت، اللي نقاطه أقل يبدأ. لو تعادل، آخر واحد لعب يبدأ.</li>'+
   '<li>بتلعب حجر طرفه من نفس رقم طرف الطاولة، شمال أو يمين.</li>'+
   '<li>مفيش حجر ينفع؟ <span class="k">بتسحب من الستوك</span> لحد ما يركب. الستوك خلص؟ <span class="k">باص</span>.</li>'+
   '<li>خلصت أحجارك؟ <span class="k">دومينو</span> — وتاخد مجموع نقاط اللي في إيد الخصم.</li>'+
   '<li>الطاولة قفلت والكل باص؟ اللي نقاطه <span class="k">أقل</span> ياخد مجموع نقاط الخصم. لو النقاط متساوية، <span class="k">مفيش نقاط</span> لحد والجولة اللي بعدها بتتلعب عادي.</li>'+
-  '<li>في <span class="k">الخمسات</span>: كل مرة مجموع الطرفين يقبل القسمة على ٥، بتاخد قدهم نقاط على طول والنقاط بتظهر في النتيجة فوراً. الدبل على الطرف بيتحسب <span class="k">مرتين</span> (٦-٦ = ١٢، ٥-٥ = ١٠).</li>'+
+  '<li>في <span class="k">الخمسات</span>: كل مرة مجموع الطرفين يقبل القسمة على ٥، بتاخد قدهم نقاط على طول والنقاط بتظهر في النتيجة فوراً. الدبل على الطرف بيتحسب <span class="k">مرتين</span>: <span class="nw">٦-٦ = ١٢</span> و<span class="nw">٥-٥ = ١٠</span>.</li>'+
   '<li>في ٢ ضد ٢: إنت وشريكك فريق، والخصمين فريق تاني، والنقاط بتتجمع للفريق كله.</li>'+
   '<li><span class="k">السحب والباص أوتوماتيك</span>: لو مفيش حجر ينفع، اللعبة بتسحب من الستوك لوحدها، ولما الستوك يخلص بتعدي دورك لوحدها.</li>'+
   '<li><span class="k">المستويات</span>: هادي بيلعب عشوائي على الله · عادي بيحسب بسيط · شاطر بيحسب رد الخصم وبيمنعك من الطرف اللي ينفعك.</li>'+
@@ -2105,11 +2483,10 @@ function showStats(){
   '<div class="row"><span>الرتبة</span><b>'+rankHTML()+'</b></div>'+
   '<div class="row"><span>نقاط الدوري</span><b>'+zn(P.lp)+'</b></div>'+
   '<div class="row"><span>ماتشات</span><b>'+zn(P.matches)+'</b></div>'+
-  '<div class="row"><span>كسبت</span><b>'+ar(P.wins)+' · '+ar(wr)+'%</b></div>'+
+  '<div class="row"><span>كسبت</span><b>'+ar(P.wins)+' فوز · '+ar(wr)+'%</b></div>'+
   '<div class="row"><span>أطول سلسلة فوز</span><b>'+ar(P.bestStreak)+'</b></div>'+
   '<div class="row"><span>أكبر جولة</span><b>'+ar(P.best)+' نقطة</b></div>'+
   '<div class="row"><span>جولات</span><b>'+ar(P.rounds)+'</b></div>'+
-  '<div class="row"><span>🪙 الفلوس</span><b>'+ar(P.coins)+'</b></div>'+
   '<button class="btn sec" onclick="DOMINO_UI.resetStats()">مسح البيانات</button>'+
   '<button class="btn" onclick="DOMINO_UI.close()">تمام</button>';
   openSheet(b);
@@ -2170,7 +2547,7 @@ function shareCard(){
   panel(480,'إنت',G.scores[0],'#ffd479');
   panel(90,'الخصم',G.scores[1],'#ff9d8a');
   x.font='30px Cairo, system-ui, sans-serif';x.fillStyle='#cfd8d6';
-  x.fillText(ar(G.round)+' جولة',450,580);
+  x.fillText(plRounds(G.round),450,580);
   // tiles row
   // tile ids are a*7+b with a<=b, so only those exist (42 is not a tile: it
   // used to throw here and kill the whole share). Keep a guard anyway.
@@ -2233,17 +2610,27 @@ function applyHand(){
   const app=document.querySelector('.app');
   if(app) app.classList.toggle('lefty',S.handed==='left');
   const b=$('btnHand');
-  if(b) b.textContent='وضع اليد · '+(S.handed==='left'?'شمال':'يمين');
+  if(b) b.textContent=(S.handed==='left'?'إيدك شمال':'إيدك يمين')+' · غيّر';
 }
 function setHand(h){ S.handed=(h==='left'?'left':'right'); D.saveSettings(); applyHand(); }
 function paintMenu(){
+  applyHand();   // the hand-mode button carries the current side, not a static label
   const d=D.division();
   $('rankIcon').innerHTML=icon('rank');
   if($('coinIcon')) $('coinIcon').innerHTML=icon('coin');
   $('rankIcon').style.background={0:'linear-gradient(160deg,#d99a5b,#a86b32)',1:'linear-gradient(160deg,#dfe6ea,#9aa8b0)',2:'linear-gradient(160deg,#f2b53c,#c88a1c)',3:'linear-gradient(160deg,#8fd6e8,#3f93a8)',4:'linear-gradient(160deg,#b8a6ff,#6f57c9)'}[D.DIVS.indexOf(d)]||'linear-gradient(160deg,#f2b53c,#c88a1c)';
   $('rankName').textContent=d.n;
   $('rankSub').textContent='نقاط الدوري '+zn(P.lp)+' · ماتشات '+zn(P.matches);
-  $('coinText').textContent=zn(P.coins);
+  if($('coinText')) $('coinText').textContent=zn(P.coins);
+  try{
+    const s=LADDER.standing();
+    const top=(s.div>=D.DIVS.length-1);
+    const fresh=(!P.matches&&!P.lp);
+    const tail=fresh?'لسه مبدئتش · أول ماتش يطلّعك'
+      :top?'أعلى قسم في السلّم':(s.inPromo?'إنت في الترقية':('فاضل '+ar(s.gap)+' نقطة للترقية'));
+    $('ladName').textContent='قسم '+s.divName+' · المركز '+ar(s.rank)+' من '+ar(s.total);
+    $('ladSub').textContent=tail+(fresh?'':' · الموسم '+ar(s.season)+' بيخلص بعد '+plDays(s.daysLeft));
+  }catch(e){}
   ['segFormat','segTarget','segMode','segDiff'].forEach(id=>{
     const v={segFormat:S.format,segTarget:String(S.target),segMode:S.mode,segDiff:S.diff}[id];
     [...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -2308,7 +2695,7 @@ window.DOMINO_UI_READY=true;
 function boot(){
   window.DOMINO_UI={setHand:(h)=>setHand(h),nextRound:()=>{unlockSheet();closeSheet();D.nextRound();render();},
     newMatch:()=>{unlockSheet();D.clearSave();D.newMatch();closeSheet();$('menu').hidden=true;$('table').hidden=false;render();if(!G.players[G.turn].human)D.queueAI();},
-    share:()=>share(), close:()=>closeSheet(), rules:()=>showRules(), gloss:()=>showGloss(), home:()=>{unlockSheet();home();},
+    share:()=>share(), close:()=>closeSheet(), rules:()=>showRules(), gloss:()=>showGloss(), ladder:()=>showLadder(), home:()=>{unlockSheet();home();},
     toggleHand:()=>{ setHand(S.handed==='left'?'right':'left'); paintMenu(); },
     handShrink:()=>__handShrink,
     resetStats:()=>{D.LS.del('profile');location.reload();},
@@ -2354,6 +2741,7 @@ function boot(){
   });
   $('btnSort').addEventListener('click',()=>{S.sorted=!S.sorted;S.sorted?D.sortHand(G.players[humanSeat()]):G.players.forEach(p=>p.hand.reverse());render();});
   if($('btnGloss')) $('btnGloss').addEventListener('click',showGloss);
+  if($('btnLadder')) $('btnLadder').addEventListener('click',showLadder);
   if($('btnHand')) $('btnHand').addEventListener('click',()=>{ setHand(S.handed==='left'?'right':'left'); paintMenu(); });
   $('btnRules').addEventListener('click',showRules);
   $('btnStats').addEventListener('click',showStats);
@@ -2371,7 +2759,12 @@ function boot(){
     });
   });
 
+  // the calendar may have moved past a season while the app was closed: settle
+  // BEFORE the first paint, or the menu shows last season's position
+  let __seasonRec=null;
+  try{ __seasonRec=LADDER.settle()||LADDER.pendingSeason(); }catch(e){}
   paintMenu();
+  if(__seasonRec) showSeasonSheet(__seasonRec);
 
   
   // normal boot: if a save exists, the menu button says "كمّل الماتش"
