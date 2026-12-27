@@ -714,6 +714,9 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
+.mute-btn{width:30px;height:30px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);color:var(--gold-l)}
+.mute-btn .i{font-size:1.18em}
+.mute-btn.muted{color:#d08a6e;background:#2a1620;border-color:#5a2a34;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .c-hint{flex:0 0 auto;font-size:.58rem;line-height:1.5;color:#9d90b4;padding:6px 14px 0;text-align:center;min-height:1.5em;transition:color .2s ease}
 
 /* ===================================================================
@@ -907,6 +910,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z" fill="currentColor"/><path d="M15.4 8.6a4.8 4.8 0 010 6.8M18 6a8.2 8.2 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z" fill="currentColor"/><path d="M15.6 9.4l5 5.2M20.6 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 2.6L21 9l-9 12.4L3 9z" fill="currentColor"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 018 0v2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -928,6 +933,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
         
         <span class="w-chip gold"><span class="coin" aria-hidden="true"></span><b><span class="sr-only">الرصيد </span><span id="w-coins">٠</span></b></span>
         <button class="w-plus" id="w-plus" aria-label="المزيد من الكوينز">+</button>
+        <button class="icon-btn mute-btn" id="w-mute" aria-label="كتم الصوت" aria-pressed="false"><svg class="i"><use href="#i-sound"/></svg></button>
       </div>
     </header>
 
@@ -973,6 +979,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <button class="icon-btn" id="m-back" aria-label="رجوع"><svg class="i"><use href="#i-back"/></svg></button>
       <div class="m-title"><b id="m-name">NILE QUEEN</b><small id="m-sub">ملكة النيل</small></div>
       <span class="w-chip gold"><span class="coin"></span><b id="m-coins" aria-label="الرصيد">٠</b></span>
+      <button class="icon-btn mute-btn" id="m-mute" aria-label="كتم الصوت" aria-pressed="false"><svg class="i"><use href="#i-sound"/></svg></button>
     </header>
 
     <div class="m-stage">
@@ -1010,6 +1017,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="m-title"><b id="c-name">ZEUS BOLT</b><small id="c-sub">صاعقة زيوس</small></div>
       <span class="mult-badge" id="c-mult">x١</span>
       <span class="w-chip gold"><span class="coin"></span><b id="c-coins" aria-label="الرصيد">٠</b></span>
+      <button class="icon-btn mute-btn" id="c-mute" aria-label="كتم الصوت" aria-pressed="false"><svg class="i"><use href="#i-sound"/></svg></button>
     </header>
 
     <div class="c-stage">
@@ -1111,9 +1119,19 @@ const Sfx = {
     try {
       this.ac = new AC();
       this.master = this.ac.createGain();
-      this.master.gain.value = 0.5;
-      this.master.connect(this.ac.destination);
+      this.master.gain.value = this.muted ? 0 : 0.95;
+      // ليمتر بسيط: بيرفع الصوت من غير ما يقطع على القمم
+      const comp = this.ac.createDynamicsCompressor();
+      comp.threshold.value = -6; comp.knee.value = 6; comp.ratio.value = 8;
+      comp.attack.value = 0.003; comp.release.value = 0.25;
+      this.master.connect(comp); comp.connect(this.ac.destination);
+      this.comp = comp;
     } catch(e){ this.ac = null; }
+  },
+  setMuted: function(v){
+    this.muted = !!v;
+    if(this.master) this.master.gain.value = this.muted ? 0 : 0.95;
+    if(!this.muted) this.resume();
   },
   resume: function(){
     if(this.ac && this.ac.state === 'suspended') this.ac.resume();
@@ -1200,7 +1218,7 @@ const Sfx = {
 /* ---------- تخزين محلي ---------- */
 const SAVE_KEY = 'rewards_hall_v1';
 const Save = {
-  d: { coins: 25000, gems: 120, level: 7, xp: 0, best: 0, spins: 0, lastBonus: 0, daily: { bonus: '', gift: '' }, rescue: { day: '', used: 0 }, bets: {}, free: {} },
+  d: { coins: 25000, gems: 120, level: 7, xp: 0, best: 0, spins: 0, lastBonus: 0, muted: false, daily: { bonus: '', gift: '' }, rescue: { day: '', used: 0 }, bets: {}, free: {} },
   load: function(){
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -1218,6 +1236,7 @@ const Save = {
           this.d.spins = parsed.spins || 0;
           this.d.lastBonus = parsed.lastBonus || 0;
           this.d.daily = parsed.daily || { bonus: '', gift: '' };
+          this.d.muted = !!parsed.muted;
           this.d.bets = (parsed.bets && typeof parsed.bets === 'object') ? parsed.bets : {};
           this.d.free = (parsed.free && typeof parsed.free === 'object') ? parsed.free : {};
         }
@@ -5063,6 +5082,7 @@ const App = {
 
   init: function(){
     Save.load();
+    Sfx.muted = !!Save.d.muted;   // الكتم بيفضل محفوظ بين الزيارات
     if(typeof Cab !== 'undefined') Cab.initVars();
     document.body.classList.add('hall-view');
     this.renderCards();
@@ -5858,6 +5878,26 @@ const App = {
     this.syncControls();
   },
 
+  toggleMute: function(){
+    const v = !Sfx.muted;
+    Sfx.setMuted(v);
+    Save.d.muted = v; Save.flush();
+    this.syncMute();
+    if(!v) Sfx.click();       // تأكيد مسموع إن الصوت رجع
+  },
+  syncMute: function(){
+    const ids = ['w-mute','m-mute','c-mute'];
+    for(let i=0;i<ids.length;i++){
+      const b = byId(ids[i]);
+      if(!b) continue;
+      b.setAttribute('aria-pressed', Sfx.muted ? 'true' : 'false');
+      b.setAttribute('aria-label', Sfx.muted ? 'تشغيل الصوت' : 'كتم الصوت');
+      b.classList.toggle('muted', !!Sfx.muted);
+      const u = b.querySelector('use');
+      if(u) u.setAttribute('href', Sfx.muted ? '#i-mute' : '#i-sound');
+    }
+  },
+
   /* دوسة وهي مقفولة: رد فعل بسيط بدل السكوت عشان اللاعب ما يحسّش إن اللعبة علّقت */
   nudge: function(id){
     const btn = byId(id || 'c-spin');
@@ -6103,6 +6143,14 @@ const App = {
     document.addEventListener('keydown', function(e){ self.trapSheet(e); });
 
     byId('cards').addEventListener('scroll', function(){ self.syncMore(); });
+
+    // كتم الصوت: زرار في كل هيدر، والحالة محفوظة
+    const mutes = ['w-mute','m-mute','c-mute'];
+    for(let mi=0;mi<mutes.length;mi++){
+      const mb = byId(mutes[mi]);
+      if(mb) mb.addEventListener('click', function(){ self.toggleMute(); });
+    }
+    this.syncMute();
 
     byId('m-back').addEventListener('click', function(){ self.finishSpin(); self.go('hall'); });
     byId('c-back').addEventListener('click', function(){ self.finishSpin(); self.go('hall'); });
