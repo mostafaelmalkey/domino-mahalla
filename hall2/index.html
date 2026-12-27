@@ -1241,7 +1241,8 @@ const TIMING = {
   reelStagger: 0.15,    // فرق الوقوف بين بكرة والتالية (٦ بكرات = ٠٫٧٥ ثانية فرق)
   anticipation: 1.35,   // البكرة الأخيرة لما يكون فيه سكاتر قادم
   countUp: 620,         // مدة عدّاد الفوز (ms)
-  winFrames: 110        // كام فريم نفضل نرسم بعد آخر حركة
+  winFrames: 110,       // كام فريم نفضل نرسم بعد آخر حركة
+  maxRetrigger: 2       // أقصى عدد إعادة تحفيز في السلسلة الواحدة
 };
 /* عتبات شرائح مكسب الكلاستر: [صغيرة، متوسطة، كبيرة] */
 let PAY_TIERS = [10, 12, 15];
@@ -3842,7 +3843,9 @@ const Cluster = {
     const rNeed = bz.retrigger || this.cfg.free.trigger;
     // إعادة التحفيز: ٣ سكاتر بفرصة، و٤+ مضمونة — عشان الترقية تيجي كل ٣-٥ جولات
     const rChance = (res.scatters > rNeed) ? 1 : (bz.retriggerChance === undefined ? 1 : bz.retriggerChance);
-    if(this.free > 0 && bz.type === 'zeus' && res.scatters >= rNeed && Math.random() < rChance){
+    const MAX_RETRIG = (typeof TIMING !== 'undefined' && TIMING.maxRetrigger) ? TIMING.maxRetrigger : 2;
+    if(this.free > 0 && bz.type === 'zeus' && (this.retrig || 0) < MAX_RETRIG && res.scatters >= rNeed && Math.random() < rChance){
+      this.retrig = (this.retrig || 0) + 1;
       this.free += this.cfg.free.spins;
       Save.setFreeOf(this.cfg.id, this.free);
       this.multIdx = Math.min(this.multIdx + 1, (bz.mults || [3]).length - 1);
@@ -3865,6 +3868,7 @@ const Cluster = {
       }
       if(this.free === 0){
         this.free = res.bonus.spins;
+        this.retrig = 0;
         Save.setFreeOf(this.cfg.id, this.free);
         this.mult = (b.type === 'zeus') ? b.mults[0] : (res.bonus.mult || 1);
         this.multIdx = 0;
