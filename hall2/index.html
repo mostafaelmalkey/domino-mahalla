@@ -375,6 +375,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* في الصالة التوست في نص الشاشة، وفي الماكينات تحت الهيدر */
 /* التوست دايمًا تحت الهيدر على كل الشاشات */
+@keyframes nudgeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-1.2deg)}45%{transform:translateX(4px) rotate(1deg)}70%{transform:translateX(-2px)}85%{transform:translateX(1px)}}
+.spin-btn.nudge{animation:nudgeX .22s ease}
 @keyframes barShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .bonus-bar.shake{animation:barShake .28s ease-in-out 2}
 @keyframes barFlash{0%{box-shadow:0 0 0 0 rgba(232,184,75,.7)}100%{box-shadow:0 0 0 14px rgba(232,184,75,0)}}
@@ -2774,7 +2776,7 @@ const MACHINES = {
   poseidon: {
     id:'poseidon', en:"POSEIDON'S TRIDENT", ar:'رمح بوسيدون', tag:'جديد', hot:true,
     engine:'cluster', cols:6, rows:5, minMatch:8, diag:true,
-    bets:[100,250,500,1000,2500], scale:2.33,
+    bets:[100,250,500,1000,2500], scale:2.44,
     ladder:[1,2,3,5,8,12],
     free:{ trigger:4, spins:10, mult:3 },
     bonus:{ type:'zeus', wilds:3, mults:[3,5,10], retrigger:3, retriggerChance:0.35 },
@@ -5781,9 +5783,24 @@ const App = {
     this.syncControls();
   },
 
+  /* دوسة وهي مقفولة: رد فعل بسيط بدل السكوت عشان اللاعب ما يحسّش إن اللعبة علّقت */
+  nudge: function(id){
+    const btn = byId(id || 'c-spin');
+    if(!btn) return;
+    // أنيميشن على العنصر نفسه: مش بيتأثر بإعادة رسم الكلاسات في syncControls
+    if(btn.animate){
+      btn.animate([
+        { transform:'translateX(0)' }, { transform:'translateX(-5px)' },
+        { transform:'translateX(4px)' }, { transform:'translateX(-2px)' },
+        { transform:'translateX(0)' }
+      ], { duration: 220, easing:'ease-out' });
+    }
+    if(typeof Sfx !== 'undefined' && Sfx.invalid) Sfx.invalid();
+  },
+
   spin: function(){
     // قفل: أي دوسة تانية قبل ما اللفة تخلص بتترمي
-    if(this._spinLock) return;
+    if(this._spinLock){ this.nudge('spin'); return; }
     if(!this.artReadyFor(Slots.cfg && Slots.cfg.id)){
       this._spinLock = true;
       setTimeout(function(){ App._spinLock = false; if(App.screen === 'machine' && Slots.state === 'idle') App.spin(); }, 120);
@@ -5811,7 +5828,7 @@ const App = {
 
   /* ---------- ماكينة التجميع الحر ---------- */
   clusterSpin: function(){
-    if(this._spinLock) return;
+    if(this._spinLock){ this.nudge('c-spin'); return; }
     if(!this.artReadyFor(Cluster.cfg && Cluster.cfg.id)){
       this._spinLock = true;
       setTimeout(function(){ App._spinLock = false; if(App.screen === 'cluster' && Cluster.state === 'idle') App.clusterSpin(); }, 120);
