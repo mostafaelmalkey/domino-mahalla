@@ -4500,7 +4500,9 @@ const Cluster = {
     if(rng){ const bs = c.bets; rng.textContent = 'من ' + arNum(bs[0]) + ' لـ ' + arNum(bs[bs.length-1]); }
     const btn = byId('c-spin');
     btn.classList.toggle('off', !this.canSpin());
-    btn.disabled = (this.state !== 'idle');
+    // مش disabled: عشان الدوسة المقفولة توصل وتطلع اهتزاز + صوت بدل ما تختفي في صمت
+    btn.disabled = false;
+    btn.setAttribute('aria-disabled', this.state !== 'idle' ? 'true' : 'false');
     // شرايب المكسب: كل سطر بمجموعه، وفي الآخر الإجمالي — المجموع لازم يساوي رقم الفوز
     let html = '';
     let wildName = 'وايلد';
@@ -5632,8 +5634,10 @@ const App = {
     if(free){ label.textContent = 'لفة مجانية'; btn.setAttribute('aria-label', 'لفة مجانية — فاضل ' + ar(Slots.freeSpins)); btn.classList.remove('off'); }
     else if(Save.d.coins < Slots.bet){ label.textContent = 'هدية'; btn.setAttribute('aria-label', 'هدية — المساعدة'); btn.classList.remove('off'); }
     else { label.textContent = 'لف'; btn.setAttribute('aria-label', 'لف بالرهان ' + arNum(Slots.bet)); btn.classList.toggle('off', !can); }
-    // الزرار بيتقفل وهو بيلف — أي دوسة تانية بتترمي من المتصفح نفسه
-    btn.disabled = (Slots.state !== 'idle');
+    // الزرار مش بيتقفل بـdisabled: لو اتقفل، الدوسة مش بتوصل خالص ومافيش رد فعل.
+    // القفل المنطقي في App.spin هو اللي بيرمي الدوسة، وبيطلع لها اهتزاز وصوت.
+    btn.disabled = false;
+    btn.setAttribute('aria-disabled', Slots.state !== 'idle' ? 'true' : 'false');
   },
 
   /* وميض قصير للفوز الكبير */
@@ -5795,7 +5799,10 @@ const App = {
         { transform:'translateX(0)' }
       ], { duration: 220, easing:'ease-out' });
     }
-    if(typeof Sfx !== 'undefined' && Sfx.invalid) Sfx.invalid();
+    if(typeof Sfx !== 'undefined'){
+      Sfx.init(); Sfx.resume();
+      if(Sfx.invalid) Sfx.invalid();
+    }
   },
 
   spin: function(){
