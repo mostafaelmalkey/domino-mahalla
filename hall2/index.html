@@ -3504,6 +3504,9 @@ const Cluster = {
   spin: function(){
     if(!this.canSpin()) return false;
     const wasFree = this.free > 0;
+    this._wasFree = wasFree;
+    // السقف بيتصفّر بس لما تبدأ لفة مدفوعة — مش لما جلسة جديدة تبدأ ورا جلسة
+    if(!wasFree){ this.retrig = 0; this.streakAwarded = 0; }
     if(wasFree){
       this.free--;
       Save.setFreeOf(this.cfg.id, this.free);
@@ -3843,32 +3846,23 @@ const Cluster = {
     const rNeed = bz.retrigger || this.cfg.free.trigger;
     // إعادة التحفيز: ٣ سكاتر بفرصة، و٤+ مضمونة — عشان الترقية تيجي كل ٣-٥ جولات
     const rChance = (res.scatters > rNeed) ? 1 : (bz.retriggerChance === undefined ? 1 : bz.retriggerChance);
-    const MAX_RETRIG = (typeof TIMING !== 'undefined' && TIMING.maxRetrigger) ? TIMING.maxRetrigger : 2;
-    if(this.free > 0 && bz.type === 'zeus' && (this.retrig || 0) < MAX_RETRIG && res.scatters >= rNeed && Math.random() < rChance){
-      this.retrig = (this.retrig || 0) + 1;
-      this.free += this.cfg.free.spins;
-      Save.setFreeOf(this.cfg.id, this.free);
-      this.multIdx = Math.min(this.multIdx + 1, (bz.mults || [3]).length - 1);
-      this.state = 'idle';
-      this.syncUI();
-      if(this.onFree) this.onFree(this.free, true);
-      return;
+    if(bz.type === 'zeus' && res.scatters >= rNeed && Math.random() < rChance){
+      if(this.extendFree(this.cfg.free.spins, bz.mults)) return;
     }
     if(res.bonus){
       const b = this.cfg.bonus || {};
       if(this.free > 0 && b.type === 'zeus'){
-        // إعادة تحفيز: لفات زيادة والمضاعف بيطلع
-        this.free += res.bonus.spins;
-        Save.setFreeOf(this.cfg.id, this.free);
-        this.multIdx = Math.min(this.multIdx + 1, (b.mults || [3]).length - 1);
-        this.state = 'idle';
-        this.syncUI();
-        if(this.onFree) this.onFree(this.free, true);
-        return;
+        // إعادة تحفيز: لفات زيادة والمضاعف بيطلع — وبيعدّي على نفس السقف
+        if(this.extendFree(res.bonus.spins, b.mults)) return;
       }
       if(this.free === 0){
+        // آخر لفة مجانية جابت جلسة جديدة: دي تكملة سلسلة، مش سلسلة جديدة
+        if(this._wasFree){
+          if(!this.freeAllowed(res.bonus.spins)){ this.finishSpin(); return; }
+          this.retrig = (this.retrig || 0) + 1;
+        }
+        this.streakAwarded = (this.streakAwarded || 0) + res.bonus.spins;
         this.free = res.bonus.spins;
-        this.retrig = 0;
         Save.setFreeOf(this.cfg.id, this.free);
         this.mult = (b.type === 'zeus') ? b.mults[0] : (res.bonus.mult || 1);
         this.multIdx = 0;
@@ -3887,6 +3881,34 @@ const Cluster = {
     let guard = 0;
     while(this.state !== 'idle' && guard < 800){ this.update(0.05); guard++; }
     return guard < 800;
+  },
+
+  /* تمديد جلسة اللفات المجانية — المسار الوحيد المسموح، وبيعدّي على السقف دايمًا.
+     أي إضافة لفات جوه جلسة شغالة لازم تروح من هنا، وإلا السقف مش موجود. */
+  /* السقف الوحيد: سلسلة واحدة = أول منح + (maxRetrigger × لفات). أي مسار بيزوّد
+     لفات جوه نفس السلسلة لازم يعدّي من هنا — حتى لو الجلسة كانت خلصت وبتبدأ من جديد. */
+  streakCap: function(){
+    const MAX = (typeof TIMING !== 'undefined' && TIMING.maxRetrigger) ? TIMING.maxRetrigger : 2;
+    return (this.cfg.free.spins || 10) * (1 + MAX);
+  },
+  freeAllowed: function(n){
+    const MAX = (typeof TIMING !== 'undefined' && TIMING.maxRetrigger) ? TIMING.maxRetrigger : 2;
+    if((this.retrig || 0) >= MAX) return false;
+    return ((this.streakAwarded || 0) + n) <= this.streakCap();
+  },
+
+  extendFree: function(n, mults){
+    if(!(this.free > 0)) return false;
+    if(!this.freeAllowed(n)) return false;
+    this.retrig = (this.retrig || 0) + 1;
+    this.streakAwarded = (this.streakAwarded || 0) + n;
+    this.free += n;
+    Save.setFreeOf(this.cfg.id, this.free);
+    if(mults && mults.length) this.multIdx = Math.min(this.multIdx + 1, mults.length - 1);
+    this.state = 'idle';
+    this.syncUI();
+    if(this.onFree) this.onFree(this.free, true);
+    return true;
   },
 
   finishSpin: function(){
