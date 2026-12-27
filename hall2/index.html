@@ -3801,7 +3801,9 @@ const Cluster = {
         this.rage = Math.min(b.need, this.rage + b.gain);
       }
       this.state = 'flash';
-      this.timer = 0.62;
+      // التوهج بيقصر مع كل كاسكيد في نفس السلسلة — السلسلة بتبان بتتسارع
+      const FLASH_STEPS = [0.6, 0.4, 0.3, 0.25];
+      this.timer = FLASH_STEPS[Math.min(this.cascade, FLASH_STEPS.length - 1)];
       this.syncUI();
       // مؤثرات الفوز: نبضة، انفجار، عملات طايرة للجامب، اهتزاز
       Sfx.match(this.cascade);
