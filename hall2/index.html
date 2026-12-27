@@ -494,6 +494,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   font-size:.6rem;font-weight:800;padding:.22em .5em;border-radius:6px;
   background:var(--panel);border:1px solid var(--line);color:#6f6386;
   font-variant-numeric:tabular-nums;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
 }
 .c-ladder b.on{background:#3a2410;border-color:var(--gold-d);color:var(--gold-l)}
 .c-betrow{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px 0}
@@ -713,7 +714,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-.c-hint{flex:0 0 auto;font-size:.58rem;line-height:1.5;color:#9d90b4;padding:6px 14px 0;text-align:center}
+.c-hint{flex:0 0 auto;font-size:.58rem;line-height:1.5;color:#9d90b4;padding:6px 14px 0;text-align:center;min-height:1.5em;transition:color .2s ease}
 
 /* ===================================================================
    خلفية بطبقات + لوحة اسم معدنية
@@ -1099,6 +1100,8 @@ function hexA(hex, a){
 }
 
 /* ---------- صوت (WebAudio، مفيش ملفات) ---------- */
+/* ٠٫١٢ ثانية سكوت — بيتشغّل مرة واحدة عشان يفك كتم الآيفون */
+const SILENT_WAV = 'data:audio/wav;base64,UklGRuQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YcADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIA=';
 const Sfx = {
   ac: null, muted: false, master: null,
   init: function(){
@@ -1115,6 +1118,37 @@ const Sfx = {
   resume: function(){
     if(this.ac && this.ac.state === 'suspended') this.ac.resume();
   },
+  /* فتح الصوت على iOS: الويب-أوديو بيتكتم مع سويتش الصامت لحد ما عنصر <audio>
+     يتشغّل مرة واحدة — ساعتها نظام الصوت بيروح على قناة الميديا. */
+  unlock: function(){
+    this.init(); this.resume();
+    if(this._unlocked) return;
+    this._unlocked = true;
+    try{
+      const a = document.createElement('audio');
+      a.setAttribute('playsinline','');
+      a.setAttribute('webkit-playsinline','');
+      a.loop = true; a.volume = 0.001;
+      a.src = SILENT_WAV;
+      this._silent = a;
+      const pr = a.play();
+      if(pr && pr.then) pr.then(function(){ Sfx.resume(); }).catch(function(){});
+    }catch(e){}
+  },
+  /* رنّة كوينات بتتسارع مع عدّاد الفوز */
+  coinsRun: function(amount, dur){
+    if(!this.ac || this.muted) return;
+    const ms = dur || 620;
+    const total = Math.max(3, Math.min(18, Math.round(ms / 52)));
+    const span = ms / 1000;
+    for(let i=0;i<total;i++){
+      const p = i / total;
+      const t = span * Math.pow(p, 1.45);          // الفواصل بتقصر مع الوقت
+      const f = 880 + 700 * (1 - p) + Math.random() * 130;
+      this.tone(f, 0.045, 'square', 0.05, t);
+      if(i % 3 === 0) this.tone(f * 1.5, 0.03, 'sine', 0.03, t + 0.012);
+    }
+  },
   tone: function(freq, dur, type, vol, delay, slideTo){
     if(!this.ac || this.muted) return;
     const t0 = this.ac.currentTime + (delay || 0);
@@ -1129,10 +1163,15 @@ const Sfx = {
     osc.connect(g); g.connect(this.master);
     osc.start(t0); osc.stop(t0 + dur + 0.02);
   },
+  /* كاسكيد: كل خطوة أعلى وأحدّ من اللي قبلها */
   match: function(step){
-    const base = 392 * Math.pow(1.122, Math.min(step || 0, 8));
+    const s = Math.min(step || 0, 8);
+    const base = 392 * Math.pow(1.122, s);
     this.tone(base, 0.13, 'triangle', 0.16, 0);
     this.tone(base * 1.5, 0.11, 'sine', 0.10, 0.035);
+    this.tone(150 + s * 42, 0.09, 'sine', 0.10, 0, 92);
+    if(s >= 2) this.tone(base * 2.25, 0.07, 'square', 0.05, 0.02);
+    if(s >= 4) this.tone(base * 3, 0.06, 'sine', 0.04, 0.05);
   },
   special: function(){
     this.tone(784, 0.12, 'triangle', 0.14, 0);
@@ -2554,18 +2593,32 @@ const FX = {
 Sfx.tick = function(pitch){
   this.tone(760 + (pitch||0) * 40, 0.028, 'square', 0.035, 0);
 };
-Sfx.land = function(){
-  this.tone(150, 0.10, 'sine', 0.16, 0, 92);
-  this.tone(320, 0.05, 'triangle', 0.05, 0);
+/* توقّف بكرة: سلم صاعد — كل بكرة أعلى من اللي قبلها،
+   وآخر بكرة ليها نغمة مميزة لما يكون فيه سكاتر جاي */
+Sfx.land = function(col, total, antic){
+  const steps = [0, 2, 4, 5, 7, 9, 11, 12];
+  const i = Math.min(Math.max(0, col || 0), steps.length - 1);
+  const f = 440 * Math.pow(2, steps[i] / 12);
+  this.tone(f, 0.085, 'triangle', 0.13, 0, f * 0.88);
+  this.tone(f * 2, 0.045, 'sine', 0.05, 0);
+  this.tone(130, 0.09, 'sine', 0.13, 0, 84);
+  if(antic && (col === (total || 6) - 1)){
+    this.tone(f * 1.5, 0.11, 'square', 0.09, 0.015);
+    this.tone(f * 2, 0.18, 'triangle', 0.12, 0.05);
+    this.tone(f * 3, 0.14, 'sine', 0.06, 0.09);
+  }
 };
 Sfx.rise = function(){
   this.tone(220, 0.85, 'sawtooth', 0.05, 0, 900);
   this.tone(440, 0.85, 'sine', 0.04, 0.05, 1200);
 };
+/* الفوز الكبير: صعود، بعدين كورد عريض، بعدين لمعة — مختلف تمامًا عن الفوز العادي */
 Sfx.big = function(){
+  this.tone(220, 0.34, 'sawtooth', 0.06, 0, 880);
   const notes = [523, 659, 784, 1046, 1318];
-  for(let i=0;i<notes.length;i++) this.tone(notes[i], 0.3, 'triangle', 0.16, i*0.075);
-  this.tone(130, 0.5, 'sine', 0.2, 0, 65);
+  for(let i=0;i<notes.length;i++) this.tone(notes[i], 0.34, 'triangle', 0.15, 0.16 + i*0.065);
+  this.tone(130, 0.62, 'sine', 0.22, 0.16, 62);
+  for(let i=0;i<6;i++) this.tone(1568 + i*262, 0.09, 'sine', 0.045, 0.56 + i*0.055);
 };
 
 /* ===================================================================
@@ -3755,7 +3808,7 @@ const Cluster = {
         this.colBlur[k] = (1-p) * (1-p);
         if(p >= 1 && !this.colLand[k]){
           this.colLand[k] = 1;
-          Sfx.land();
+          Sfx.land(k, c.cols, this.anticip);
           FX.shake(1.8, 0.10);
           if(!this.bounce) this.bounce = {};
           for(let r=0;r<c.rows;r++) this.bounce[r + ',' + k] = 0.7;
@@ -4463,13 +4516,27 @@ const Cluster = {
     } else if(this.state === 'flash' || this.state === 'drop'){
       st.textContent = (this.stormNext ? 'عاصفة! · ' : '') + 'كاسكيد ' + ar(this.cascade + 1) + ' · مضاعف x' + ar(this.mult);
     }
-    // سلّم المضاعف
+    // سلّم المضاعف: بيتبني من جديد بس لما الخطوة الشغالة تتغير — عشان التلوين يبان
     const lad = c.ladder || [1];
-    let lh = '';
-    for(let i=0;i<lad.length;i++){
-      lh += '<b' + (lad[i] === this.mult ? ' class="on"' : '') + '>x' + ar(lad[i]) + '</b>';
+    const ladKey = lad.join(',') + '|' + this.mult;
+    if(this._ladKey !== ladKey){
+      this._ladKey = ladKey;
+      let lh = '';
+      for(let i=0;i<lad.length;i++){
+        lh += '<b' + (lad[i] === this.mult ? ' class="on"' : '') + '>x' + ar(lad[i]) + '</b>';
+      }
+      byId('c-ladder').innerHTML = lh;
     }
-    byId('c-ladder').innerHTML = lh;
+    // سطر الحالة تحت: حي بدل ما يكون فاضي/ثابت
+    const hintEl = byId('c-hint');
+    if(hintEl){
+      let h;
+      if(free) h = 'لفات مجانية · فاضل ' + ar(this.free) + ' · مضاعف x' + ar(this.mult);
+      else if(b.type === 'rage' && this.rage > 0) h = 'الرهان ' + arNum(this.bet) + ' · الغضب ' + ar(Math.round(this.rage)) + '٪ من ' + ar(b.need);
+      else if(b.type === 'storm') h = 'الرهان ' + arNum(this.bet) + ' · العاصفة بعد ' + ar(Math.max(1, b.every - (this.spinCount % b.every))) + ' لفة';
+      else h = 'الرهان ' + arNum(this.bet) + ' · آخر فوز ' + (this.spinWin > 0 ? arNum(this.spinWin) : 'صفر');
+      if(hintEl.textContent !== h) hintEl.textContent = h;
+    }
     // شريط أعلى الرموز
     const top = [];
     for(let i=0;i<c.symbols.length;i++) if(c.symbols[i].pay) top.push(i);
@@ -5490,7 +5557,7 @@ const App = {
     this.needArt(id);
     this.game = cfg;
     this.cfg = cfg;
-    Sfx.init(); Sfx.resume(); Sfx.click();
+    Sfx.unlock(); Sfx.click();
     // ألوان الماكينة للخلفية الحيّة
     const scrEl = byId(cfg.engine === 'cluster' ? 'screen-cluster' : 'screen-machine');
     if(scrEl && cfg.colors){
@@ -5651,7 +5718,11 @@ const App = {
 
   onWin: function(n, lines){
     const el = byId('m-win-n');
-    if(el && FX && FX.countTo){ FX.countTo(el, n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620)); FX.pop(byId('m-win')); }
+    if(el && FX && FX.countTo){
+      Sfx.coinsRun(n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
+      FX.countTo(el, n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
+      FX.pop(byId('m-win'));
+    }
     else if(el) el.textContent = arNum(n);
     byId('m-win').classList.add('won');
     this.renderWinLines(lines);
@@ -5800,7 +5871,7 @@ const App = {
       ], { duration: 220, easing:'ease-out' });
     }
     if(typeof Sfx !== 'undefined'){
-      Sfx.init(); Sfx.resume();
+      Sfx.unlock();
       if(Sfx.invalid) Sfx.invalid();
     }
   },
@@ -5829,7 +5900,7 @@ const App = {
     if(!Slots.spin()){ this._spinLock = false; return; }
     this.refresh();
     this.syncControls();
-    Sfx.init(); Sfx.resume();
+    Sfx.unlock();
     Sfx.tone(220, 0.06, 'triangle', 0.10, 0);
   },
 
@@ -5849,7 +5920,7 @@ const App = {
     this._spinLock = true;
     if(!Cluster.spin()){ this._spinLock = false; return; }
     this.refresh();
-    Sfx.init(); Sfx.resume();
+    Sfx.unlock();
     Sfx.tone(220, 0.06, 'triangle', 0.10, 0);
   },
 
@@ -5859,6 +5930,7 @@ const App = {
     const el = byId('c-win-n');
     if(el){
       Cluster._counting = true;
+      Sfx.coinsRun(n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
       FX.countTo(el, n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
       FX.pop(byId('c-win'));
       setTimeout(function(){ Cluster._counting = false; }, 700);
