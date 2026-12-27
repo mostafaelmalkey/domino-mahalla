@@ -3303,7 +3303,7 @@ const Slots = {
     const cache = this._sp || (this._sp = {});
     if(cache[key] !== undefined) return cache[key];
     const img = symImgOf(sy, mid);
-    if(!img || !img.complete || !img.naturalWidth){ cache[key] = null; return null; }
+    if(!img || !img.complete || !img.naturalWidth) return null;  // مش بنكاش الفشل: بنعيد المحاولة أول ما الصورة تجهز
     const dpr = this.dpr || 1;
     const pad = Math.ceil(u * 0.15);
     const sizeCss = Math.ceil(u) + pad * 2;
@@ -4371,7 +4371,7 @@ const Cluster = {
     const cache = this._sp || (this._sp = {});
     if(cache[key] !== undefined) return cache[key];
     const img = symImgOf(sy, mid);
-    if(!img || !img.complete || !img.naturalWidth){ cache[key] = null; return null; }
+    if(!img || !img.complete || !img.naturalWidth) return null;  // مش بنكاش الفشل: بنعيد المحاولة أول ما الصورة تجهز
     const dpr = this.dpr || 1;
     const pad = Math.ceil(u * 0.15);
     const sizeCss = Math.ceil(u) + pad * 2;
