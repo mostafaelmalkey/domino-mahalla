@@ -375,8 +375,6 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* في الصالة التوست في نص الشاشة، وفي الماكينات تحت الهيدر */
 /* التوست دايمًا تحت الهيدر على كل الشاشات */
-@keyframes nudgeX{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-1.2deg)}45%{transform:translateX(4px) rotate(1deg)}70%{transform:translateX(-2px)}85%{transform:translateX(1px)}}
-.spin-btn.nudge{animation:nudgeX .22s ease}
 @keyframes barShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .bonus-bar.shake{animation:barShake .28s ease-in-out 2}
 @keyframes barFlash{0%{box-shadow:0 0 0 0 rgba(232,184,75,.7)}100%{box-shadow:0 0 0 14px rgba(232,184,75,0)}}
@@ -1125,7 +1123,6 @@ const Sfx = {
       comp.threshold.value = -6; comp.knee.value = 6; comp.ratio.value = 8;
       comp.attack.value = 0.003; comp.release.value = 0.25;
       this.master.connect(comp); comp.connect(this.ac.destination);
-      this.comp = comp;
     } catch(e){ this.ac = null; }
   },
   setMuted: function(v){
@@ -1148,13 +1145,13 @@ const Sfx = {
       a.setAttribute('webkit-playsinline','');
       a.loop = true; a.volume = 0.001;
       a.src = SILENT_WAV;
-      this._silent = a;
+      this._silent = a;   // مرجع مقصود: من غير كده العنصر بيتجمّع والقناة بتتقفل
       const pr = a.play();
       if(pr && pr.then) pr.then(function(){ Sfx.resume(); }).catch(function(){});
     }catch(e){}
   },
   /* رنّة كوينات بتتسارع مع عدّاد الفوز */
-  coinsRun: function(amount, dur){
+  coinsRun: function(dur){
     if(!this.ac || this.muted) return;
     const ms = dur || 620;
     const total = Math.max(3, Math.min(18, Math.round(ms / 52)));
@@ -1206,10 +1203,6 @@ const Sfx = {
     const notes = [523, 659, 784, 1046];
     for(let i=0;i<notes.length;i++) this.tone(notes[i], 0.22, 'triangle', 0.15, i*0.085);
   },
-  lose: function(){
-    this.tone(330, 0.18, 'sawtooth', 0.10, 0, 220);
-    this.tone(196, 0.3, 'sine', 0.12, 0.14, 130);
-  },
   click: function(){
     this.tone(660, 0.05, 'sine', 0.07, 0);
   }
@@ -1218,7 +1211,7 @@ const Sfx = {
 /* ---------- تخزين محلي ---------- */
 const SAVE_KEY = 'rewards_hall_v1';
 const Save = {
-  d: { coins: 25000, gems: 120, level: 7, xp: 0, best: 0, spins: 0, lastBonus: 0, muted: false, daily: { bonus: '', gift: '' }, rescue: { day: '', used: 0 }, bets: {}, free: {} },
+  d: { coins: 25000, gems: 120, level: 7, xp: 0, best: 0, spins: 0, lastBonus: 0, muted: false, daily: { bonus: '', gift: '' }, rescue: { day: '', used: 0 }, bets: {}, free: {}, streak: {} },
   load: function(){
     try {
       const raw = localStorage.getItem(SAVE_KEY);
@@ -1239,6 +1232,7 @@ const Save = {
           this.d.muted = !!parsed.muted;
           this.d.bets = (parsed.bets && typeof parsed.bets === 'object') ? parsed.bets : {};
           this.d.free = (parsed.free && typeof parsed.free === 'object') ? parsed.free : {};
+          this.d.streak = (parsed.streak && typeof parsed.streak === 'object') ? parsed.streak : {};
         }
       }
     } catch(e){ /* تجاهل */ }
@@ -1274,7 +1268,17 @@ const Save = {
   betOf: function(id, def){ const b = this.d.bets && this.d.bets[id]; return (typeof b === 'number' && b > 0) ? b : def; },
   setBetOf: function(id, v){ if(!this.d.bets) this.d.bets = {}; this.d.bets[id] = v; this.flush(); },
   freeOf: function(id){ return (this.d.free && this.d.free[id]) || 0; },
-  setFreeOf: function(id, n){ if(!this.d.free) this.d.free = {}; this.d.free[id] = Math.max(0, n|0); this.flush(); }
+  setFreeOf: function(id, n){ if(!this.d.free) this.d.free = {}; this.d.free[id] = Math.max(0, n|0); this.flush(); },
+  /* عدّاد السلسلة بيتحفظ مع اللفات المجانية: ريلود في نص الجلسة مش بيصفّره */
+  streakOf: function(id){
+    const s = this.d.streak && this.d.streak[id];
+    return (s && s.length === 2) ? { retrig: s[0] | 0, awarded: s[1] | 0 } : { retrig: 0, awarded: 0 };
+  },
+  setStreakOf: function(id, retrig, awarded){
+    if(!this.d.streak) this.d.streak = {};
+    this.d.streak[id] = [retrig | 0, awarded | 0];
+    this.flush();
+  }
 };
 
 /* ---------- الإجمالي: مصدر واحد للحقيقة ----------
@@ -3506,6 +3510,9 @@ const Cluster = {
     this.free = Save.freeOf(cfg.id);
     // تصفير كل حالة الماكينة اللي قبلها — مفيش أرقام ولا شرايب قديمة
     this.free = Save.freeOf(cfg.id); this.spinWin = 0; this.state = 'idle';
+    // عدّاد السلسلة بيرجع مع اللفات — الريلود مش بيفتح باب فوق السقف
+    const sk = Save.streakOf(cfg.id);
+    this.retrig = sk.retrig; this.streakAwarded = sk.awarded;
     this.mult = 1; this.rageLeft = 0; this.rageCount = 0;
     this.cascade = 0; this.lastLines = []; this.winSet = {}; this.timer = 0;
     this.rage = 0; this.rageSpins = 0; this.spinCount = 0; this.multIdx = 0;
@@ -3580,7 +3587,10 @@ const Cluster = {
     const wasFree = this.free > 0;
     this._wasFree = wasFree;
     // السقف بيتصفّر بس لما تبدأ لفة مدفوعة — مش لما جلسة جديدة تبدأ ورا جلسة
-    if(!wasFree){ this.retrig = 0; this.streakAwarded = 0; }
+    if(!wasFree){
+      this.retrig = 0; this.streakAwarded = 0;
+      Save.setStreakOf(this.cfg.id, 0, 0);
+    }
     if(wasFree){
       this.free--;
       Save.setFreeOf(this.cfg.id, this.free);
@@ -3938,6 +3948,7 @@ const Cluster = {
         this.streakAwarded = (this.streakAwarded || 0) + res.bonus.spins;
         this.free = res.bonus.spins;
         Save.setFreeOf(this.cfg.id, this.free);
+        Save.setStreakOf(this.cfg.id, this.retrig, this.streakAwarded);
         this.mult = (b.type === 'zeus') ? b.mults[0] : (res.bonus.mult || 1);
         this.multIdx = 0;
         if(b.type === 'hades'){ this.marks = {}; this.sticky = {}; }
@@ -3978,6 +3989,7 @@ const Cluster = {
     this.streakAwarded = (this.streakAwarded || 0) + n;
     this.free += n;
     Save.setFreeOf(this.cfg.id, this.free);
+    Save.setStreakOf(this.cfg.id, this.retrig, this.streakAwarded);
     if(mults && mults.length) this.multIdx = Math.min(this.multIdx + 1, mults.length - 1);
     this.state = 'idle';
     this.syncUI();
@@ -3994,7 +4006,10 @@ const Cluster = {
     if(this.free > 0 && bb.type === 'zeus') this.mult = bb.mults[Math.min(this.multIdx, bb.mults.length-1)];
     else if(this.free > 0) this.mult = this.cfg.free.mult || 1;
     else this.mult = 1;
-    if(this.free === 0){ this.marks = {}; this.sticky = {}; this.multIdx = 0; }
+    if(this.free === 0){
+      this.marks = {}; this.sticky = {}; this.multIdx = 0;
+      if(this.retrig || this.streakAwarded){ this.retrig = 0; this.streakAwarded = 0; Save.setStreakOf(this.cfg.id, 0, 0); }
+    }
     this.syncUI();
     if(this.onDone) this.onDone(this.spinWin);
   },
@@ -4726,7 +4741,7 @@ const Bonus = {
     if(byId('pk-total')) byId('pk-total').textContent = arNum(this.total);
     if(byId('pk-left')) byId('pk-left').textContent = ar(this.pickLeft);
     this.savePick();
-    Sfx.init(); Sfx.resume(); Sfx.special();
+    Sfx.unlock(); Sfx.special();
   },
 
   tap: function(i){
@@ -4813,7 +4828,7 @@ const Bonus = {
     byId('bonus-sheet').classList.remove('pick-mode');
     const self = this;
     byId('wh-spin').addEventListener('click', function(){ self.spinWheel(); });
-    Sfx.init(); Sfx.resume(); Sfx.special();
+    Sfx.unlock(); Sfx.special();
   },
 
   spinWheel: function(){
@@ -5587,7 +5602,7 @@ const App = {
     if(cfg.engine === 'cluster'){
       byId('c-name').textContent = cfg.en;
       byId('c-sub').textContent = cfg.ar;
-      byId('c-hint').textContent = cfg.hint || '';
+      byId('c-hint').textContent = '';   // سطر الحالة الحي هو اللي بيكتبه syncUI
       if(typeof Cab !== 'undefined') Cab.fit('cluster');
       Cluster.open(cfg);
       this.go('cluster');
@@ -5739,7 +5754,7 @@ const App = {
   onWin: function(n, lines){
     const el = byId('m-win-n');
     if(el && FX && FX.countTo){
-      Sfx.coinsRun(n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
+      Sfx.coinsRun((typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
       FX.countTo(el, n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
       FX.pop(byId('m-win'));
     }
@@ -5930,7 +5945,7 @@ const App = {
       this.say('الفوز اتحسب. عرض المضاعفة اتقفل');
     }
     this.gambleHide();
-    if(Slots.state !== 'idle') return;
+    if(Slots.state !== 'idle'){ this.nudge('spin'); return; }
     const free = Slots.freeSpins > 0;
     if(!free && Save.d.coins < Slots.bet){
       this.rescue();
@@ -5952,7 +5967,7 @@ const App = {
       setTimeout(function(){ App._spinLock = false; if(App.screen === 'cluster' && Cluster.state === 'idle') App.clusterSpin(); }, 120);
       return;
     }
-    if(Cluster.state !== 'idle') return;
+    if(Cluster.state !== 'idle'){ this.nudge('c-spin'); return; }
     if(Cluster.free === 0 && Save.d.coins < Cluster.bet){
       this.rescue();
       return;
@@ -5970,7 +5985,7 @@ const App = {
     const el = byId('c-win-n');
     if(el){
       Cluster._counting = true;
-      Sfx.coinsRun(n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
+      Sfx.coinsRun((typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
       FX.countTo(el, n, (typeof TIMING !== 'undefined' ? TIMING.countUp : 620));
       FX.pop(byId('c-win'));
       setTimeout(function(){ Cluster._counting = false; }, 700);
