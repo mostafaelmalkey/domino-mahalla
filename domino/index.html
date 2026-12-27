@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="10269d65">
+<html lang="ar" dir="rtl" data-build="483b7641">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -473,13 +473,27 @@ body{
 
 /* short phones: the table gives up height so nothing falls off the screen */
 @media (orientation:portrait) and (max-height:700px){
-  .tablewrap{height:68cqw;margin-top:10cqw;min-height:104px}
-  .felt{padding:8cqw 2cqw 6cqw 3cqw}
+  .tablewrap{height:68cqw;margin-top:10cqw;min-height:170px}
+  /* the felt's vertical padding was in cqw (width units), so on a short screen it
+     ate 50px of a 96px felt and left the chain 44px to live in - the board read as
+     a crushed strip with tiles hanging over its edge. Padding that stays put. */
+  .felt{padding:8px 2cqw}
   .status{min-height:4.6cqw !important;font-size:14px !important;margin-bottom:.8cqw;max-height:28px}
   .mebar .plate{height:8cqw}
   .handwrap{padding:1.2cqw 1.2cqw .8cqw}
   .undobar button{height:9cqw;font-size:2.8cqw}
   .undobar{padding-top:.6cqw}
+}
+/* very short phones (320x568): the board gives another 40px so the hand and the
+   buttons stay on the screen - the felt still keeps ~112px, enough for the snake */
+@media (orientation:portrait) and (max-height:600px){
+  .tablewrap{min-height:130px}
+}
+/* any screen shorter than 600px: the last-move line gives its row to the board.
+   The same sentence is on the round sheet, and the stock badge needs that room
+   more than the line does - it was the badge that ended up on top of the snake. */
+@media (max-height:600px){
+  .last{display:none}
 }
 
 /* empty table: show the tile that has to open, not a blank field */
@@ -801,7 +815,7 @@ body{
       <button id="btnHand">إيدك يمين · غيّر</button>
     </div>
     <p class="handhint">الزرار ده بيقلب الهيدر والأزرار في اللعب</p>
-    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">10269d65</b></p>
+    <p class="foot">كل حاجة محفوظة على الموبايل · مفيش سيرفر · <b class="buildid">483b7641</b></p>
   </section>
 
   <section id="table" class="screen" hidden>
@@ -1736,11 +1750,26 @@ function render(){
   const ub=document.querySelector('.undobar');
   const tbl=$('table');
   const tcs=tbl?getComputedStyle(tbl):null;
-  const limit=((tbl?tbl.getBoundingClientRect().bottom:(window.innerHeight||800))-(tcs?parseFloat(tcs.paddingBottom)||0:0));
-  for(let i=0;i<6&&ub;i++){
-    const over=Math.round(ub.getBoundingClientRect().bottom-limit);
-    if(over<=1||__handShrink>80) break;
-    __handShrink+=over+1; renderHand();
+  // the real limit is the SCREEN: the app container can be taller than the viewport
+  // when the stack overflows, so measuring against it made the loop blind to the
+  // very overflow it exists to remove (and it kept shrinking a hand that already fit).
+  const limit=Math.min((tbl?tbl.getBoundingClientRect().bottom:(window.innerHeight||800))-(tcs?parseFloat(tcs.paddingBottom)||0:0),(window.innerHeight||800));
+  // two passes: the first keeps the hand legible (a 34px leg is what a thumb hits),
+  // the second is the last resort on a screen that genuinely cannot hold it.
+  for(let pass=0;pass<2&&ub;pass++){
+    for(let i=0;i<5&&ub;i++){
+      const over=Math.round(ub.getBoundingClientRect().bottom-limit);
+      if(over<=1||__handShrink>90) break;
+      const tops=[...$('hand').children].map(c=>Math.round(c.getBoundingClientRect().top));
+      const rws=Math.max(1,new Set(tops).size);
+      // a two-row hand pays for a narrower tile TWICE (both rows get shorter), so the
+      // step is shared across the rows. Charging the whole overflow to the width in
+      // one go took a 45px tile down to 26 and left a row of pips too small to tap.
+      __handShrink+=Math.max(1,Math.ceil(over/rws));
+      renderHand();
+    }
+    if(ub.getBoundingClientRect().bottom-limit<=1) break;
+    __handFloor=26;
   }
   arText($('table'));
 }
@@ -2036,7 +2065,15 @@ function renderChain(){
   const fr=felt.getBoundingClientRect();
   const innerX=fr.left+padL, innerY=fr.top+padT;
   const left=innerX+(innerW-L.w*zoom)/2;
-  const top=innerY+(innerH-L.h*zoom)/2;
+  let top=innerY+(innerH-L.h*zoom)/2;
+  // the stock badge sits in the felt's bottom-left corner. On a short board the snake
+  // is as tall as the felt and was drawn straight through it; lift the snake just
+  // enough to clear the badge instead of shrinking the tiles to make room.
+  const __sb=document.querySelector('.stockbadge');
+  if(__sb){
+    const sbr=__sb.getBoundingClientRect();
+    if(top+L.h*zoom>sbr.top-4) top=Math.max(innerY,sbr.top-4-L.h*zoom);
+  }
   box.style.left=Math.round(Math.max(innerX,left)-ox)+'px';
   box.style.top=Math.round(Math.max(innerY,top)-oy)+'px';
   // horizontal pan is gone: the snake is always laid out to fit the width
@@ -2061,7 +2098,7 @@ function renderChain(){
   });
 }
 
-let __handShrink=0;
+let __handShrink=0, __handFloor=34;   // 34 = the legible leg; lowered only as a last resort
 function renderHand(){
   const box=$('hand'); box.innerHTML='';
   const seat=activeHuman();
@@ -2088,7 +2125,7 @@ function renderHand(){
   let tw=Math.min(maxW,Math.floor((availW-(perRow-1)*gap)/perRow));
   // legible floor first; only a screen that genuinely cannot hold two legible
   // rows (a short landscape window) is allowed to shrink below it
-  const floor=rows>1?Math.max(26,MINLEG-__handShrink):26;
+  const floor=rows>1?__handFloor:26;
   tw=Math.max(floor,tw-__handShrink);
   box.style.flexWrap=rows>1?'wrap':'nowrap';
   box.style.rowGap=rows>1?'3px':'';
@@ -2724,7 +2761,7 @@ function boot(){
   }
   let rt=null;
   const onResize=()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(!$('table').hidden) render(); },120); };
-  window.addEventListener('resize',()=>{__handShrink=0;onResize();});
+  window.addEventListener('resize',()=>{__handShrink=0;__handFloor=34;onResize();});
   window.addEventListener('orientationchange',onResize);
   // 5) android back: sheets close first, then the table returns to the menu
   window.addEventListener('popstate',()=>{
